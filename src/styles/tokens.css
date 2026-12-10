@@ -1,0 +1,38 @@
+/* Design tokens — derived from the supplied Flyazmeel logo (navy #1A438B, orange #F58A27)
+   and from the footage itself (cabin linen, walnut trim, high-altitude sky). */
+:root {
+  /* Brand */
+  --fa-navy: #1a438b;
+  --fa-orange: #f58a27;
+
+  /* Ink: a deeper navy derived from the brand blue for long-form legibility on light footage */
+  --fa-ink: #0c1f44;
+  --fa-ink-soft: rgb(12 31 68 / 0.72);
+  --fa-ink-faint: rgb(12 31 68 / 0.38);
+
+  /* Footage-derived neutrals */
+  --fa-linen: #efe6d8;
+  --fa-walnut: #2a1a10;
+  --fa-sky: #cfdfeb;
+  --fa-white: #fbfaf7;
+
+  /* Type */
+  --font-display: "Instrument Serif", "Times New Roman", serif;
+  --font-sans: "Manrope Variable", "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-arabic: "IBM Plex Sans Arabic", "Segoe UI", Tahoma, sans-serif;
+
+  /* Fluid scale */
+  --step--1: clamp(0.75rem, 0.72rem + 0.12vw, 0.82rem);
+  --step-0: clamp(0.95rem, 0.9rem + 0.25vw, 1.1rem);
+  --step-1: clamp(1.1rem, 1rem + 0.45vw, 1.4rem);
+  --display-xl: clamp(3.1rem, 1.6rem + 6.2vw, 8.6rem);
+  --display-l: clamp(2.8rem, 1.4rem + 5vw, 7rem);
+
+  /* Space */
+  --gutter: clamp(1.25rem, 0.6rem + 2.6vw, 3.5rem);
+  --nav-h: clamp(64px, 5.4vw, 92px);
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+}

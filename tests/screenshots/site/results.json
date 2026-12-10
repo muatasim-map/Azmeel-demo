@@ -1,0 +1,157 @@
+[
+  {
+    "name": "desktop: hero mode",
+    "ok": true,
+    "detail": "cinematic"
+  },
+  {
+    "name": "desktop: one h1 and a section h2 for every chapter",
+    "ok": true,
+    "detail": "8 h2"
+  },
+  {
+    "name": "desktop: all section anchors exist and resolve",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "desktop: images have alt; interactive elements have names",
+    "ok": true,
+    "detail": "0 / 0"
+  },
+  {
+    "name": "desktop: site header appears only after the hero",
+    "ok": true,
+    "detail": "false → true"
+  },
+  {
+    "name": "desktop: arrival sentence fully lit by the end of its range",
+    "ok": true,
+    "detail": "min 1.00 across 28 words"
+  },
+  {
+    "name": "desktop: arrival contrast ≥ 4.5:1",
+    "ok": true,
+    "detail": "13.1"
+  },
+  {
+    "name": "desktop: departures board shows the first mood",
+    "ok": true,
+    "detail": "ISLAND STILLNESS | MALDIVES | INDIAN OCEAN | A1"
+  },
+  {
+    "name": "desktop: choosing a mood flips the board and swaps the reel",
+    "ok": true,
+    "detail": "MOUNTAIN AIR | SWISS ALPS | SWITZERLAND | C1 {\"visible\":[\"mountain\"],\"pressed\":[\"false\",\"false\",\"true\",\"false\"]}"
+  },
+  {
+    "name": "desktop: pinned filmstrip slides to the closing CTA",
+    "ok": true,
+    "detail": "{\"right\":1549.1875,\"btnRight\":1388.625,\"vw\":1600,\"left\":-1558}"
+  },
+  {
+    "name": "desktop: Plan this trip pre-fills the enquiry",
+    "ok": true,
+    "detail": "{\"dest\":\"Swiss Alps\",\"focus\":\"when\",\"mode\":\"personal\"}"
+  },
+  {
+    "name": "desktop: services index lists every service in four journey groups",
+    "ok": true,
+    "detail": "{\"items\":15,\"groups\":4}"
+  },
+  {
+    "name": "desktop: a service row expands",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "desktop: archive wall ends with the recognition list fully on screen",
+    "ok": false,
+    "detail": "{\"left\":972.9375,\"right\":1548.9375,\"vw\":1600,\"top\":-2032.703125,\"bottom\":-1484.015625,\"vh\":900}"
+  },
+  {
+    "name": "desktop: archive print opens in a lightbox and Escape closes it",
+    "ok": true,
+    "detail": "{\"open\":true,\"src\":\"inauguration.jpg\"}"
+  },
+  {
+    "name": "desktop: header turns dark over the corporate chapter",
+    "ok": true,
+    "detail": "dark"
+  },
+  {
+    "name": "desktop: five corporate pillars",
+    "ok": true,
+    "detail": "5"
+  },
+  {
+    "name": "desktop: control-tower scene follows each pillar",
+    "ok": true,
+    "detail": "0/0 1/1 2/2 3/3 4/4"
+  },
+  {
+    "name": "desktop: corporate pillar facts contrast ≥ 4.5:1 on night",
+    "ok": true,
+    "detail": "12.3"
+  },
+  {
+    "name": "desktop: corporate pillar copy contrast ≥ 4.5:1 on night",
+    "ok": true,
+    "detail": "11.4"
+  },
+  {
+    "name": "desktop: corporate corporate intro contrast ≥ 4.5:1 on night",
+    "ok": true,
+    "detail": "14.6"
+  },
+  {
+    "name": "desktop: \"Talk to our corporate team\" opens the company form",
+    "ok": true,
+    "detail": "{\"mode\":\"company\",\"vis\":true,\"focus\":\"company\",\"personalHidden\":true}"
+  },
+  {
+    "name": "desktop: empty submit explains what is missing and flags fields",
+    "ok": true,
+    "detail": "{\"bad\":[\"name\",\"contact\"],\"msg\":\"Please add your name and a phone number or email so a consultant can reply.\"}"
+  },
+  {
+    "name": "desktop: submit is honest that nothing was sent, and offers a mailto",
+    "ok": true,
+    "detail": "Prototype: online enquiries aren’t connected yet, so nothing"
+  },
+  {
+    "name": "desktop: switch returns to personal mode",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "desktop: enquiry intro contrast ≥ 4.5:1",
+    "ok": true,
+    "detail": "13.9"
+  },
+  {
+    "name": "desktop: placeholder controls say so plainly",
+    "ok": true,
+    "detail": "Facebook — arriving in the next iteration"
+  },
+  {
+    "name": "desktop: every placeholder is aria-disabled",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "desktop: no horizontal page overflow",
+    "ok": true,
+    "detail": "{\"doc\":1600,\"vw\":1600}"
+  },
+  {
+    "name": "desktop: no failed requests",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "desktop: no console errors",
+    "ok": true,
+    "detail": ""
+  }
+]

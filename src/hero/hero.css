@@ -1,0 +1,922 @@
+/* ════════════════════════════════════════════════════════════════════
+   Flyazmeel — cinematic hero (V2)
+   Layout is driven by measured footage geometry. main.ts publishes, in px:
+     --origin-w   column width left of the cabin window            (Act 01)
+     --borders-w  column width left of the expanding window glass  (Act 02)
+     --promise-w  column width left of the aircraft nose           (Act 04)
+   Fallbacks below apply before JS runs and in portrait.
+   ════════════════════════════════════════════════════════════════════ */
+
+.hero {
+  position: relative;
+  --origin-w: 30vw;
+  --borders-w: 26vw;
+  --promise-w: 31vw;
+  --wash: 0.5; /* header wash opacity, set from measured luminance */
+  --progress: 0;
+}
+
+.hero__stage {
+  position: relative;
+  height: 100vh;
+  height: 100svh;
+  width: 100%;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--fa-linen);
+}
+
+.hero__poster,
+.hero__canvas,
+.hero__veil,
+.hero__grain,
+.nav__wash {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.hero__poster {
+  background: var(--fa-linen) url("/media/stills/frame-0.jpg") center / cover no-repeat;
+}
+
+@media (max-aspect-ratio: 1/1) {
+  .hero__poster {
+    background-image: url("/media/stills/frame-0-portrait.jpg");
+  }
+}
+
+.hero__canvas {
+  opacity: 0;
+  transition: opacity 0.6s var(--ease-out);
+}
+
+.hero[data-mode="cinematic"] .hero__canvas {
+  opacity: 1;
+}
+
+/* Localised contrast: each veil is a soft pool behind its own copy, never a full-frame tint. */
+.hero__veil--origin {
+  opacity: 1;
+  background:
+    radial-gradient(62% 88% at 0% 100%, rgb(24 15 8 / 0.74) 0%, rgb(24 15 8 / 0.42) 42%, rgb(24 15 8 / 0) 72%),
+    linear-gradient(to top, rgb(24 15 8 / 0.5) 0%, rgb(24 15 8 / 0) 15%);
+}
+
+.hero__veil--borders {
+  opacity: 0;
+  background: radial-gradient(70% 100% at 0% 50%, rgb(239 230 216 / 0.88) 0%, rgb(239 230 216 / 0.6) 40%, rgb(239 230 216 / 0) 74%);
+}
+
+.hero__veil--promise {
+  opacity: 0;
+  background: radial-gradient(80% 100% at 0% 18%, rgb(244 240 232 / 0.82) 0%, rgb(244 240 232 / 0.5) 38%, rgb(244 240 232 / 0) 70%);
+}
+
+.hero__grain {
+  opacity: 0.06;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.5  0 0 0 0 0.5  0 0 0 0 0.5  0 0 0 1.2 -0.1'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+/* Header wash: cream gradient whose strength follows the measured luminance of the footage
+   behind the header, so ink type always has a light field under it. */
+.nav__wash {
+  height: calc(var(--nav-h) * 1.9);
+  z-index: 9;
+  opacity: var(--wash);
+  background: linear-gradient(to bottom, rgb(239 230 216 / 0.96) 0%, rgb(239 230 216 / 0.7) 48%, rgb(239 230 216 / 0) 100%);
+}
+
+/* ── Navigation ───────────────────────────────────────────────────── */
+.nav {
+  position: absolute;
+  inset: 0 0 auto 0;
+  z-index: 10;
+  height: var(--nav-h);
+  padding: 0 var(--gutter);
+  display: flex;
+  align-items: center;
+  gap: clamp(1rem, 3vw, 3rem);
+  color: var(--fa-ink);
+}
+
+.nav__brand {
+  flex: none;
+  display: block;
+  padding: 0.35rem 0;
+  border-radius: 4px;
+}
+
+.nav__brand img {
+  height: clamp(34px, 2.9vw, 50px);
+  width: auto;
+}
+
+.nav__links {
+  display: flex;
+  gap: clamp(1.4rem, 2.6vw, 2.75rem);
+  margin-left: auto;
+}
+
+.nav__aside {
+  display: flex;
+  align-items: center;
+  gap: clamp(1rem, 1.6vw, 1.6rem);
+  padding-left: clamp(1rem, 1.6vw, 1.6rem);
+  border-left: 1px solid rgb(12 31 68 / 0.28);
+}
+
+.soon {
+  appearance: none;
+  background: none;
+  border: 0;
+  margin: 0;
+  font: inherit;
+  color: inherit;
+  cursor: default;
+  position: relative;
+}
+
+.nav__links .soon,
+.nav__lang {
+  font-size: var(--step--1);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0.5rem 0;
+  color: var(--fa-ink);
+}
+
+.nav__lang {
+  font-family: var(--font-arabic);
+  font-size: 1rem;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+/* Honest affordance: a quiet note instead of a pretend hover state. */
+.nav .soon::after {
+  content: "Next iteration";
+  position: absolute;
+  left: 50%;
+  top: calc(100% + 2px);
+  translate: -50% 4px;
+  padding: 0.28rem 0.55rem;
+  background: var(--fa-ink);
+  color: var(--fa-white);
+  font-family: var(--font-sans);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s, translate 0.35s var(--ease-out);
+}
+
+.nav .soon:hover::after,
+.nav .soon:focus-visible::after {
+  opacity: 1;
+  translate: -50% 0;
+}
+
+/* ── Buttons ──────────────────────────────────────────────────────── */
+.btn {
+  --btn-fg: var(--fa-white);
+  --btn-bg: transparent;
+  --btn-line: rgb(251 250 247 / 0.6);
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.95rem 1.4rem 0.95rem 1.55rem;
+  color: var(--btn-fg);
+  background: var(--btn-bg);
+  border: 1px solid var(--btn-line);
+  border-radius: 999px;
+  font: 700 var(--step--1) / 1 var(--font-sans);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+  cursor: pointer;
+  transition: color 0.45s var(--ease-out), border-color 0.45s var(--ease-out);
+}
+
+.btn span,
+.btn svg {
+  position: relative;
+  z-index: 1;
+}
+
+.btn svg {
+  width: 1.15em;
+  height: 1.15em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.55s var(--ease-out);
+}
+
+/* Orange "runway" sweep on hover/focus — CTAs only */
+.btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--fa-orange);
+  transform: translateX(-101%);
+  transition: transform 0.6s var(--ease-out);
+}
+
+.btn:not(.btn--small):hover::before,
+.btn:not(.btn--small):focus-visible::before {
+  transform: translateX(0);
+}
+
+.btn:not(.btn--small):hover svg,
+.btn:not(.btn--small):focus-visible svg {
+  transform: translateX(4px);
+}
+
+.btn:not(.btn--small):hover,
+.btn:not(.btn--small):focus-visible {
+  --btn-line: var(--fa-orange);
+  color: var(--fa-ink);
+}
+
+.btn--solid {
+  --btn-bg: var(--fa-navy);
+  --btn-line: var(--fa-navy);
+  box-shadow: 0 16px 38px -20px rgb(12 31 68 / 0.75);
+}
+
+.btn--small {
+  --btn-fg: var(--fa-ink);
+  --btn-line: rgb(12 31 68 / 0.5);
+  padding: 0.62rem 1.1rem;
+  font-size: 0.7rem;
+  cursor: default;
+}
+
+.btn--small::before {
+  display: none;
+}
+
+/* ── Acts (shared) ────────────────────────────────────────────────── */
+.act {
+  position: absolute;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0 0 1.5rem;
+  color: var(--fa-white);
+  font-size: var(--step--1);
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.act--origin .eyebrow {
+  white-space: nowrap;
+}
+
+.eyebrow--ink {
+  color: var(--fa-ink);
+}
+
+.eyebrow__dot {
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--fa-orange);
+  box-shadow: 0 0 0 4px rgb(245 138 39 / 0.22);
+}
+
+.display {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  line-height: 0.94;
+  letter-spacing: -0.02em;
+}
+
+/* One emphasised word per scene; italic only where the journey closes a thought. */
+.display em {
+  font-style: normal;
+}
+
+.display--origin em,
+.display--promise em {
+  font-style: italic;
+  letter-spacing: -0.012em;
+}
+
+/* Masked line reveals: the inner span travels inside an overflow-clipped line. */
+.line {
+  display: block;
+  overflow: hidden;
+  padding: 0.04em 0.06em 0.12em 0;
+  margin-bottom: -0.1em;
+}
+
+.line__inner {
+  display: inline-block;
+  will-change: transform;
+}
+
+.lede {
+  margin: 0;
+  max-width: 26ch;
+  color: rgb(251 250 247 / 0.94);
+  font-size: var(--step-1);
+  font-weight: 500;
+  line-height: 1.42;
+}
+
+.lede--ink {
+  color: rgb(12 31 68 / 0.86);
+}
+
+/* ── ACT 01 — Origin: one column, left of the window ─────────────── */
+.act--origin {
+  left: var(--gutter);
+  bottom: calc(var(--gutter) + 3.1rem);
+  width: var(--origin-w);
+}
+
+.display--origin {
+  color: var(--fa-white);
+  font-size: clamp(2.4rem, calc(var(--origin-w) / 4.35), 6.6rem);
+  text-shadow: 0 2px 36px rgb(24 15 8 / 0.3);
+}
+
+.display--origin em {
+  color: #ffd2a3;
+}
+
+.arabic {
+  text-align: left; /* sits on the column's left edge like the Latin lines above it */
+  margin: 1.1rem 0 0;
+  color: rgb(251 250 247 / 0.8);
+  font-family: var(--font-arabic);
+  font-size: var(--step-0);
+  font-weight: 400;
+}
+
+.origin__foot {
+  display: grid;
+  justify-items: start;
+  gap: 1.5rem;
+  margin-top: 1.9rem;
+  padding-top: 1.6rem;
+  border-top: 1px solid rgb(251 250 247 / 0.28);
+}
+
+/* ── ACT 02 — Beyond Borders ──────────────────────────────────────── */
+.act--borders {
+  left: var(--gutter);
+  top: 50%;
+  translate: 0 -50%;
+  width: var(--borders-w);
+}
+
+.display--borders {
+  color: var(--fa-ink);
+  font-size: clamp(2.6rem, calc(var(--borders-w) / 3.1), 7rem);
+}
+
+.display--borders em {
+  color: var(--fa-navy);
+}
+
+/* Route-map presentation: two stops on a dashed flight line. */
+.route {
+  position: relative;
+  margin-top: clamp(1.6rem, 4vh, 2.8rem);
+  padding-left: 1.9rem;
+}
+
+.route__line {
+  position: absolute;
+  left: 5px;
+  top: 0.95em;
+  bottom: 0.95em;
+  width: 1px;
+  background-image: linear-gradient(to bottom, rgb(12 31 68 / 0.55) 55%, transparent 55%);
+  background-size: 1px 7px;
+}
+
+.route__line i {
+  position: absolute;
+  inset: 0;
+  background: var(--fa-orange);
+  transform-origin: top;
+  transform: scaleY(0);
+}
+
+.route__stops {
+  display: grid;
+  gap: clamp(1rem, 2.6vh, 1.6rem);
+  margin: 0;
+}
+
+.stop {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  gap: 0.9rem;
+}
+
+.stop__node {
+  position: absolute;
+  left: -1.9rem;
+  top: 0.6em;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--fa-linen);
+  border: 2px solid var(--fa-orange);
+  box-sizing: border-box;
+}
+
+.stop__value {
+  font-family: var(--font-display);
+  font-size: clamp(2.8rem, calc(var(--borders-w) / 4.6), 4.8rem);
+  line-height: 1;
+  color: var(--fa-ink);
+  font-variant-numeric: lining-nums;
+}
+
+.stop__label {
+  margin: 0;
+  color: var(--fa-ink);
+  font-size: clamp(0.74rem, 0.68rem + 0.2vw, 0.86rem);
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.route__note {
+  margin: clamp(1.1rem, 3vh, 1.8rem) 0 0;
+  max-width: 30ch;
+  color: rgb(12 31 68 / 0.88);
+  font-size: var(--step-0);
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+/* ── ACT 04 — Promise: column left of the aircraft nose ──────────── */
+.act--promise {
+  left: var(--gutter);
+  top: calc(var(--nav-h) + clamp(1.5rem, 6vh, 4.5rem));
+  width: var(--promise-w);
+}
+
+.display--promise {
+  color: var(--fa-ink);
+  font-size: clamp(2.6rem, calc(var(--promise-w) / 3.55), 6.6rem);
+}
+
+.display--promise em {
+  color: var(--fa-navy);
+}
+
+.act--promise .lede {
+  margin-top: 1.7rem;
+}
+
+.promise__cta {
+  margin-top: 1.9rem;
+}
+
+.credentials {
+  margin: 2.4rem 0 0;
+  padding-top: 1rem;
+  border-top: 1px solid rgb(12 31 68 / 0.28);
+  color: rgb(12 31 68 / 0.82);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  line-height: 1.7;
+}
+
+/* ── Flight-path progress (signature detail) ─────────────────────── */
+.flightpath {
+  --fp: var(--fa-white);
+  position: absolute;
+  z-index: 6;
+  left: var(--gutter);
+  right: var(--gutter);
+  bottom: calc(var(--gutter) * 0.7);
+  display: flex;
+  align-items: center;
+  gap: 1.1rem;
+  color: var(--fp);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: color 0.6s var(--ease-out);
+}
+
+.hero[data-fp="1"] .flightpath {
+  --fp: var(--fa-ink);
+}
+
+.flightpath__end b {
+  font-weight: 800;
+}
+
+.flightpath__track {
+  position: relative;
+  flex: 1;
+  height: 1px;
+  background-image: linear-gradient(to right, currentColor 50%, transparent 50%);
+  background-size: 8px 1px;
+  opacity: 0.8;
+}
+
+.flightpath__fill {
+  position: absolute;
+  inset: -0.5px 0;
+  height: 2px;
+  background: var(--fa-orange);
+  transform-origin: left;
+  transform: scaleX(var(--fp-progress, 0));
+}
+
+.flightpath__tick {
+  position: absolute;
+  top: -3px;
+  left: calc(var(--at) * 100%);
+  width: 1px;
+  height: 7px;
+  background: currentColor;
+  opacity: 0.8;
+}
+
+.flightpath__craft {
+  position: absolute;
+  top: 50%;
+  left: calc(var(--fp-progress, 0) * 100%);
+  width: 20px;
+  height: 20px;
+  translate: -50% -50%;
+  fill: var(--fa-orange);
+  filter: drop-shadow(0 0 6px rgb(251 250 247 / 0.7));
+}
+
+/* ── Scroll cue ───────────────────────────────────────────────────── */
+.scroll-cue {
+  position: absolute;
+  z-index: 6;
+  right: var(--gutter);
+  top: 50%;
+  translate: 0 -50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  color: var(--fa-white);
+}
+
+.scroll-cue__label {
+  writing-mode: vertical-rl;
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+}
+
+.scroll-cue__rail {
+  position: relative;
+  width: 1px;
+  height: 64px;
+  background: rgb(251 250 247 / 0.3);
+  overflow: hidden;
+}
+
+.scroll-cue__rail span {
+  position: absolute;
+  inset: 0;
+  background: var(--fa-orange);
+  animation: cue 2.4s var(--ease-in-out) infinite;
+}
+
+@keyframes cue {
+  0% { transform: translateY(-100%); }
+  55% { transform: translateY(0); }
+  100% { transform: translateY(100%); }
+}
+
+/* ── Toast (prototype placeholders) ───────────────────────────────── */
+.toast {
+  position: absolute;
+  z-index: 30;
+  left: 50%;
+  bottom: calc(var(--gutter) * 0.7 + 2.4rem);
+  translate: -50% 0;
+  padding: 0.7rem 1.1rem;
+  background: var(--fa-ink);
+  color: var(--fa-white);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s;
+}
+
+.toast[data-show="true"] {
+  opacity: 1;
+}
+
+/* ── Loader ───────────────────────────────────────────────────────── */
+.loader {
+  position: absolute;
+  z-index: 20;
+  inset: 0 0 auto 0;
+  height: 3px;
+  transition: opacity 0.6s var(--ease-out);
+}
+
+.loader__bar {
+  position: absolute;
+  inset: 0;
+  background: rgb(12 31 68 / 0.08);
+}
+
+.loader__bar span {
+  position: absolute;
+  inset: 0;
+  background: var(--fa-orange);
+  transform-origin: left;
+  transform: scaleX(var(--load, 0));
+  transition: transform 0.3s linear;
+}
+
+.loader__text {
+  position: absolute;
+  top: 12px;
+  right: var(--gutter);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--fa-ink);
+  opacity: 0;
+}
+
+.hero[data-mode="loading"] .loader__text {
+  opacity: 0.7;
+}
+
+.hero[data-loaded="true"] .loader {
+  opacity: 0;
+}
+
+.hero[data-mode="loading"] .act,
+.hero[data-mode="loading"] .nav > *,
+.hero[data-mode="loading"] .flightpath,
+.hero[data-mode="loading"] .scroll-cue {
+  visibility: hidden;
+}
+
+/* Pointer input only reaches the act on screen; hidden acts stay in the tab order. */
+.hero[data-active="origin"] .act--origin,
+.hero[data-active="borders"] .act--borders,
+.hero[data-active="promise"] .act--promise {
+  pointer-events: auto;
+}
+
+.nav:focus-within .nav__links,
+.nav:focus-within .nav__aside {
+  opacity: 1 !important;
+}
+
+/* ── After-hero prototype boundary ────────────────────────────────── */
+.after-hero {
+  min-height: 60vh;
+  display: grid;
+  place-content: center;
+  gap: 0.75rem;
+  padding: 6rem var(--gutter);
+  text-align: center;
+  background: var(--fa-linen);
+  outline: none;
+}
+
+.after-hero__tag {
+  margin: 0;
+  color: var(--fa-orange);
+  font-size: var(--step--1);
+  font-weight: 800;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.after-hero__text {
+  margin: 0 auto;
+  max-width: 44ch;
+  color: var(--fa-ink-soft);
+}
+
+/* ════════════════════════════════════════════════════════════════════
+   Responsive
+   ════════════════════════════════════════════════════════════════════ */
+@media (max-width: 1100px) {
+  .nav__links {
+    display: none;
+  }
+  .nav__aside {
+    margin-left: auto;
+  }
+}
+
+/* Portrait: copy lives in the zones the footage leaves empty — the aircraft occupies
+   roughly 26–66 % of the height, so the promise is split above and below it. */
+@media (max-aspect-ratio: 1/1) {
+  .scroll-cue {
+    display: none;
+  }
+
+  .act--origin {
+    right: var(--gutter);
+    width: auto;
+    bottom: calc(var(--gutter) + 2.8rem);
+  }
+
+  .display--origin {
+    font-size: clamp(2.6rem, 13.4vw, 4.6rem);
+  }
+
+  .display--origin .line--a,
+  .display--origin .line--b {
+    display: inline-block;
+  }
+
+
+  .origin__foot {
+    margin-top: 1.2rem;
+    padding-top: 1.2rem;
+    gap: 1.1rem;
+  }
+
+  .hero__veil--origin {
+    background: linear-gradient(to top, rgb(24 15 8 / 0.86) 0%, rgb(24 15 8 / 0.58) 34%, rgb(24 15 8 / 0) 62%);
+  }
+
+}
+
+
+/* Stacked composition — set by main.ts in portrait AND in landscape viewports too narrow for a
+   side column (e.g. 4:3 tablets). Copy sits above and below the subjects instead of beside them:
+   the aircraft occupies roughly 26–66 % of the frame height. */
+[data-layout="stacked"] .act--borders {
+  top: auto;
+  translate: none;
+  bottom: calc(var(--gutter) + 3rem);
+  right: var(--gutter);
+  width: auto;
+}
+
+[data-layout="stacked"] .display--borders {
+  font-size: clamp(2.6rem, min(14vw, 7.4vh), 4.2rem);
+}
+
+[data-layout="stacked"] .display--borders .line {
+  display: inline-block;
+}
+
+
+[data-layout="stacked"] .hero__veil--borders {
+  background: linear-gradient(to top, rgb(239 230 216 / 0.92) 0%, rgb(239 230 216 / 0.62) 38%, rgb(239 230 216 / 0) 64%);
+}
+
+[data-layout="stacked"] .act--promise {
+  right: var(--gutter);
+  width: auto;
+  top: calc(var(--nav-h) + 0.6rem);
+  bottom: calc(var(--gutter) * 0.7 + 3rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+[data-layout="stacked"] .display--promise {
+  font-size: clamp(2.4rem, min(11.6vw, 6.6vh), 4rem);
+}
+
+[data-layout="stacked"] .display--promise .line--w,
+[data-layout="stacked"] .display--promise .line--t {
+  display: inline-block;
+}
+
+
+[data-layout="stacked"] .promise__foot {
+  padding-bottom: 0.2rem;
+}
+
+[data-layout="stacked"] .act--promise .lede {
+  margin-top: 0;
+}
+
+[data-layout="stacked"] .promise__cta {
+  margin-top: 1.2rem;
+}
+
+[data-layout="stacked"] .credentials {
+  margin-top: 1.3rem;
+  font-size: 0.62rem;
+  letter-spacing: 0.12em;
+}
+
+[data-layout="stacked"] .hero__veil--promise {
+  background:
+    linear-gradient(to bottom, rgb(244 240 232 / 0.86) 0%, rgb(244 240 232 / 0.5) 26%, rgb(244 240 232 / 0) 42%),
+    linear-gradient(to top, rgb(244 240 232 / 0.9) 0%, rgb(244 240 232 / 0.6) 30%, rgb(244 240 232 / 0) 42%);
+}
+
+@media (max-width: 560px) {
+  .nav__aside .btn--small {
+    display: none;
+  }
+  .nav__aside {
+    border-left: 0;
+    padding-left: 0;
+  }
+  .lede {
+    font-size: var(--step-0);
+  }
+}
+
+/* ════════════════════════════════════════════════════════════════════
+   Static mode (reduced motion / save-data / low-capability devices):
+   two composed stills; no pinning, no scrubbing.
+   ════════════════════════════════════════════════════════════════════ */
+.hero[data-mode="static"] .hero__canvas,
+.hero[data-mode="static"] .scroll-cue,
+.hero[data-mode="static"] .flightpath,
+.hero[data-mode="static"] .loader,
+.hero[data-mode="static"] .hero__veil--promise,
+.hero[data-mode="static"] .hero__veil--borders,
+.hero[data-mode="static"] .act--borders,
+.hero[data-mode="static"] .act--promise {
+  display: none;
+}
+
+.hero[data-mode="static"] .act {
+  pointer-events: auto;
+}
+
+.static-panel {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+  overflow: hidden;
+  background: var(--fa-sky) url("/media/stills/frame-239.jpg") center / cover no-repeat;
+  --promise-w: 31vw;
+}
+
+@media (max-aspect-ratio: 1/1) {
+  .static-panel {
+    background-image: url("/media/stills/frame-239-portrait.jpg");
+  }
+}
+
+.static-panel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(80% 100% at 0% 18%, rgb(244 240 232 / 0.82) 0%, rgb(244 240 232 / 0.5) 38%, rgb(244 240 232 / 0) 70%);
+}
+
+.static-panel .act {
+  pointer-events: auto;
+}
+
+@media (max-aspect-ratio: 1/1) {
+  .static-panel::before {
+    background:
+      linear-gradient(to bottom, rgb(244 240 232 / 0.86) 0%, rgb(244 240 232 / 0.5) 26%, rgb(244 240 232 / 0) 42%),
+      linear-gradient(to top, rgb(244 240 232 / 0.9) 0%, rgb(244 240 232 / 0.6) 30%, rgb(244 240 232 / 0) 42%);
+  }
+  .static-panel .act--promise {
+    bottom: var(--gutter);
+  }
+}

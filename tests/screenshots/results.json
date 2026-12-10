@@ -1,0 +1,497 @@
+[
+  {
+    "name": "desktop: cinematic mode ready",
+    "ok": true,
+    "detail": "1589 ms to first scrubbable state"
+  },
+  {
+    "name": "desktop: first frame not black",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "desktop: layout",
+    "ok": true,
+    "detail": "column"
+  },
+  {
+    "name": "desktop: no black frames across 11 points",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "desktop: no copy collides with window / aircraft",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "desktop: navigation contrast ≥ 4.5:1 where visible",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "desktop: forward and reverse scrub reach identical state",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "desktop: all frames loaded",
+    "ok": true,
+    "detail": "240/240"
+  },
+  {
+    "name": "desktop: JS heap after full load",
+    "ok": true,
+    "detail": "10 MB"
+  },
+  {
+    "name": "desktop: slow forward wheel",
+    "ok": true,
+    "detail": "draws=108 worstFrame=117ms"
+  },
+  {
+    "name": "desktop: fast forward wheel",
+    "ok": true,
+    "detail": "draws=17 worstFrame=67ms"
+  },
+  {
+    "name": "desktop: reverse wheel",
+    "ok": true,
+    "detail": "draws=56 worstFrame=133ms"
+  },
+  {
+    "name": "desktop: rapid direction changes",
+    "ok": true,
+    "detail": "draws=69 worstFrame=67ms"
+  },
+  {
+    "name": "desktop: pin releases into following content",
+    "ok": true,
+    "detail": "{\"afterTop\":360,\"vh\":900,\"progress\":1}"
+  },
+  {
+    "name": "desktop: no horizontal overflow",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "desktop: cumulative layout shift",
+    "ok": true,
+    "detail": "0.0038"
+  },
+  {
+    "name": "desktop: focusing Act 04 CTA scrolls film to it",
+    "ok": true,
+    "detail": "progress=0.960"
+  },
+  {
+    "name": "desktop: prototype nav controls are disabled, not fake links",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "desktop: no console errors",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "wide: cinematic mode ready",
+    "ok": true,
+    "detail": "627 ms to first scrubbable state"
+  },
+  {
+    "name": "wide: first frame not black",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "wide: layout",
+    "ok": true,
+    "detail": "column"
+  },
+  {
+    "name": "wide: no black frames across 11 points",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "wide: no copy collides with window / aircraft",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "wide: navigation contrast ≥ 4.5:1 where visible",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "wide: forward and reverse scrub reach identical state",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "wide: all frames loaded",
+    "ok": true,
+    "detail": "240/240"
+  },
+  {
+    "name": "wide: JS heap after full load",
+    "ok": true,
+    "detail": "10 MB"
+  },
+  {
+    "name": "wide: slow forward wheel",
+    "ok": true,
+    "detail": "draws=109 worstFrame=117ms"
+  },
+  {
+    "name": "wide: fast forward wheel",
+    "ok": true,
+    "detail": "draws=16 worstFrame=67ms"
+  },
+  {
+    "name": "wide: reverse wheel",
+    "ok": true,
+    "detail": "draws=55 worstFrame=67ms"
+  },
+  {
+    "name": "wide: rapid direction changes",
+    "ok": true,
+    "detail": "draws=72 worstFrame=117ms"
+  },
+  {
+    "name": "wide: pin releases into following content",
+    "ok": true,
+    "detail": "{\"afterTop\":352,\"vh\":880,\"progress\":1}"
+  },
+  {
+    "name": "wide: no horizontal overflow",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "wide: cumulative layout shift",
+    "ok": true,
+    "detail": "0.0034"
+  },
+  {
+    "name": "wide: focusing Act 04 CTA scrolls film to it",
+    "ok": true,
+    "detail": "progress=0.960"
+  },
+  {
+    "name": "wide: prototype nav controls are disabled, not fake links",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "wide: no console errors",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "laptop: cinematic mode ready",
+    "ok": true,
+    "detail": "629 ms to first scrubbable state"
+  },
+  {
+    "name": "laptop: first frame not black",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "laptop: layout",
+    "ok": true,
+    "detail": "column"
+  },
+  {
+    "name": "laptop: no black frames across 11 points",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "laptop: no copy collides with window / aircraft",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "laptop: navigation contrast ≥ 4.5:1 where visible",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "laptop: forward and reverse scrub reach identical state",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "laptop: all frames loaded",
+    "ok": true,
+    "detail": "240/240"
+  },
+  {
+    "name": "laptop: JS heap after full load",
+    "ok": true,
+    "detail": "10 MB"
+  },
+  {
+    "name": "laptop: slow forward wheel",
+    "ok": true,
+    "detail": "draws=124 worstFrame=100ms"
+  },
+  {
+    "name": "laptop: fast forward wheel",
+    "ok": true,
+    "detail": "draws=11 worstFrame=50ms"
+  },
+  {
+    "name": "laptop: reverse wheel",
+    "ok": true,
+    "detail": "draws=70 worstFrame=83ms"
+  },
+  {
+    "name": "laptop: rapid direction changes",
+    "ok": true,
+    "detail": "draws=85 worstFrame=83ms"
+  },
+  {
+    "name": "laptop: pin releases into following content",
+    "ok": true,
+    "detail": "{\"afterTop\":288,\"vh\":720,\"progress\":1}"
+  },
+  {
+    "name": "laptop: no horizontal overflow",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "laptop: cumulative layout shift",
+    "ok": true,
+    "detail": "0.0062"
+  },
+  {
+    "name": "laptop: focusing Act 04 CTA scrolls film to it",
+    "ok": true,
+    "detail": "progress=0.960"
+  },
+  {
+    "name": "laptop: prototype nav controls are disabled, not fake links",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "laptop: no console errors",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "tablet: cinematic mode ready",
+    "ok": true,
+    "detail": "871 ms to first scrubbable state"
+  },
+  {
+    "name": "tablet: first frame not black",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "tablet: layout",
+    "ok": true,
+    "detail": "stacked"
+  },
+  {
+    "name": "tablet: no black frames across 11 points",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "tablet: no copy collides with window / aircraft",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "tablet: navigation contrast ≥ 4.5:1 where visible",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "tablet: forward and reverse scrub reach identical state",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "tablet: all frames loaded",
+    "ok": true,
+    "detail": "240/240"
+  },
+  {
+    "name": "tablet: JS heap after full load",
+    "ok": true,
+    "detail": "10 MB"
+  },
+  {
+    "name": "tablet: slow forward wheel",
+    "ok": true,
+    "detail": "draws=131 worstFrame=84ms"
+  },
+  {
+    "name": "tablet: fast forward wheel",
+    "ok": true,
+    "detail": "draws=12 worstFrame=100ms"
+  },
+  {
+    "name": "tablet: reverse wheel",
+    "ok": true,
+    "detail": "draws=62 worstFrame=100ms"
+  },
+  {
+    "name": "tablet: rapid direction changes",
+    "ok": true,
+    "detail": "draws=90 worstFrame=100ms"
+  },
+  {
+    "name": "tablet: pin releases into following content",
+    "ok": true,
+    "detail": "{\"afterTop\":307,\"vh\":768,\"progress\":1}"
+  },
+  {
+    "name": "tablet: no horizontal overflow",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "tablet: cumulative layout shift",
+    "ok": true,
+    "detail": "0.0067"
+  },
+  {
+    "name": "tablet: focusing Act 04 CTA scrolls film to it",
+    "ok": true,
+    "detail": "progress=0.960"
+  },
+  {
+    "name": "tablet: prototype nav controls are disabled, not fake links",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "tablet: no console errors",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "mobile: cinematic mode ready",
+    "ok": true,
+    "detail": "614 ms to first scrubbable state"
+  },
+  {
+    "name": "mobile: first frame not black",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "mobile: layout",
+    "ok": true,
+    "detail": "stacked"
+  },
+  {
+    "name": "mobile: no black frames across 11 points",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "mobile: no copy collides with window / aircraft",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "mobile: navigation contrast ≥ 4.5:1 where visible",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "mobile: forward and reverse scrub reach identical state",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "mobile: all frames loaded",
+    "ok": true,
+    "detail": "240/240"
+  },
+  {
+    "name": "mobile: JS heap after full load",
+    "ok": true,
+    "detail": "10 MB"
+  },
+  {
+    "name": "mobile: slow forward wheel",
+    "ok": true,
+    "detail": "draws=122 worstFrame=67ms"
+  },
+  {
+    "name": "mobile: fast forward wheel",
+    "ok": true,
+    "detail": "draws=14 worstFrame=67ms"
+  },
+  {
+    "name": "mobile: reverse wheel",
+    "ok": true,
+    "detail": "draws=66 worstFrame=50ms"
+  },
+  {
+    "name": "mobile: rapid direction changes",
+    "ok": true,
+    "detail": "draws=95 worstFrame=50ms"
+  },
+  {
+    "name": "mobile: pin releases into following content",
+    "ok": true,
+    "detail": "{\"afterTop\":338,\"vh\":844,\"progress\":1}"
+  },
+  {
+    "name": "mobile: no horizontal overflow",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "mobile: cumulative layout shift",
+    "ok": true,
+    "detail": "0.0037"
+  },
+  {
+    "name": "mobile: focusing Act 04 CTA scrolls film to it",
+    "ok": true,
+    "detail": "progress=0.960"
+  },
+  {
+    "name": "mobile: prototype nav controls are disabled, not fake links",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "mobile: no console errors",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "reduced-motion: static mode",
+    "ok": true,
+    "detail": "static"
+  },
+  {
+    "name": "reduced-motion: no sequence frames requested",
+    "ok": true,
+    "detail": "0 requests"
+  },
+  {
+    "name": "reduced-motion: promise copy clear of aircraft",
+    "ok": true,
+    "detail": "max right 487 / limit 487"
+  },
+  {
+    "name": "reduced-motion: no errors",
+    "ok": true,
+    "detail": ""
+  }
+]
