@@ -8,10 +8,10 @@ gsap.registerPlugin(ScrollTrigger, SplitText);
 
 const $$ = <T extends Element = HTMLElement>(s: string, root: ParentNode = document) => [...root.querySelectorAll<T>(s)];
 
-/* ── Headlines: each line rises from behind its own baseline; the italic phrase lands a beat later.
-   Display and Statement titles only. The arrival sentence keeps its own scroll-lit effect. */
+/* Short headlines arrive as phrases. Long editorial titles open a line at a time. */
 export function headlineReveals() {
   for (const title of $$(".section-title, .companies__ask")) {
+    const lineLed = !!title.closest(".archive, .companies, .care");
     SplitText.create(title, {
       type: "lines, words",
       mask: "lines",
@@ -19,29 +19,28 @@ export function headlineReveals() {
       wordsClass: "rv-word",
       autoSplit: true,
       onSplit(self) {
-        const accent = self.words.filter((w) => w.closest("em"));
-        const plain = self.lines;
+        const accent = self.words.filter((word) => word.closest("em"));
+        const plain = self.words.filter((word) => !word.closest("em"));
         const tl = gsap.timeline({
-          scrollTrigger: { trigger: title, start: "top 86%", toggleActions: "play none none none" },
+          scrollTrigger: { trigger: title, start: "clamp(top 89%)", toggleActions: "play none none none" },
         });
-        tl.from(plain, { yPercent: 115, duration: 1.15, ease: "expo.out", stagger: 0.08 }, 0);
-        if (accent.length)
-          tl.from(
-            accent,
-            { yPercent: 55, rotate: -5, opacity: 0, transformOrigin: "0% 100%", duration: 1.05, ease: "expo.out", stagger: 0.05 },
-            0.32,
-          );
+        if (lineLed) {
+          tl.from(self.lines, { yPercent: 108, opacity: 0.48, duration: 0.87, ease: "power4.out", stagger: 0.105 }, 0);
+          if (accent.length) tl.from(accent, { x: 9, opacity: 0.7, duration: 0.76, ease: "power3.out", stagger: 0.04 }, 0.12);
+        } else {
+          if (plain.length) tl.from(plain, { yPercent: 104, duration: 0.67, ease: "power3.out", stagger: 0.055 }, 0);
+          if (accent.length) tl.from(accent, { yPercent: 106, opacity: 0.45, duration: 0.82, ease: "power4.out", stagger: 0.065 }, 0.16);
+        }
         return tl;
       },
     });
   }
 }
 
-/* ── Arrival figures: numbers count up once, the IATA word mark sets letter by letter. ── */
+/* Reveal the printed figures without animating their factual values. */
 export function arrivalFigures() {
   const strip = document.querySelector<HTMLElement>(".figures");
   if (!strip) return;
-  const counters = $$<HTMLElement>("[data-count]", strip);
   const word = strip.querySelector<HTMLElement>("[data-letters]");
   let letters: HTMLElement[] = [];
   if (word) {
@@ -57,20 +56,10 @@ export function arrivalFigures() {
       return s;
     });
   }
-  // Hold the counters at their start values until the strip arrives.
-  for (const c of counters) c.textContent = c.dataset.from ?? "0";
   const items = $$(".figures__item", strip);
   const tl = gsap.timeline({ scrollTrigger: { trigger: strip, start: "top 88%", toggleActions: "play none none none" } });
-  tl.from(items, { y: 26, opacity: 0, duration: 0.9, ease: "power3.out", stagger: 0.1 }, 0);
-  counters.forEach((c, i) => {
-    const state = { v: Number(c.dataset.from ?? 0) };
-    tl.to(
-      state,
-      { v: Number(c.dataset.count), duration: 1.6, ease: "power3.out", onUpdate: () => (c.textContent = String(Math.round(state.v))) },
-      0.15 + i * 0.1,
-    );
-  });
-  if (letters.length) tl.from(letters, { yPercent: 100, opacity: 0, duration: 0.7, ease: "expo.out", stagger: 0.07 }, 0.45);
+  tl.from(items, { y: 16, opacity: 0.72, duration: 0.7, ease: "power3.out", stagger: 0.085 }, 0);
+  if (letters.length) tl.from(letters, { yPercent: 100, opacity: 0, duration: 0.64, ease: "power4.out", stagger: 0.045 }, 0.22);
 }
 
 /* ── Archive prints lean towards the pointer, like lifting a photo off the wall. ── */

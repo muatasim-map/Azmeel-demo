@@ -71,8 +71,9 @@ export function initEnquiry(scrollTo: (el: HTMLElement, after?: () => void) => v
         form.querySelector<HTMLInputElement>('input[name="destination"]')!.value = destination;
       }
       form.dispatchEvent(new CustomEvent("enquiry:open"));
-      const section = document.getElementById("plan")!;
-      scrollTo(section, () => {
+      const narrow = matchMedia("(max-width: 899px), (max-aspect-ratio: 1/1)").matches;
+      const target = narrow ? form : document.getElementById("plan")!;
+      scrollTo(target, () => {
         const next =
           mode === "company"
             ? form.querySelector<HTMLInputElement>('input[name="company"]')

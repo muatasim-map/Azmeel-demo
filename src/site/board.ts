@@ -23,39 +23,43 @@ export function createBoard(el: HTMLElement, motion: boolean) {
     return cells;
   });
 
-  let token = 0;
-
-  const setField = (cells: HTMLSpanElement[], text: string, run: number, delayBase: number) => {
-    const target = text.toUpperCase().padEnd(cells.length, " ").slice(0, cells.length);
-    cells.forEach((cell, i) => {
-      const final = target[i];
-      if (cell.textContent === final) return;
-      if (!motion) {
-        cell.textContent = final;
-        return;
-      }
-      let steps = 3 + Math.floor(Math.random() * 5);
-      const tick = () => {
-        if (run !== token) return;
-        cell.classList.remove("is-flipping");
-        void cell.offsetWidth; // restart the flap animation
-        cell.classList.add("is-flipping");
-        if (steps-- > 0) {
-          cell.textContent = GLYPHS[1 + Math.floor(Math.random() * (GLYPHS.length - 1))];
-          window.setTimeout(tick, 55);
-        } else {
-          cell.textContent = final;
-        }
-      };
-      window.setTimeout(tick, delayBase + i * 28);
-    });
-  };
+  let frame = 0;
 
   return {
     show(data: BoardData) {
-      const run = ++token;
-      setField(fields[0], data.title, run, 0);
-      data.rows.forEach((row, r) => row.forEach((text, c) => setField(fields[1 + r * 3 + c], text, run, 120 + r * 140 + c * 60)));
+      cancelAnimationFrame(frame);
+      const pending: { cell: HTMLSpanElement; final: string; delay: number; step: number }[] = [];
+      const queueField = (field: number, text: string, delay: number) => {
+        const cells = fields[field];
+        const target = text.toUpperCase().padEnd(cells.length, " ");
+        cells.forEach((cell, i) => {
+          cell.classList.remove("is-flipping");
+          if (cell.textContent === target[i]) return;
+          if (motion) pending.push({ cell, final: target[i], delay: delay + i * 22, step: -1 });
+          else cell.textContent = target[i];
+        });
+      };
+      queueField(0, data.title, 0);
+      data.rows.forEach((row, r) => row.forEach((text, c) => queueField(1 + r * 3 + c, text, 100 + r * 110 + c * 45)));
+      if (!pending.length) return;
+
+      const start = performance.now();
+      const tick = (now: number) => {
+        let active = false;
+        for (const flap of pending) {
+          if (flap.step === 4) continue;
+          const step = Math.min(4, Math.floor((now - start - flap.delay) / 60));
+          if (step >= 0 && step !== flap.step) {
+            flap.step = step;
+            const spinning = step < 4;
+            flap.cell.classList.toggle("is-flipping", spinning);
+            flap.cell.textContent = spinning ? GLYPHS[1 + Math.floor(Math.random() * (GLYPHS.length - 1))] : flap.final;
+          }
+          if (flap.step < 4) active = true;
+        }
+        if (active) frame = requestAnimationFrame(tick);
+      };
+      frame = requestAnimationFrame(tick);
     },
   };
 }

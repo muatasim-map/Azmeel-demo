@@ -107,27 +107,33 @@ const FILM_DEADLINE_MS = 8000;
 async function enterCinematic() {
   const early = freshAtTop();
   const release = early ? holdScroll() : () => {};
-  const s = mountSequence(pickSource());
+  let s: FrameSequence;
+  try {
+    s = mountSequence(pickSource());
+  } catch (error) {
+    release();
+    throw error;
+  }
   // First 17 frames of the coarse pass = the whole timeline at 1/16 density + both ends.
   const fonts = Promise.race([document.fonts.ready, wait(1500)]);
 
   // The headline enters over the poster as soon as the poster and fonts are in.
-  let introPlayed = false;
+  let intro: gsap.core.Timeline | undefined;
+  const settleIntro = () => { if (intro?.isActive()) intro.progress(1); };
   if (early) {
     void Promise.all([fonts, posterReady()]).then(() => {
-      if (hero.dataset.mode !== "loading" || introPlayed) return;
+      if (hero.dataset.mode !== "loading" || intro) return;
       hero.dataset.intro = "on";
-      introPlayed = true;
-      playIntro(hero);
+      intro = playIntro(hero);
     });
   }
 
   const film = Promise.all([s.load(17), fonts]).then(() => "film" as const);
   const deadline = wait(Math.max(0, FILM_DEADLINE_MS - performance.now())).then(() => "late" as const);
-  const outcome = await Promise.race([film, deadline]);
-  release();
+  const outcome = await Promise.race([film, deadline]).finally(release);
 
   if (outcome === "late") {
+    settleIntro();
     s.destroy();
     seq = null;
     delete hero.dataset.intro;
@@ -135,15 +141,12 @@ async function enterCinematic() {
     return;
   }
 
-  chor = buildChoreography(hero, () => seq);
+  chor = buildChoreography(hero, () => seq, settleIntro);
   chor.redraw(); // also correct if the page was restored mid-scroll
   hero.dataset.mode = "cinematic";
   delete hero.dataset.intro;
 
-  if (!introPlayed && chor.trigger.progress < 0.02) {
-    introPlayed = true;
-    playIntro(hero);
-  }
+  if (!intro && chor.trigger.progress < 0.02) intro = playIntro(hero);
   initSite({ motion: true });
 
   // Keep canvas resolution and source aspect in step with the viewport.

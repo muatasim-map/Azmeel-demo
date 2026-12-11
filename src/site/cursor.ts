@@ -10,7 +10,7 @@ const LABELS: [string, string][] = [
   [".print .print__open", "View moment"],
   [".cert .print__open", "View award"],
   [".honours", "Our achievements"],
-  [".frame", "Plan"],
+  [".frame [data-plan], .departures__plan", "Plan"],
   [".sign summary", "Open"],
   [".wordmark.is-landed", "Relax"],
   ["[data-cursor-scroll]", ""], // word comes from the attribute: "Scroll" or "Our story"
@@ -35,7 +35,6 @@ export function initCursor(pinQuery: string) {
   const ring = el.querySelector<HTMLElement>(".cursor__ring")!;
   const dot = el.querySelector<HTMLElement>(".cursor__dot")!;
   const label = el.querySelector<HTMLElement>(".cursor__label")!;
-  root.classList.add("has-cursor");
 
   // The pinned horizontal strips say "Scroll" only while they are actually pinned.
   const pinned = matchMedia(pinQuery);
@@ -90,6 +89,7 @@ export function initCursor(pinQuery: string) {
     "pointermove",
     (e) => {
       if (e.pointerType !== "mouse") return;
+      root.classList.add("has-cursor");
       el.classList.remove("is-hidden");
       ringX(e.clientX);
       ringY(e.clientY);
@@ -110,7 +110,10 @@ export function initCursor(pinQuery: string) {
     },
     { passive: true },
   );
-  document.addEventListener("pointerleave", () => el.classList.add("is-hidden"));
+  document.addEventListener("pointerleave", () => {
+    el.classList.add("is-hidden");
+    root.classList.remove("has-cursor");
+  });
   document.addEventListener("pointerdown", () => el.classList.add("is-down"));
   document.addEventListener("pointerup", () => el.classList.remove("is-down"));
   // A modal dialog sits in the top layer above the cursor: hand back the system pointer while it is open.
@@ -128,7 +131,7 @@ function depthOf(n: Element) {
   return d;
 }
 
-/* Main buttons lean towards the pointer and spring back when it leaves. Uses the CSS `translate`
+/* Main buttons lean towards the pointer and settle when it leaves. Uses the CSS `translate`
    property so it never fights GSAP transforms the hero choreography puts on the same elements. */
 function magnetic() {
   const strength = 0.32;
@@ -137,7 +140,7 @@ function magnetic() {
     const state = { x: 0, y: 0 };
     const apply = () => (btn.style.translate = `${state.x.toFixed(2)}px ${state.y.toFixed(2)}px`);
     const to = (x: number, y: number, back = false) =>
-      gsap.to(state, { x, y, duration: back ? 0.9 : 0.45, ease: back ? "elastic.out(1, 0.45)" : "power3.out", overwrite: true, onUpdate: apply });
+      gsap.to(state, { x, y, duration: back ? 0.48 : 0.38, ease: "power3.out", overwrite: true, onUpdate: apply });
     const zone = btn;
     zone.addEventListener("pointermove", (e) => {
       if (e.pointerType !== "mouse") return;
@@ -146,7 +149,7 @@ function magnetic() {
       const dy = e.clientY - (r.top + r.height / 2);
       const max = Math.max(r.width, r.height) * reach;
       if (Math.hypot(dx, dy) > max) return;
-      to(dx * strength, dy * strength * 1.2);
+      to(gsap.utils.clamp(-7, 7, dx * strength), gsap.utils.clamp(-5, 5, dy * strength));
     });
     zone.addEventListener("pointerleave", () => to(0, 0, true));
   }

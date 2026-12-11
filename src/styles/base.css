@@ -14,7 +14,7 @@ body {
   margin: 0;
   font-family: var(--font-sans);
   font-size: var(--step-0);
-  line-height: 1.5;
+  line-height: var(--lh-body);
   color: var(--fa-ink);
   background: var(--fa-linen);
   overflow-x: clip;

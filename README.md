@@ -59,5 +59,5 @@ Marked in the HTML with `data-confirm`:
 - The aircraft nose track is hand-measured on 14 frames and interpolated (automatic detection was unreliable); it is accurate to a few percent of frame width.
 - The mobile crop is a fixed art-directed window; it was reviewed visually, not on devices.
 - Scroll restoration mid-film is handled but only lightly tested.
-- Fonts: Instrument Serif, Manrope, IBM Plex Sans Arabic (self-hosted via Fontsource, all OFL). Confirm the brand wants these.
+- Fonts: Newsreader, Geist, IBM Plex Mono and IBM Plex Sans Arabic (self-hosted via Fontsource, all OFL).
 - The logo is the supplied SVG, only re-framed (whitespace trimmed); PNG/favicons are derived from it.

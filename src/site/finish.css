@@ -104,9 +104,8 @@ html.cursor-paused .cursor { opacity: 0; }
 .cursor.is-disabled .cursor__ring::before { opacity: 0.35; }
 .cursor.is-down .cursor__ring::before { scale: 0.86; }
 
-/* ── Headline reveals (SplitText line masks) ──────────────────────── */
-.rv-line { will-change: transform; }
-.rv-word { will-change: transform; }
+/* Let the serif's descenders breathe inside the temporary SplitText masks. */
+.rv-line-mask { overflow-clip-margin: 0.12em; }
 
 /* ── 02 · Arrival: tighter, with a figures strip ──────────────────── */
 .arrival { padding: calc(var(--section-pad) * 0.72) var(--gutter) calc(var(--section-pad) * 0.5); }
@@ -490,6 +489,15 @@ html.motion-on.is-night .grain { opacity: 0.16; }
   color: var(--fa-ink);
   filter: drop-shadow(0 10px 14px rgb(12 31 68 / 0.28));
 }
+
+@media (max-width: 640px) {
+  .wordmark__text--outline,
+  .wordmark__text--cloud,
+  .wordmark__cloud,
+  .wordmark__plane { display: none; }
+  .wordmark .wordmark__text--solid { -webkit-mask-image: none; mask-image: none; }
+}
+
 /* RTL pages still read "Fly Azmeel" left to right; the flight follows the word. */
 [dir="rtl"] .wordmark { direction: ltr; }
 

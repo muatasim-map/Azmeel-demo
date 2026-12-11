@@ -1,6 +1,5 @@
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import Lenis from "lenis";
 import { createBoard } from "./board";
 import { initEnquiry, type Enquiry } from "./enquiry";
 import { initCursor } from "./cursor";
@@ -8,6 +7,7 @@ import { headlineReveals, arrivalFigures, printTilt, wordmark } from "./finish";
 import { boardingPass } from "./pass";
 import { chartStamps } from "./stamp";
 import { M } from "./motion";
+import { createScrollNavigation } from "./scroll";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -28,7 +28,6 @@ const SKY: Record<string, string> = {
 };
 
 let started = false;
-let lenis: Lenis | null = null;
 
 /** Wide landscape screens get the pinned horizontal sequences; everything else scrolls natively. */
 const PIN_QUERY = "(min-width: 900px) and (min-aspect-ratio: 101/100)";
@@ -39,33 +38,20 @@ export function initSite({ motion }: SiteOptions) {
   const root = document.documentElement;
   root.classList.toggle("motion-on", motion);
   const isRTL = () => root.dir === "rtl";
+  const menu = initNavigationMenu();
 
-  // ── Smooth scrolling: desktop pointers only; touch stays native ──────
-  const finePointer = matchMedia("(pointer: fine)").matches && !("ontouchstart" in window && navigator.maxTouchPoints > 0);
-  if (motion && finePointer) {
-    lenis = new Lenis({ autoRaf: false, lerp: 0.11, wheelMultiplier: 0.95 });
-    lenis.on("scroll", ScrollTrigger.update);
-    gsap.ticker.add((t) => lenis?.raf(t * 1000));
-    gsap.ticker.lagSmoothing(0);
-    root.dataset.smooth = "lenis";
-  }
-
-  const scrollToEl = (el: HTMLElement, after?: () => void) => {
-    if (lenis) lenis.scrollTo(el, { duration: 1.4, onComplete: () => after?.() });
-    else {
-      el.scrollIntoView({ behavior: motion ? "smooth" : "auto", block: "start" });
-      if (after) window.setTimeout(after, motion ? 700 : 0);
-    }
-  };
+  const scrollToEl = createScrollNavigation(motion, PIN_QUERY);
 
   // In-page links (nav, footer, hero CTAs) go through the same scroller and move focus for keyboard users.
   document.addEventListener("click", (e) => {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     const a = (e.target as HTMLElement).closest<HTMLAnchorElement>('a[href^="#"]');
     if (!a) return;
     const id = a.getAttribute("href")!.slice(1);
     const target = id ? document.getElementById(id) : null;
     if (!target) return;
     e.preventDefault();
+    if (menu.contains(a)) menu.close();
     history.replaceState(null, "", `#${id}`);
     scrollToEl(target, () => {
       const focusable = target.matches("[tabindex], a, button, input") ? target : target.querySelector<HTMLElement>("h1, h2");
@@ -97,6 +83,16 @@ export function initSite({ motion }: SiteOptions) {
 
   ScrollTrigger.sort();
   ScrollTrigger.refresh();
+  // The browser resolves a deep link before the film pin inserts its scroll space.
+  // Resolve it again once the full page has its final scroll coordinates.
+  const hash = location.hash;
+  const nav = performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming | undefined;
+  const linkedSection = hash && (!nav || nav.type === "navigate") ? document.getElementById(hash.slice(1)) : null;
+  if (linkedSection?.closest("main")) {
+    requestAnimationFrame(() => {
+      if (location.hash === hash) linkedSection.scrollIntoView({ behavior: "instant", block: "start" });
+    });
+  }
   // Late-loading images change layout heights; keep trigger positions honest. Lazy images keep arriving
   // after the load event, so every image that finishes loading schedules one (debounced) refresh.
   window.addEventListener("load", () => ScrollTrigger.refresh(), { once: true });
@@ -115,6 +111,30 @@ export function initSite({ motion }: SiteOptions) {
     },
     true,
   );
+}
+
+function initNavigationMenu() {
+  const menu = $<HTMLDialogElement>("#site-menu");
+  const triggers = $$<HTMLButtonElement>("[data-open-menu]");
+  const compact = matchMedia("(max-width: 1100px)");
+  for (const button of triggers) {
+    button.addEventListener("click", () => {
+      if (menu.open) return;
+      menu.showModal();
+      button.setAttribute("aria-expanded", "true");
+    });
+  }
+  menu.addEventListener("close", () => {
+    for (const button of triggers) button.setAttribute("aria-expanded", "false");
+  });
+  menu.addEventListener("click", (event) => {
+    if (event.target === menu) menu.close();
+  });
+  compact.addEventListener("change", (event) => {
+    if (!event.matches && menu.open) menu.close();
+  });
+  document.documentElement.classList.add("menu-ready");
+  return menu;
 }
 
 /* The destination photographs start loading once the hero film has finished (or when the visitor is
@@ -236,7 +256,7 @@ function sitebar(motion: boolean) {
   }
 }
 
-/* ── 02 · Arrival: the sentence lights up word by word ───────────────── */
+/* ── 02 · Arrival: the sentence settles word by word ───────────────── */
 function arrival(motion: boolean) {
   const statement = $("[data-words]");
   const words: HTMLElement[] = [];
@@ -259,24 +279,32 @@ function arrival(motion: boolean) {
       } else split(child);
     }
   };
-  split(statement);
   if (!motion) return;
-  // The compass rose behind the statement turns ~25° through the section: the page coming onto a heading.
-  const section = statement.closest<HTMLElement>(".arrival");
-  if (section)
-    gsap.fromTo(
-      section,
-      { "--compass": -12 },
-      { "--compass": 13, ease: "none", immediateRender: true, scrollTrigger: { trigger: section, start: "top bottom", end: "bottom top", scrub: 0.8 } },
-    );
+  split(statement);
+  const section = $("#arrival");
+  const aperture = $(".arrival__window", section);
+  const landscape = gsap.matchMedia();
+  landscape.add(PIN_QUERY, () => {
+    // The cabin-window silhouette opens out into a print as the pinned film releases.
+    const tl = gsap.timeline({
+      defaults: { ease: "none" },
+      scrollTrigger: { trigger: section, start: "top 94%", end: "top 22%", scrub: 0.62 },
+    });
+    tl.fromTo(aperture, { clipPath: "inset(7% 13% round 40% 40% 36% 36%)" }, { clipPath: "inset(0% 0% round 0% 0% 0% 0%)" }, 0)
+      .fromTo($("img", aperture), { scale: 1.15, yPercent: 4 }, { scale: 1, yPercent: 0 }, 0)
+      .fromTo(section, { "--compass": -14 }, { "--compass": 7 }, 0);
+  });
   gsap.fromTo(
     words,
-    { opacity: 0.16 },
+    { yPercent: 38, opacity: 0.82, rotate: -1.5 },
     {
+      yPercent: 0,
+      rotate: 0,
       opacity: 1,
-      ease: "none",
-      stagger: 0.12,
-      scrollTrigger: { trigger: statement, start: "top 78%", end: "bottom 48%", scrub: true },
+      ease: "power3.out",
+      duration: 0.75,
+      stagger: { each: 0.055 },
+      scrollTrigger: { trigger: statement, start: "top 86%", toggleActions: "play none none none" },
     },
   );
 }
@@ -306,6 +334,13 @@ function holidays(motion: boolean, isRTL: () => boolean) {
   const reels = $$<HTMLElement>(".reel", section);
   const moods = $$<HTMLButtonElement>(".mood", section);
   const board = createBoard($(".board", section), motion);
+  const feature = $(".departures__feature", section);
+  const featureArt = $(".frame__art", feature);
+  const outgoing = $(".departures__outgoing", feature);
+  const caption = $(".departures__caption > div", feature);
+  const featureName = $(".departures__name", feature);
+  const featureRegion = $(".departures__region", feature);
+  const featurePlan = $<HTMLButtonElement>(".departures__plan", feature);
 
   const boardData = (reel: HTMLElement) => ({
     title: reel.dataset.title!,
@@ -313,6 +348,7 @@ function holidays(motion: boolean, isRTL: () => boolean) {
   });
 
   let current = reels[0].dataset.mood!;
+  let featureTransition: gsap.core.Timeline | undefined;
   for (const r of reels) r.hidden = r.dataset.mood !== current;
 
   // The board flips in the first time it scrolls into view.
@@ -335,15 +371,24 @@ function holidays(motion: boolean, isRTL: () => boolean) {
       const next = reels.find((r) => r.dataset.mood === mood)!;
       board.show(boardData(next));
       for (const r of reels) r.hidden = r !== next;
-      // The film advances: each new frame wipes in from the leading edge, like a reel moving through the gate.
+      const lead = $(".frame", next);
+      const destination = lead.dataset.dest!;
+      const previousImage = getComputedStyle(featureArt).backgroundImage;
+      feature.dataset.art = lead.dataset.art;
+      featureName.textContent = destination;
+      featureRegion.textContent = lead.dataset.country!;
+      featurePlan.dataset.plan = destination;
+      featurePlan.setAttribute("aria-label", `Plan a trip to ${destination}`);
+      // Keep the outgoing frame under the next photograph while its aperture opens.
       if (motion) {
-        const from = isRTL() ? "inset(0 100% 0 0)" : "inset(0 0 0 100%)";
-        gsap.fromTo(
-          $$(".frame__media", next),
-          { clipPath: from, x: isRTL() ? -36 : 36 },
-          { clipPath: "inset(0 0 0 0%)", x: 0, stagger: M.stagger.base, ...M.signature, clearProps: "clipPath,transform" },
-        );
-        gsap.fromTo($$(".frame__body", next), { opacity: 0 }, { opacity: 1, stagger: M.stagger.base, delay: 0.25, ...M.support, clearProps: "opacity" });
+        const settledImage = featureTransition?.isActive() && featureTransition.progress() < 0.42 ? outgoing.style.backgroundImage : previousImage;
+        featureTransition?.kill();
+        outgoing.style.backgroundImage = settledImage;
+        const side = isRTL() ? "inset(0% 85% 0% 0%)" : "inset(0% 0% 0% 85%)";
+        featureTransition = gsap.timeline({ onComplete: () => { outgoing.style.removeProperty("background-image"); } });
+        featureTransition.fromTo(featureArt, { clipPath: side, opacity: 0.62, scale: 1.07 }, {
+          clipPath: "inset(0% 0% 0% 0%)", opacity: 1, scale: 1, ...M.support, clearProps: "clipPath,opacity,transform",
+        }, 0).fromTo(caption, { y: 11, opacity: 0.6 }, { y: 0, opacity: 1, ...M.micro, clearProps: "opacity,transform" }, 0.08);
       }
     });
   }
@@ -373,13 +418,14 @@ function holidays(motion: boolean, isRTL: () => boolean) {
         start: "center center",
         end: () => `+=${distance()}`,
         pin: true,
-        scrub: 0.6,
+        scrub: 0.55,
+        anticipatePin: 1,
         invalidateOnRefresh: true,
       },
     });
     const stop = followFocus(strip, slide.scrollTrigger!, distance, isRTL);
     // Parallax inside each frame, driven by the horizontal motion.
-    for (const art of $$(".frame__art", section)) {
+    for (const art of $$(".frame__art", track)) {
       gsap.fromTo(
         art,
         { xPercent: -6 },
@@ -565,33 +611,38 @@ function archive(motion: boolean, isRTL: () => boolean) {
     pin.append(craft);
     let ringCircle: SVGCircleElement | null = null;
     let travel = 0;
+    let wallSpan = 0;
     const measure = () => {
-      // The wall's own side padding is the gutter, already resolved to pixels.
       const gutter = parseFloat(getComputedStyle(wall).paddingLeft) || 0;
       travel = Math.max(0, pin.clientWidth - 2 * gutter);
+      wallSpan = distance();
+      year.measure(Number(gsap.getProperty(wall, "x")) || 0);
     };
     measure();
-    window.addEventListener("resize", measure);
     const pan = gsap.to(wall, {
       x: () => (isRTL() ? 1 : -1) * distance(),
       ease: "none",
-      // Read the wall where it really is: with scrub the wall keeps gliding after the scroll stops.
-      onUpdate: () => year.update(),
+      // All archive indicators follow the rendered wall, including its final glide after input stops.
+      onUpdate(this: gsap.core.Tween) {
+        const progress = this.progress();
+        const direction = isRTL() ? -1 : 1;
+        year.update(-direction * progress * wallSpan);
+        ringCircle ??= document.querySelector<SVGCircleElement>(".cursor__progress circle");
+        ringCircle?.style.setProperty("stroke-dashoffset", (1 - progress).toFixed(4));
+        craft.style.transform = `translate3d(${(direction * progress * travel).toFixed(1)}px,0,0)`;
+      },
       scrollTrigger: {
         trigger: pin,
         start: "top top",
         end: () => `+=${distance()}`,
         pin: true,
-        scrub: 0.8,
+        scrub: 0.7,
         invalidateOnRefresh: true,
-        onUpdate: (st) => {
-          ringCircle ??= document.querySelector<SVGCircleElement>(".cursor__progress circle");
-          ringCircle?.style.setProperty("stroke-dashoffset", (1 - st.progress).toFixed(4));
-          craft.style.transform = `translate3d(${((isRTL() ? -1 : 1) * st.progress * travel).toFixed(1)}px,0,0)`;
-        },
+        anticipatePin: 1,
+        onRefresh: measure,
       },
     });
-    year.update();
+    year.update(Number(gsap.getProperty(wall, "x")) || 0);
     for (const item of $$(".print, .cert", section)) {
       // Shorter rise, earlier finish: each print has settled before it reaches the centre of the screen.
       gsap.fromTo(item, { y: 36, opacity: 0 }, {
@@ -605,7 +656,6 @@ function archive(motion: boolean, isRTL: () => boolean) {
     const stopFocus = followFocus(pin, pan.scrollTrigger!, distance, isRTL);
     return () => {
       stopFocus();
-      window.removeEventListener("resize", measure);
       craft.remove();
     };
   });
@@ -625,6 +675,11 @@ function yearTicker(el: HTMLElement, items: HTMLElement[], honours?: HTMLElement
   el.append(...digits);
   const dated = items.filter((i) => i.dataset.year);
   let shown = digits.map((d) => d.textContent).join("");
+  let left = 0;
+  let right = 0;
+  let width = 0;
+  let rtl = false;
+  let marks: { at: number; year: string }[] = [];
 
   const flipTo = (next: string) => {
     const prev = shown;
@@ -637,26 +692,30 @@ function yearTicker(el: HTMLElement, items: HTMLElement[], honours?: HTMLElement
         .timeline()
         .to(d, { rotateX: -90, opacity: 0.2, duration: 0.18, ease: "power2.in", delay: i * 0.05 })
         .call(() => { d.textContent = ch; })
-        .fromTo(d, { rotateX: 90, opacity: 0.2 }, { rotateX: 0, opacity: 1, duration: 0.32, ease: "back.out(2)" });
+        .fromTo(d, { rotateX: 90, opacity: 0.2 }, { rotateX: 0, opacity: 1, duration: 0.32, ease: "power3.out" });
     });
     shown = next;
   };
 
   return {
-    update() {
-      const mid = window.innerWidth * 0.55;
-      const rtl = document.documentElement.dir === "rtl";
-      let current = dated[0]?.dataset.year ?? shown;
-      for (const item of dated) {
+    measure(wallX: number) {
+      width = window.innerWidth;
+      rtl = document.documentElement.dir === "rtl";
+      marks = dated.map((item) => {
         const r = item.getBoundingClientRect();
-        if (rtl ? r.right > window.innerWidth - mid : r.left < mid) current = item.dataset.year!;
-      }
-      if (current !== shown) flipTo(current);
-      // The Recognition list closes the wall: the year steps back so the two never overlap.
+        return { at: (rtl ? r.right : r.left) - wallX, year: item.dataset.year! };
+      });
       if (honours) {
-        const h = honours.getBoundingClientRect();
-        el.classList.toggle("is-away", rtl ? h.right > window.innerWidth * 0.12 : h.left < window.innerWidth * 0.88);
+        const r = honours.getBoundingClientRect();
+        left = r.left - wallX;
+        right = r.right - wallX;
       }
+    },
+    update(wallX: number) {
+      let current = marks[0]?.year ?? shown;
+      for (const mark of marks) if (rtl ? mark.at + wallX > width * 0.45 : mark.at + wallX < width * 0.55) current = mark.year;
+      if (current !== shown) flipTo(current);
+      if (honours) el.classList.toggle("is-away", rtl ? right + wallX > width * 0.12 : left + wallX < width * 0.88);
     },
   };
 }

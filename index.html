@@ -13,9 +13,9 @@
     <link rel="icon" type="image/svg+xml" href="/brand/flyazmeel-mark.svg" />
     <link rel="apple-touch-icon" href="/brand/favicon-192.png" />
     <!-- First-screen fonts: found now, not after the CSS is parsed (the intro waits on fonts). -->
-    <link rel="preload" as="font" type="font/woff2" crossorigin href="/node_modules/@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2" />
-    <link rel="preload" as="font" type="font/woff2" crossorigin href="/node_modules/@fontsource/instrument-serif/files/instrument-serif-latin-400-normal.woff2" />
-    <link rel="preload" as="font" type="font/woff2" crossorigin href="/node_modules/@fontsource/instrument-serif/files/instrument-serif-latin-400-italic.woff2" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="/node_modules/@fontsource-variable/geist/files/geist-latin-wght-normal.woff2" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="/node_modules/@fontsource-variable/newsreader/files/newsreader-latin-standard-normal.woff2" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="/node_modules/@fontsource-variable/newsreader/files/newsreader-latin-standard-italic.woff2" />
     <link rel="preload" as="image" href="/media/stills/frame-0.jpg" media="(min-aspect-ratio: 1/1)" fetchpriority="high" />
     <link rel="preload" as="image" href="/media/stills/frame-0-portrait.jpg" media="(max-aspect-ratio: 1/1)" fetchpriority="high" />
     <style>html,body{margin:0;background:#efe6d8}.hero__stage{position:relative;height:100svh;overflow:hidden}.loader{position:absolute;inset:0 0 auto 0;height:3px}</style>
@@ -51,6 +51,7 @@
           <div class="nav__aside">
             <button type="button" class="nav__lang soon" lang="ar" aria-disabled="true" data-soon="Arabic version" aria-label="Switch language to Arabic (coming soon)">العربية</button>
             <a class="btn btn--small" href="#plan"><span>Plan my journey</span></a>
+            <button class="menu-toggle" type="button" aria-label="Open site menu" aria-haspopup="dialog" aria-controls="site-menu" aria-expanded="false" data-open-menu><span aria-hidden="true"></span></button>
           </div>
         </header>
 
@@ -158,22 +159,47 @@
         <button type="button" class="sitebar__quiet soon" aria-disabled="true" data-soon="Agency login">Agency login</button>
         <button type="button" class="sitebar__quiet sitebar__lang soon" lang="ar" aria-disabled="true" data-soon="Arabic version" aria-label="Switch language to Arabic (coming soon)">العربية</button>
         <a class="pill" href="#plan">Plan my journey</a>
+        <button class="menu-toggle" type="button" aria-label="Open site menu" aria-haspopup="dialog" aria-controls="site-menu" aria-expanded="false" data-open-menu><span aria-hidden="true"></span></button>
       </div>
     </header>
+
+    <dialog class="site-menu" id="site-menu" aria-label="Site menu" data-lenis-prevent>
+      <div class="site-menu__panel">
+        <div class="site-menu__top">
+          <img src="/brand/flyazmeel-logo.svg" alt="Flyazmeel" width="778" height="185" />
+          <form method="dialog"><button class="site-menu__close" autofocus>Close</button></form>
+        </div>
+        <nav aria-label="Site menu">
+          <a href="#holidays">Holidays<span aria-hidden="true">↗</span></a>
+          <a href="#care">Services<span aria-hidden="true">↗</span></a>
+          <a href="#archive">About us<span aria-hidden="true">↗</span></a>
+          <a href="#companies">For companies<span aria-hidden="true">↗</span></a>
+        </nav>
+        <a class="pill pill--ink" href="#plan">Plan my journey</a>
+      </div>
+    </dialog>
 
     <main id="site" class="site">
       <!-- ═══════════════════ 02 · Arrival ═══════════════════ -->
       <section class="arrival" id="arrival" data-sky="cream" tabindex="-1" aria-labelledby="arrival-title">
-        <p class="kicker"><svg class="kicker__dot" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-waypoint" /></svg>Flyazmeel · Jubail &amp; Dammam</p>
-        <!-- Facts: profile p.1 (est. Feb 2012, Jubail head office), p.11 (Dammam office), p.7 (24-hour support). -->
-        <h2 class="arrival__statement" id="arrival-title" data-words>
-          Since 2012, from Jubail and Dammam, we’ve been taking the companies and families of Saudi&nbsp;Arabia anywhere in the world&nbsp;— with people who answer, <em>day or night.</em>
-        </h2>
+        <div class="arrival__editorial">
+          <div class="arrival__copy">
+            <p class="kicker"><svg class="kicker__dot" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-waypoint" /></svg>Flyazmeel · Jubail &amp; Dammam</p>
+            <h2 class="arrival__statement" id="arrival-title" data-words>Travel with people <em>who answer.</em></h2>
+            <!-- Facts: profile p.1, p.7, p.11. -->
+            <p class="section-lede">From Jubail and Dammam, we’ve helped Saudi companies and families travel the world since 2012.</p>
+            <a class="link-cta" href="#care">See how we help <span aria-hidden="true">→</span></a>
+          </div>
+          <figure class="arrival__photo">
+            <div class="arrival__window"><img src="/media/archive/team.jpg" alt="Members of the Flyazmeel team" width="451" height="266" loading="lazy" decoding="async" /></div>
+            <figcaption>The people behind Flyazmeel</figcaption>
+          </figure>
+        </div>
         <!-- Figures: profile p.1 (est. Feb 2012, Jubail), p.11 (Jubail + Dammam offices), p.7 (24-hour support); IATA accreditation per profile. -->
         <ul class="figures" data-confirm="credentials" aria-label="Flyazmeel in figures">
-          <li class="figures__item"><span class="figures__value"><span data-count="2012" data-from="1990">2012</span></span><span class="figures__label">Established in Jubail</span></li>
-          <li class="figures__item"><span class="figures__value"><span data-count="2">2</span></span><span class="figures__label">Offices · Jubail &amp; Dammam</span></li>
-          <li class="figures__item"><span class="figures__value"><span data-count="24">24</span><small>h</small></span><span class="figures__label">Emergency desk</span></li>
+          <li class="figures__item"><span class="figures__value">2012</span><span class="figures__label">Established in Jubail</span></li>
+          <li class="figures__item"><span class="figures__value">2</span><span class="figures__label">Offices · Jubail &amp; Dammam</span></li>
+          <li class="figures__item"><span class="figures__value">24<small>h</small></span><span class="figures__label">Emergency desk</span></li>
           <li class="figures__item"><span class="figures__value figures__value--word" data-letters>IATA</span><span class="figures__label">Accredited agency</span></li>
         </ul>
       </section>
@@ -193,17 +219,27 @@
           <button type="button" class="mood" aria-pressed="false" data-mood="home" aria-controls="filmstrip">Close to home</button>
         </div>
 
-        <!-- Split-flap departures board (decorative: the filmstrip below carries the same content). -->
-        <div class="board" aria-hidden="true">
-          <div class="board__top">
-            <span class="board__label">Departures</span>
-            <span class="board__title" data-flap="24"></span>
+        <div class="departures">
+          <div class="departures__feature" data-art="island-a">
+            <div class="departures__outgoing" aria-hidden="true"></div>
+            <div class="frame__art" aria-hidden="true"></div>
+            <div class="departures__caption">
+              <div><p class="departures__region">Indian Ocean</p><p class="departures__name">Maldives</p></div>
+              <button class="pill departures__plan" type="button" data-plan="Maldives" aria-label="Plan a trip to Maldives">Plan this trip <span aria-hidden="true">→</span></button>
+            </div>
           </div>
-          <div class="board__cols"><span>Destination</span><span>Region</span><span>Gate</span></div>
-          <div class="board__rows">
-            <div class="board__row"><span data-flap="12"></span><span data-flap="12"></span><span data-flap="2"></span></div>
-            <div class="board__row"><span data-flap="12"></span><span data-flap="12"></span><span data-flap="2"></span></div>
-            <div class="board__row"><span data-flap="12"></span><span data-flap="12"></span><span data-flap="2"></span></div>
+          <!-- Split-flap departures board (decorative: the filmstrip below carries the same content). -->
+          <div class="board" aria-hidden="true">
+            <div class="board__top">
+              <span class="board__label">Departures</span>
+              <span class="board__title" data-flap="24"></span>
+            </div>
+            <div class="board__cols"><span>Destination</span><span>Region</span><span>Gate</span></div>
+            <div class="board__rows">
+              <div class="board__row"><span data-flap="12"></span><span data-flap="12"></span><span data-flap="2"></span></div>
+              <div class="board__row"><span data-flap="12"></span><span data-flap="12"></span><span data-flap="2"></span></div>
+              <div class="board__row"><span data-flap="12"></span><span data-flap="12"></span><span data-flap="2"></span></div>
+            </div>
           </div>
         </div>
 
@@ -390,7 +426,7 @@
             </div>
           </div>
         </div>
-        <dialog class="lightbox" aria-label="Archive image">
+        <dialog class="lightbox" aria-label="Archive image" data-lenis-prevent>
           <form method="dialog"><button class="lightbox__close" aria-label="Close">Close</button></form>
           <img alt="" />
           <p class="lightbox__cap"></p>
@@ -570,14 +606,6 @@
           <p class="kicker"><svg class="kicker__dot" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-waypoint" /></svg>Plan my journey</p>
           <h2 class="section-title" id="plan-title">Relax. <em>Tell us where.</em></h2>
           <p class="section-lede">A consultant replies with options. No account, no obligation.</p>
-          <div class="contact">
-            <!-- CLIENT: WhatsApp number to be supplied. Numbers and email: profile p.11. -->
-            <!-- CLIENT CONFIRMATION REQUIRED: WhatsApp number. The button stays hidden until there is one. -->
-            <button type="button" class="contact__wa soon" aria-disabled="true" data-soon="WhatsApp" hidden><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-whatsapp" /></svg>WhatsApp <small>number coming soon</small></button>
-            <div class="contact__office"><h3><svg class="ci" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pin" /></svg>Jubail · Head office</h3><a href="tel:+966133631111"><svg class="ci" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-phone" /></svg>+966 13 363 1111</a><a href="tel:+966133624196"><svg class="ci" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-phone" /></svg>+966 13 362 4196</a></div>
-            <div class="contact__office"><h3><svg class="ci" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pin" /></svg>Dammam</h3><a href="tel:+966138463337"><svg class="ci" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-phone" /></svg>+966 13 846 3337</a></div>
-            <div class="contact__office"><h3><svg class="ci" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-mail" /></svg>Email</h3><a href="mailto:ask@flyazmeel.com">ask@flyazmeel.com</a></div>
-          </div>
         </div>
 
         <form class="enquiry" novalidate data-mode="personal">
@@ -629,10 +657,19 @@
           </div>
 
           <div class="enquiry__send">
-            <button type="submit" class="btn btn--solid"><span>Send enquiry</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow" /></svg></button>
+            <button type="submit" class="btn btn--solid" aria-describedby="enquiry-hint"><span>Prepare enquiry</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow" /></svg></button>
+            <p class="enquiry__hint" id="enquiry-hint">Review your enquiry, then send it from your email app.</p>
             <p class="enquiry__status" role="status" aria-live="polite"></p>
           </div>
         </form>
+        <aside class="contact" aria-label="Flyazmeel contact details">
+          <!-- Office numbers and email: profile p.11. -->
+          <!-- Keep WhatsApp hidden until the client supplies a number. -->
+          <button type="button" class="contact__wa soon" aria-disabled="true" data-soon="WhatsApp" hidden><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-whatsapp" /></svg>WhatsApp <small>number coming soon</small></button>
+          <div class="contact__office"><h3><svg class="ci" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pin" /></svg>Jubail · Head office</h3><a href="tel:+966133631111"><svg class="ci" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-phone" /></svg>+966 13 363 1111</a><a href="tel:+966133624196"><svg class="ci" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-phone" /></svg>+966 13 362 4196</a></div>
+          <div class="contact__office"><h3><svg class="ci" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pin" /></svg>Dammam</h3><a href="tel:+966138463337"><svg class="ci" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-phone" /></svg>+966 13 846 3337</a></div>
+          <div class="contact__office"><h3><svg class="ci" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-mail" /></svg>Email</h3><a href="mailto:ask@flyazmeel.com">ask@flyazmeel.com</a></div>
+        </aside>
       </section>
     </main>
 

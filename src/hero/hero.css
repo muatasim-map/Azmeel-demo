@@ -362,7 +362,7 @@
 
 .display--origin {
   color: var(--fa-white);
-  font-size: clamp(2.4rem, calc(var(--origin-w) / 4.35), 6.6rem);
+  font-size: clamp(2rem, calc(var(--origin-w) / 5.7), 6rem);
   text-shadow: 0 2px 36px rgb(24 15 8 / 0.3);
 }
 
@@ -398,7 +398,7 @@
 
 .display--borders {
   color: var(--fa-ink);
-  font-size: clamp(2.6rem, calc(var(--borders-w) / 3.1), 7rem);
+  font-size: clamp(2.25rem, calc(var(--borders-w) / 3.65), 6rem);
 }
 
 .display--borders em {
@@ -488,7 +488,7 @@
 
 .display--promise {
   color: var(--fa-ink);
-  font-size: clamp(2.6rem, calc(var(--promise-w) / 3.55), 6.6rem);
+  font-size: clamp(2.25rem, calc(var(--promise-w) / 4.35), 6rem);
 }
 
 .display--promise em {

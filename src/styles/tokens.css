@@ -16,15 +16,15 @@
   --fa-sky: #cfdfeb;
   --fa-white: #fbfaf7;
 
-  /* Type: three families */
-  --font-display: "Instrument Serif", "Times New Roman", serif;
-  --font-sans: "Manrope Variable", "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+  /* Display, reading, flight details and Arabic */
+  --font-display: "Newsreader Variable", Georgia, "Times New Roman", serif;
+  --font-sans: "Geist Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Menlo, Consolas, monospace;
   --font-arabic: "IBM Plex Sans Arabic", "Segoe UI", Tahoma, sans-serif;
 
   /* Type system. Titles: four sizes (the footer finale is the one deliberate exception). */
-  --fs-display: clamp(3.25rem, 1.9rem + 5vw, 6.5rem);        /* 52 → 104 */
-  --fs-statement: clamp(2.125rem, 1.4rem + 2.6vw, 4rem);     /* 34 → 64 */
+  --fs-display: clamp(2.625rem, 1.65rem + 4.6vw, 6rem);      /* 42 → 96 */
+  --fs-statement: clamp(2rem, 1.35rem + 2.45vw, 3.875rem);   /* 32 → 62 */
   --fs-title: clamp(1.75rem, 1.35rem + 1.3vw, 2.5rem);       /* 28 → 40 */
   --fs-subtitle: clamp(1.25rem, 1.1rem + 0.45vw, 1.5rem);    /* 20 → 24 */
   /* Reading: three sizes, two weights (400 / 700). */
@@ -55,8 +55,10 @@
   --radius-pill: 999px;
 
   /* Reading rhythm */
+  --lh-display: 1.04;
+  --lh-title: 1.12;
   --lh-body: 1.6;
-  --lh-lede: 1.45;
+  --lh-lede: 1.55;
   --measure: 62rem; /* section heads */
 
   /* Space */

@@ -27,9 +27,6 @@ export const FRAME_MAP: [number, number, number][] = [
   [0.86, 0.14, 239],
 ];
 
-/** Scroll distance of the pinned film, in viewport heights. */
-export const SCROLL_VH = 5;
-
 /** Progress at which the film reaches its last frame (the flight-path indicator lands here). */
 export const FILM_END = 0.86;
 
@@ -47,11 +44,13 @@ export interface Choreography {
   destroy: () => void;
 }
 
-export function buildChoreography(hero: HTMLElement, seq: () => FrameSequence | null): Choreography {
+export function buildChoreography(hero: HTMLElement, seq: () => FrameSequence | null, settleIntro: () => void): Choreography {
   const q = gsap.utils.selector(hero);
   const play = { frame: 0 };
   let lastWash = -1;
   let lastTone = -1;
+  let departed = false;
+  const compact = matchMedia("(max-width: 899px), (max-aspect-ratio: 1/1)");
 
   gsap.set(hero, { "--progress": 0, "--fp-progress": 0 });
 
@@ -75,30 +74,33 @@ export function buildChoreography(hero: HTMLElement, seq: () => FrameSequence | 
     scrollTrigger: {
       trigger: hero,
       start: "top top",
-      end: () => `+=${Math.round(window.innerHeight * SCROLL_VH)}`,
+      end: () => `+=${Math.round(window.innerHeight * (compact.matches ? 3.65 : 4.35))}`,
       pin: true,
       pinSpacing: true,
-      scrub: 0.65,
+      scrub: 0.48,
       anticipatePin: 1,
       invalidateOnRefresh: true,
-      onUpdate: (self) => {
-        const p = self.progress;
-        hero.style.setProperty("--progress", p.toFixed(4));
-        hero.style.setProperty("--fp-progress", Math.min(1, p / FILM_END).toFixed(4));
-        const w = ACT_WINDOW;
-        const active =
-          p < w.origin[1] ? "origin" : p > w.borders[0] && p < w.borders[1] ? "borders" : p > w.promise[0] ? "promise" : "none";
-        if (hero.dataset.active !== active) hero.dataset.active = active;
+      onUpdate: ({ progress }) => {
+        if (departed || progress <= 0.022) return;
+        departed = true;
+        settleIntro();
       },
     },
   });
 
   // ── Film playhead ───────────────────────────────────────────────────
   for (const [at, dur, frame] of FRAME_MAP) tl.to(play, { frame, duration: dur }, at);
-  tl.eventCallback("onUpdate", () => {
-    seq()?.draw(play.frame);
+  const render = (force = false) => {
+    const p = tl.progress();
+    seq()?.draw(play.frame, force);
     applyChrome(play.frame);
-  });
+    hero.style.setProperty("--progress", p.toFixed(4));
+    hero.style.setProperty("--fp-progress", Math.min(1, p / FILM_END).toFixed(4));
+    const w = ACT_WINDOW;
+    const active = p < w.origin[1] ? "origin" : p > w.borders[0] && p < w.borders[1] ? "borders" : p > w.promise[0] ? "promise" : "none";
+    if (hero.dataset.active !== active) hero.dataset.active = active;
+  };
+  tl.eventCallback("onUpdate", render);
 
   // ── DEPARTURE · Act 01 leaves as the camera starts to move ─────────
   tl.to(q(".scroll-cue"), { autoAlpha: 0, duration: 0.02 }, 0.004)
@@ -110,7 +112,7 @@ export function buildChoreography(hero: HTMLElement, seq: () => FrameSequence | 
   tl.to(q(".hero__veil--borders"), { opacity: 1, duration: 0.05 }, 0.13)
     .fromTo(q(".act--borders .display .line__inner"), { yPercent: 115 }, { yPercent: 0, stagger: 0.02, duration: 0.055, ease: "power3.out", immediateRender: true }, 0.15)
     .fromTo(q(".route__line i"), { scaleY: 0 }, { scaleY: 1, duration: 0.08, ease: "power1.inOut", immediateRender: true }, 0.19)
-    .fromTo(q(".stop__node"), { scale: 0 }, { scale: 1, stagger: 0.045, duration: 0.025, ease: "back.out(2)", immediateRender: true }, 0.19)
+    .fromTo(q(".stop__node"), { scale: 0 }, { scale: 1, stagger: 0.045, duration: 0.025, ease: "power3.out", immediateRender: true }, 0.19)
     .fromTo(q(".stop__value .line__inner"), { yPercent: 115 }, { yPercent: 0, stagger: 0.045, duration: 0.05, ease: "power3.out", immediateRender: true }, 0.195)
     .fromTo(q(".stop__label, .route__note"), { opacity: 0, y: 10 }, { opacity: 1, y: 0, stagger: 0.03, duration: 0.04, ease: "power2.out", immediateRender: true }, 0.21)
     // Hold while the window widens, then exit before its glass reaches the column
@@ -160,10 +162,7 @@ export function buildChoreography(hero: HTMLElement, seq: () => FrameSequence | 
     timeline: tl,
     trigger,
     scrollToProgress,
-    redraw: () => {
-      seq()?.draw(play.frame, true);
-      applyChrome(play.frame);
-    },
+    redraw: () => render(true),
     destroy() {
       hero.removeEventListener("focusin", onFocus);
       tl.scrollTrigger?.kill();
@@ -178,7 +177,7 @@ export function playIntro(hero: HTMLElement) {
   const tl = gsap.timeline({ defaults: { ease: "expo.out" } });
   tl.from(q(".nav > *"), { y: -16, opacity: 0, duration: 1.1, stagger: 0.07 }, 0)
     .from(q(".act--origin .eyebrow"), { y: 12, opacity: 0, duration: 1 }, 0.15)
-    .from(q(".act--origin .line__inner"), { y: (_i: number, el: HTMLElement) => el.offsetHeight * 1.2, duration: 1.4, stagger: 0.11 }, 0.2)
+    .from(q(".act--origin .line__inner"), { y: (_i: number, el: HTMLElement) => el.offsetHeight * 1.16, duration: 1.08, stagger: 0.1 }, 0.16)
     .from(q(".act--origin .arabic"), { opacity: 0, y: 10, duration: 1 }, 0.65)
     .from(q(".origin__foot"), { opacity: 0, y: 18, duration: 1.1 }, 0.7)
     .from(q(".flightpath, .scroll-cue"), { opacity: 0, duration: 1.2 }, 0.9);
