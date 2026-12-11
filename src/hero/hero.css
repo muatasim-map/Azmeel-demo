@@ -86,7 +86,8 @@
 .nav__wash {
   height: calc(var(--nav-h) * 1.9);
   z-index: 9;
-  opacity: var(--wash);
+  /* Never fully off: the nav keeps a light field under it on every frame of the cabin. */
+  opacity: max(0.45, var(--wash));
   background: linear-gradient(to bottom, rgb(239 230 216 / 0.96) 0%, rgb(239 230 216 / 0.7) 48%, rgb(239 230 216 / 0) 100%);
 }
 
@@ -142,12 +143,11 @@
 
 .nav__links .soon,
 .nav__lang {
-  font-size: var(--step--1);
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
   padding: 0.5rem 0;
   color: var(--fa-ink);
+  font: 700 var(--fs-ui)/1 var(--font-sans);
+  letter-spacing: var(--ls-ui);
+  text-transform: uppercase;
 }
 
 .nav__lang {
@@ -167,15 +167,13 @@
   padding: 0.28rem 0.55rem;
   background: var(--fa-ink);
   color: var(--fa-white);
-  font-family: var(--font-sans);
-  font-size: 0.62rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
   white-space: nowrap;
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.25s, translate 0.35s var(--ease-out);
+  font: 500 var(--fs-ticket)/1.4 var(--font-mono);
+  letter-spacing: var(--ls-ticket);
+  text-transform: uppercase;
 }
 
 .nav .soon:hover::after,
@@ -198,13 +196,13 @@
   background: var(--btn-bg);
   border: 1px solid var(--btn-line);
   border-radius: 999px;
-  font: 700 var(--step--1) / 1 var(--font-sans);
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
   white-space: nowrap;
   overflow: hidden;
   cursor: pointer;
   transition: color 0.45s var(--ease-out), border-color 0.45s var(--ease-out);
+  font: 700 var(--fs-ui)/1 var(--font-sans);
+  letter-spacing: var(--ls-ui);
+  text-transform: uppercase;
 }
 
 .btn span,
@@ -258,10 +256,18 @@
 
 .btn--small {
   --btn-fg: var(--fa-ink);
-  --btn-line: rgb(12 31 68 / 0.5);
+  --btn-bg: rgb(251 250 247 / 0.72);
+  --btn-line: rgb(12 31 68 / 0.55);
   padding: 0.62rem 1.1rem;
-  font-size: 0.7rem;
-  cursor: default;
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  transition: color 0.45s var(--ease-out), border-color 0.45s var(--ease-out), background-color 0.3s;
+}
+.btn--small:hover,
+.btn--small:focus-visible {
+  --btn-bg: var(--fa-ink);
+  --btn-line: var(--fa-ink);
+  color: var(--fa-white);
 }
 
 .btn--small::before {
@@ -281,9 +287,8 @@
   gap: 0.75rem;
   margin: 0 0 1.5rem;
   color: var(--fa-white);
-  font-size: var(--step--1);
-  font-weight: 700;
-  letter-spacing: 0.22em;
+  font: 700 var(--fs-label)/1.2 var(--font-sans);
+  letter-spacing: var(--ls-eyebrow);
   text-transform: uppercase;
 }
 
@@ -340,9 +345,8 @@
   margin: 0;
   max-width: 26ch;
   color: rgb(251 250 247 / 0.94);
-  font-size: var(--step-1);
-  font-weight: 500;
-  line-height: 1.42;
+  font: 400 var(--fs-lede)/1.45 var(--font-sans);
+  letter-spacing: 0;
 }
 
 .lede--ink {
@@ -462,9 +466,8 @@
 .stop__label {
   margin: 0;
   color: var(--fa-ink);
-  font-size: clamp(0.74rem, 0.68rem + 0.2vw, 0.86rem);
-  font-weight: 800;
-  letter-spacing: 0.14em;
+  font: 700 var(--fs-label)/1.2 var(--font-sans);
+  letter-spacing: var(--ls-eyebrow);
   text-transform: uppercase;
 }
 
@@ -472,9 +475,8 @@
   margin: clamp(1.1rem, 3vh, 1.8rem) 0 0;
   max-width: 30ch;
   color: rgb(12 31 68 / 0.88);
-  font-size: var(--step-0);
-  font-weight: 500;
-  line-height: 1.5;
+  font: 400 var(--fs-body)/1.6 var(--font-sans);
+  letter-spacing: 0;
 }
 
 /* ── ACT 04 — Promise: column left of the aircraft nose ──────────── */
@@ -506,11 +508,9 @@
   padding-top: 1rem;
   border-top: 1px solid rgb(12 31 68 / 0.28);
   color: rgb(12 31 68 / 0.82);
-  font-size: 0.68rem;
-  font-weight: 800;
-  letter-spacing: 0.16em;
+  font: 700 var(--fs-label)/1.2 var(--font-sans);
+  letter-spacing: var(--ls-eyebrow);
   text-transform: uppercase;
-  line-height: 1.7;
 }
 
 /* ── Flight-path progress (signature detail) ─────────────────────── */
@@ -525,12 +525,11 @@
   align-items: center;
   gap: 1.1rem;
   color: var(--fp);
-  font-size: 0.7rem;
-  font-weight: 700;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
   white-space: nowrap;
   transition: color 0.6s var(--ease-out);
+  font: 500 var(--fs-ticket)/1.4 var(--font-mono);
+  letter-spacing: var(--ls-ticket);
+  text-transform: uppercase;
 }
 
 .hero[data-fp="1"] .flightpath {
@@ -538,7 +537,7 @@
 }
 
 .flightpath__end b {
-  font-weight: 800;
+  font-weight: 700;
 }
 
 .flightpath__track {
@@ -596,9 +595,8 @@
 
 .scroll-cue__label {
   writing-mode: vertical-rl;
-  font-size: 0.66rem;
-  font-weight: 700;
-  letter-spacing: 0.24em;
+  font: 700 var(--fs-ui)/1 var(--font-sans);
+  letter-spacing: var(--ls-ui);
   text-transform: uppercase;
 }
 
@@ -633,13 +631,12 @@
   padding: 0.7rem 1.1rem;
   background: var(--fa-ink);
   color: var(--fa-white);
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.3s;
+  font: 700 var(--fs-ui)/1 var(--font-sans);
+  letter-spacing: var(--ls-ui);
+  text-transform: uppercase;
 }
 
 .toast[data-show="true"] {
@@ -674,16 +671,15 @@
   position: absolute;
   top: 12px;
   right: var(--gutter);
-  font-size: 0.62rem;
-  font-weight: 700;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
   color: var(--fa-ink);
   opacity: 0;
+  font: 500 var(--fs-ticket)/1.4 var(--font-mono);
+  letter-spacing: var(--ls-ticket);
+  text-transform: uppercase;
 }
 
-.hero[data-mode="loading"] .loader__text {
-  opacity: 0.7;
+.hero[data-mode="loading"]:not([data-intro]) .loader {
+  visibility: hidden;
 }
 
 .hero[data-loaded="true"] .loader {
@@ -697,6 +693,19 @@
   visibility: hidden;
 }
 
+/* Early entrance: the first act plays over the poster while the film finishes loading.
+   The bar stays; its caption would sit under the nav, so it steps aside. */
+.hero[data-intro] .act--origin,
+.hero[data-intro] .nav > *,
+.hero[data-intro] .flightpath,
+.hero[data-intro] .scroll-cue {
+  visibility: visible;
+}
+
+.hero[data-intro] .loader__text {
+  opacity: 0;
+}
+
 /* Pointer input only reaches the act on screen; hidden acts stay in the tab order. */
 .hero[data-active="origin"] .act--origin,
 .hero[data-active="borders"] .act--borders,
@@ -705,7 +714,9 @@
 }
 
 .nav:focus-within .nav__links,
-.nav:focus-within .nav__aside {
+.nav:focus-within .nav__aside,
+.nav:hover .nav__links,
+.nav:hover .nav__aside {
   opacity: 1 !important;
 }
 
@@ -724,9 +735,8 @@
 .after-hero__tag {
   margin: 0;
   color: var(--fa-orange);
-  font-size: var(--step--1);
-  font-weight: 800;
-  letter-spacing: 0.22em;
+  font: 700 var(--fs-label)/1.2 var(--font-sans);
+  letter-spacing: var(--ls-eyebrow);
   text-transform: uppercase;
 }
 
@@ -842,8 +852,6 @@
 
 [data-layout="stacked"] .credentials {
   margin-top: 1.3rem;
-  font-size: 0.62rem;
-  letter-spacing: 0.12em;
 }
 
 [data-layout="stacked"] .hero__veil--promise {
@@ -853,15 +861,17 @@
 }
 
 @media (max-width: 560px) {
-  .nav__aside .btn--small {
+  /* Small phones: the enquiry CTA stays reachable from the first frame; the (not yet live)
+     Arabic switch steps aside, as it does in the site bar. */
+  .nav__aside .nav__lang {
     display: none;
+  }
+  .nav__aside .btn--small {
+    padding: 0.55rem 0.9rem;
   }
   .nav__aside {
     border-left: 0;
     padding-left: 0;
-  }
-  .lede {
-    font-size: var(--step-0);
   }
 }
 

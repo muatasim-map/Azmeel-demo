@@ -1,13 +1,13 @@
-import "lenis/dist/lenis.css";
-import "./site.css";
-import "./companies.css";
-import "./art.css";
-
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lenis from "lenis";
 import { createBoard } from "./board";
 import { initEnquiry, type Enquiry } from "./enquiry";
+import { initCursor } from "./cursor";
+import { headlineReveals, arrivalFigures, printTilt, wordmark } from "./finish";
+import { boardingPass } from "./pass";
+import { chartStamps } from "./stamp";
+import { M } from "./motion";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -82,13 +82,69 @@ export function initSite({ motion }: SiteOptions) {
   care(motion);
   archive(motion, isRTL);
   companies(motion);
-  sitebar();
-  if (motion) sky();
+  chartStamps();
+  artReady();
+  sitebar(motion);
+  boardingPass(motion);
+  wordmark(motion);
+  if (motion) {
+    sky();
+    headlineReveals();
+    arrivalFigures();
+    printTilt();
+    initCursor(PIN_QUERY);
+  }
 
   ScrollTrigger.sort();
   ScrollTrigger.refresh();
-  // Late-loading images change layout heights; keep trigger positions honest.
+  // Late-loading images change layout heights; keep trigger positions honest. Lazy images keep arriving
+  // after the load event, so every image that finishes loading schedules one (debounced) refresh.
   window.addEventListener("load", () => ScrollTrigger.refresh(), { once: true });
+  let refreshTimer = 0;
+  let lastHeight = root.scrollHeight;
+  document.addEventListener(
+    "load",
+    (e) => {
+      if (!(e.target instanceof HTMLImageElement)) return;
+      clearTimeout(refreshTimer);
+      refreshTimer = window.setTimeout(() => {
+        if (Math.abs(root.scrollHeight - lastHeight) < 2) return;
+        ScrollTrigger.refresh();
+        lastHeight = root.scrollHeight;
+      }, 250);
+    },
+    true,
+  );
+}
+
+/* The destination photographs start loading once the hero film has finished (or when the visitor is
+   about three screens from the Holidays section, or after 8 s): they sit far below the fold and
+   would otherwise fetch alongside the first hero frames. Same pixels, later request. */
+function artReady() {
+  const root = document.documentElement;
+  const hero = document.getElementById("hero");
+  let done = false;
+  const observers: (IntersectionObserver | MutationObserver)[] = [];
+  const t = window.setTimeout(go, 8000);
+  function go() {
+    if (done) return;
+    done = true;
+    root.classList.add("art-ready");
+    clearTimeout(t);
+    for (const o of observers) o.disconnect();
+  }
+  if (hero?.dataset.loaded === "true") return go();
+  if (hero) {
+    const mo = new MutationObserver(() => hero.dataset.loaded === "true" && go());
+    mo.observe(hero, { attributes: true, attributeFilter: ["data-loaded"] });
+    observers.push(mo);
+  }
+  const holidays = document.getElementById("holidays");
+  if (holidays) {
+    const io = new IntersectionObserver((e) => e.some((x) => x.isIntersecting) && go(), { rootMargin: "300% 0px" });
+    io.observe(holidays);
+    observers.push(io);
+  }
 }
 
 /* ── Sky: one fixed layer blends between the sampled tones ───────────── */
@@ -101,28 +157,22 @@ function sky() {
     const from = SKY[sections[i - 1].dataset.sky!];
     const to = SKY[sections[i].dataset.sky!];
     if (from === to) continue;
-    gsap.fromTo(
-      layer,
-      { backgroundColor: from },
-      {
-        backgroundColor: to,
-        ease: "none",
-        immediateRender: false,
-        // Into night and out of it, the change happens while the corporate section's own soft edges
-        // (copy-free) cover the screen; elsewhere it blends under the incoming section.
-        scrollTrigger:
-          sections[i].dataset.sky === "night"
-            ? { trigger: sections[i], start: "top 35%", end: "top 5%", scrub: true }
-            : from === SKY.night
-              ? { trigger: sections[i], start: "top 100%", end: "top 70%", scrub: true }
-              : { trigger: sections[i], start: "top 85%", end: "top 25%", scrub: true },
-      },
-    );
+    const next = sections[i].dataset.sky;
+    // Into night and out of it, the sky layer changes while the corporate section is covering the whole
+    // screen: the visible hand-off is that section's own dusk and dawn horizons, never a half-blend
+    // of navy and cream (which is grey). Light-to-light changes are short and happen between blocks.
+    const st: ScrollTrigger.Vars =
+      next === "night"
+        ? { trigger: sections[i], start: "top -2%", end: "top -12%", scrub: true }
+        : from === SKY.night
+          ? { trigger: sections[i - 1], start: "bottom 190%", end: "bottom 140%", scrub: true }
+          : { trigger: sections[i], start: "top 72%", end: "top 42%", scrub: true };
+    gsap.fromTo(layer, { backgroundColor: from }, { backgroundColor: to, ease: "none", immediateRender: false, scrollTrigger: st });
   }
 }
 
 /* ── Site header: appears when the film releases, follows section tone ── */
-function sitebar() {
+function sitebar(motion: boolean) {
   const bar = $(".sitebar");
   const links = $$<HTMLAnchorElement>(".sitebar__links a");
   const show = (on: boolean) => {
@@ -135,8 +185,45 @@ function sitebar() {
     trigger: ".companies",
     start: "top 68px",
     end: "bottom 68px",
-    onToggle: (s) => (bar.dataset.theme = s.isActive ? "dark" : "light"),
+    onToggle: (s) => {
+      bar.dataset.theme = s.isActive ? "dark" : "light";
+      document.documentElement.classList.toggle("is-night", s.isActive);
+    },
   });
+  // The whole page as one flight along the bar's bottom edge, with a waypoint for every act: each one
+  // lights as the plane passes it, and the plane banks with the speed of the scroll.
+  const trip = $(".trip", bar);
+  const plane = $(".trip__plane", bar);
+  const stops = ["#holidays", "#care", "#archive", "#companies", "#plan"]
+    .map((id) => document.querySelector<HTMLElement>(id))
+    .filter((el): el is HTMLElement => !!el)
+    .map((sec) => {
+      const dot = document.createElement("i");
+      dot.className = "trip__wp";
+      trip.append(dot);
+      return { sec, dot, at: 0 };
+    });
+  const bank = motion ? gsap.quickTo(plane, "rotate", { duration: 0.5, ease: "power2.out" }) : null;
+  ScrollTrigger.create({
+    trigger: "#site",
+    start: "top top",
+    end: "max",
+    onUpdate: (s) => {
+      bar.style.setProperty("--trip", s.progress.toFixed(4));
+      for (const w of stops) w.dot.classList.toggle("is-passed", s.progress >= w.at - 0.002);
+      bank?.(gsap.utils.clamp(-14, 14, s.getVelocity() / -260));
+    },
+    onRefresh: (s) => {
+      const span = Math.max(1, s.end - s.start);
+      for (const w of stops) {
+        const top = w.sec.getBoundingClientRect().top + window.scrollY;
+        w.at = gsap.utils.clamp(0, 1, (top - s.start) / span);
+        w.dot.style.left = `${(w.at * 100).toFixed(2)}%`;
+      }
+    },
+  });
+  // Level off when the scroll stops.
+  if (bank) ScrollTrigger.addEventListener("scrollEnd", () => bank(0));
   for (const a of links) {
     const sec = document.querySelector(a.getAttribute("href")!);
     if (!sec) continue;
@@ -174,6 +261,14 @@ function arrival(motion: boolean) {
   };
   split(statement);
   if (!motion) return;
+  // The compass rose behind the statement turns ~25° through the section: the page coming onto a heading.
+  const section = statement.closest<HTMLElement>(".arrival");
+  if (section)
+    gsap.fromTo(
+      section,
+      { "--compass": -12 },
+      { "--compass": 13, ease: "none", immediateRender: true, scrollTrigger: { trigger: section, start: "top bottom", end: "bottom top", scrub: 0.8 } },
+    );
   gsap.fromTo(
     words,
     { opacity: 0.16 },
@@ -184,14 +279,6 @@ function arrival(motion: boolean) {
       scrollTrigger: { trigger: statement, start: "top 78%", end: "bottom 48%", scrub: true },
     },
   );
-  gsap.from(".trustmarks li", {
-    opacity: 0,
-    y: 14,
-    stagger: 0.08,
-    duration: 0.9,
-    ease: "power3.out",
-    scrollTrigger: { trigger: ".trustmarks", start: "top 88%", toggleActions: "play none none reverse" },
-  });
 }
 
 /** Keyboard focus on an off-screen item inside a pinned horizontal strip: scroll the page so the item slides into view. */
@@ -248,11 +335,29 @@ function holidays(motion: boolean, isRTL: () => boolean) {
       const next = reels.find((r) => r.dataset.mood === mood)!;
       board.show(boardData(next));
       for (const r of reels) r.hidden = r !== next;
+      // The film advances: each new frame wipes in from the leading edge, like a reel moving through the gate.
       if (motion) {
-        gsap.fromTo($$(".frame", next), { opacity: 0, y: 28 }, { opacity: 1, y: 0, stagger: 0.08, duration: 0.8, ease: "power3.out", clearProps: "opacity,transform" });
+        const from = isRTL() ? "inset(0 100% 0 0)" : "inset(0 0 0 100%)";
+        gsap.fromTo(
+          $$(".frame__media", next),
+          { clipPath: from, x: isRTL() ? -36 : 36 },
+          { clipPath: "inset(0 0 0 0%)", x: 0, stagger: M.stagger.base, ...M.signature, clearProps: "clipPath,transform" },
+        );
+        gsap.fromTo($$(".frame__body", next), { opacity: 0 }, { opacity: 1, stagger: M.stagger.base, delay: 0.25, ...M.support, clearProps: "opacity" });
       }
     });
   }
+
+  // Now boarding: pointing at a destination lights its row on the board (and its gate flaps).
+  const rows = $$(".board__row", section);
+  for (const reel of reels)
+    $$(".frame", reel).forEach((f, i) => {
+      const on = (v: boolean) => rows[i]?.classList.toggle("is-boarding", v && reel.dataset.mood === current);
+      f.addEventListener("pointerenter", () => on(true));
+      f.addEventListener("pointerleave", () => on(false));
+      f.addEventListener("focusin", () => on(true));
+      f.addEventListener("focusout", () => on(false));
+    });
 
   if (!motion) return;
   const mm = gsap.matchMedia();
@@ -293,29 +398,39 @@ function holidays(motion: boolean, isRTL: () => boolean) {
 function care(motion: boolean) {
   flightRoute(motion);
   if (!motion) return;
+  // No entrance fade here: each step arrives when the plane on the route reaches it.
   const steps = $$(".step");
-  gsap.from(steps, {
-    opacity: 0,
-    y: 40,
-    stagger: 0.12,
-    duration: 1,
-    ease: "power3.out",
-    scrollTrigger: { trigger: ".steps", start: "top 80%", toggleActions: "play none none reverse" },
+  // Each picture comes alive as the plane on the route reaches its step (flightRoute fires step:pass).
+  // Every card rests in a quiet, still-legible "waiting" state (never blank) and every scene runs the
+  // same ~0.75 s, so forward and reverse read alike. fromTo + step-scoped targets keep it deterministic.
+  const E = "power3.out";
+  const scenes: ((tl: gsap.core.Timeline, q: (s: string) => Element[]) => void)[] = [
+    (tl, q) => tl.fromTo(q(".vg-chat__typing"), { opacity: 1, scale: 1 }, { opacity: 0, scale: 0.6, duration: 0.2, immediateRender: true }, 0)
+      .fromTo(q(".vg-chat__bubble"), { scale: 0.7, opacity: 0 }, { scale: 1, opacity: 1, transformOrigin: "100% 100%", duration: 0.45, ease: "back.out(1.6)", immediateRender: true }, 0.15)
+      .fromTo(q(".vg-chat__meta"), { opacity: 0 }, { opacity: 1, duration: 0.3, immediateRender: true }, 0.45),
+    (tl, q) => tl.fromTo(q(".vg-plan span"), { x: -12, opacity: 0.3 }, { x: 0, opacity: 1, stagger: 0.12, duration: 0.45, ease: E, immediateRender: true }, 0)
+      .fromTo(q(".vg-plan svg"), { scale: 0.4 }, { scale: 1, stagger: 0.12, duration: 0.35, ease: "back.out(2)", immediateRender: true }, 0.1),
+    (tl, q) => tl.fromTo(q(".vg-stamp__mark"), { scale: 1.5, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.3, ease: "power4.in", immediateRender: true }, 0)
+      .fromTo(q(".vg-stamp__chip"), { y: 6, opacity: 0.35 }, { y: 0, opacity: 1, stagger: 0.1, duration: 0.35, ease: E, immediateRender: true }, 0.3),
+    (tl, q) => tl.fromTo(q(".vg-relax__time"), { y: 8, opacity: 0.3 }, { y: 0, opacity: 1, duration: 0.5, ease: E, immediateRender: true }, 0)
+      .fromTo(q(".vg-relax__line"), { opacity: 0 }, { opacity: 1, duration: 0.35, immediateRender: true }, 0.4),
+  ];
+  steps.forEach((step, i) => {
+    const tl = gsap.timeline({ paused: true });
+    scenes[i]?.(tl, (s) => Array.from(step.querySelectorAll(s)));
+    // The plane may already be past this step (reload mid-page): start from the finished state.
+    if (step.classList.contains("is-passed")) tl.progress(1);
+    step.addEventListener("step:pass", (e) => ((e as CustomEvent<boolean>).detail ? tl.play() : tl.reverse()));
   });
-  const tl = gsap.timeline({ scrollTrigger: { trigger: ".steps", start: "top 65%", toggleActions: "play none none reverse" } });
-  tl.from(".vg-chat__bubble", { scale: 0.6, opacity: 0, transformOrigin: "100% 100%", duration: 0.6, ease: "back.out(1.8)" }, 0.2)
-    .from(".vg-plan span", { x: -20, opacity: 0, stagger: 0.12, duration: 0.5, ease: "power3.out" }, 0.4)
-    .from(".vg-stamp__mark", { scale: 1.8, opacity: 0, duration: 0.45, ease: "power4.in" }, 0.8)
-    .from(".vg-stamp__chip", { y: 12, opacity: 0, stagger: 0.1, duration: 0.4 }, 1.1)
-    .from(".vg-relax__time", { opacity: 0, y: 12, duration: 0.8 }, 1.2);
-  gsap.from(".sign", {
-    opacity: 0,
-    y: 30,
-    stagger: 0.1,
-    duration: 0.9,
-    ease: "power3.out",
-    scrollTrigger: { trigger: ".wayfinding", start: "top 85%", toggleActions: "play none none reverse" },
-  });
+  // Wayfinding: the four sign plates swing down from their hangers like terminal signage and settle
+  // with a small overshoot; their lists follow. The motion is the object's own, not a fade-up.
+  const signs = { trigger: ".wayfinding", start: "top 85%", toggleActions: "play none none reverse" };
+  gsap.fromTo(
+    ".sign__plate",
+    { rotationX: -88, transformOrigin: "50% 0%", opacity: 0.2 },
+    { rotationX: 0, opacity: 1, duration: 1.1, ease: "back.out(2.2)", stagger: 0.09, immediateRender: true, scrollTrigger: signs },
+  );
+  gsap.fromTo(".sign ul", { opacity: 0 }, { opacity: 1, stagger: 0.09, delay: 0.35, ...M.support, immediateRender: true, scrollTrigger: { ...signs } });
 }
 
 /* The logo plane flies a dashed route past the four steps: hops between the numbers
@@ -383,7 +498,12 @@ function flightRoute(motion: boolean) {
     const angle = (Math.atan2(b.y - a.y, b.x - a.x) * 180) / Math.PI;
     const pt = mask.getPointAtLength(at);
     plane.style.transform = `translate(${pt.x}px, ${pt.y}px) rotate(${angle}deg)`;
-    items.forEach((li, i) => li.classList.toggle("is-passed", progress >= marks[i] - 0.004));
+    items.forEach((li, i) => {
+      const on = progress >= marks[i] - 0.004;
+      if (li.classList.contains("is-passed") === on) return;
+      li.classList.toggle("is-passed", on);
+      li.dispatchEvent(new CustomEvent("step:pass", { detail: on }));
+    });
   };
 
   draw();
@@ -436,21 +556,109 @@ function archive(motion: boolean, isRTL: () => boolean) {
     const pin = $(".archive__pin", section);
     const wall = $(".archive__wall", section);
     const distance = () => Math.max(0, wall.scrollWidth - window.innerWidth);
+    const year = yearTicker($(".archive__year", section), $$<HTMLElement>(".exhibit > li", section), $(".honours", section));
+    // The progress ring (cursor) and the timeline plane are driven directly: a custom property written on
+    // <html> every scroll tick would re-style the whole document.
+    const craft = document.createElement("span");
+    craft.className = "archive__craft";
+    craft.setAttribute("aria-hidden", "true");
+    pin.append(craft);
+    let ringCircle: SVGCircleElement | null = null;
+    let travel = 0;
+    const measure = () => {
+      // The wall's own side padding is the gutter, already resolved to pixels.
+      const gutter = parseFloat(getComputedStyle(wall).paddingLeft) || 0;
+      travel = Math.max(0, pin.clientWidth - 2 * gutter);
+    };
+    measure();
+    window.addEventListener("resize", measure);
     const pan = gsap.to(wall, {
       x: () => (isRTL() ? 1 : -1) * distance(),
       ease: "none",
-      scrollTrigger: { trigger: pin, start: "top top", end: () => `+=${distance()}`, pin: true, scrub: 0.6, invalidateOnRefresh: true },
+      // Read the wall where it really is: with scrub the wall keeps gliding after the scroll stops.
+      onUpdate: () => year.update(),
+      scrollTrigger: {
+        trigger: pin,
+        start: "top top",
+        end: () => `+=${distance()}`,
+        pin: true,
+        scrub: 0.8,
+        invalidateOnRefresh: true,
+        onUpdate: (st) => {
+          ringCircle ??= document.querySelector<SVGCircleElement>(".cursor__progress circle");
+          ringCircle?.style.setProperty("stroke-dashoffset", (1 - st.progress).toFixed(4));
+          craft.style.transform = `translate3d(${((isRTL() ? -1 : 1) * st.progress * travel).toFixed(1)}px,0,0)`;
+        },
+      },
     });
+    year.update();
     for (const item of $$(".print, .cert", section)) {
-      gsap.from(item, {
-        y: 60,
-        opacity: 0,
+      // Shorter rise, earlier finish: each print has settled before it reaches the centre of the screen.
+      gsap.fromTo(item, { y: 36, opacity: 0 }, {
+        y: 0,
+        opacity: 1,
         ease: "power2.out",
-        scrollTrigger: { trigger: item, containerAnimation: pan, start: "left 95%", end: "left 70%", scrub: true },
+        immediateRender: true,
+        scrollTrigger: { trigger: item, containerAnimation: pan, start: "left 100%", end: "left 78%", scrub: true },
       });
     }
-    return followFocus(pin, pan.scrollTrigger!, distance, isRTL);
+    const stopFocus = followFocus(pin, pan.scrollTrigger!, distance, isRTL);
+    return () => {
+      stopFocus();
+      window.removeEventListener("resize", measure);
+      craft.remove();
+    };
   });
+}
+
+/* The giant year behind the wall: the year of the last dated print that has reached the middle of the
+   screen. Undated prints hold the last known year (the wall runs in date order). Digits flip like the
+   departures board. */
+function yearTicker(el: HTMLElement, items: HTMLElement[], honours?: HTMLElement) {
+  const digits = [...(el.textContent ?? "").trim()].map((ch) => {
+    const d = document.createElement("span");
+    d.className = "archive__digit";
+    d.textContent = ch;
+    return d;
+  });
+  el.textContent = "";
+  el.append(...digits);
+  const dated = items.filter((i) => i.dataset.year);
+  let shown = digits.map((d) => d.textContent).join("");
+
+  const flipTo = (next: string) => {
+    const prev = shown;
+    [...next].forEach((ch, i) => {
+      const d = digits[i];
+      if (!d) return;
+      if (prev[i] === ch && d.textContent === ch) return;
+      gsap.killTweensOf(d);
+      gsap
+        .timeline()
+        .to(d, { rotateX: -90, opacity: 0.2, duration: 0.18, ease: "power2.in", delay: i * 0.05 })
+        .call(() => { d.textContent = ch; })
+        .fromTo(d, { rotateX: 90, opacity: 0.2 }, { rotateX: 0, opacity: 1, duration: 0.32, ease: "back.out(2)" });
+    });
+    shown = next;
+  };
+
+  return {
+    update() {
+      const mid = window.innerWidth * 0.55;
+      const rtl = document.documentElement.dir === "rtl";
+      let current = dated[0]?.dataset.year ?? shown;
+      for (const item of dated) {
+        const r = item.getBoundingClientRect();
+        if (rtl ? r.right > window.innerWidth - mid : r.left < mid) current = item.dataset.year!;
+      }
+      if (current !== shown) flipTo(current);
+      // The Recognition list closes the wall: the year steps back so the two never overlap.
+      if (honours) {
+        const h = honours.getBoundingClientRect();
+        el.classList.toggle("is-away", rtl ? h.right > window.innerWidth * 0.12 : h.left < window.innerWidth * 0.88);
+      }
+    },
+  };
 }
 
 /* ── 06 · Companies: laptop + phone follow the pillars ───────────────── */
@@ -507,6 +715,19 @@ function companies(motion: boolean) {
   }
 
   devices.dataset.active = "0";
+  // Entrance: the stage rises out of the dark and turns from a steep angle to its resting three-quarter
+  // view as the section arrives, scrubbed so it runs identically in reverse. The resting values match
+  // the CSS (.laptop rotateY 7deg / rotateX 2deg).
+  if (motion) {
+    gsap.fromTo(
+      $(".laptop", devices),
+      { y: 56, opacity: 0, rotationY: 18, rotationX: 9 },
+      {
+        y: 0, opacity: 1, rotationY: 7, rotationX: 2, ease: "power2.out", immediateRender: true,
+        scrollTrigger: { trigger: ".tower", start: "top 88%", end: "top 38%", scrub: 0.6 },
+      },
+    );
+  }
   for (const p of pillars) {
     ScrollTrigger.create({
       trigger: p,

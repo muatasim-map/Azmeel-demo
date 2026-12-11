@@ -1,11 +1,3 @@
-import "@fontsource/instrument-serif/400.css";
-import "@fontsource/instrument-serif/400-italic.css";
-import "@fontsource-variable/manrope";
-import "@fontsource/ibm-plex-sans-arabic/arabic-400.css";
-import "./styles/tokens.css";
-import "./styles/base.css";
-import "./hero/hero.css";
-
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { FrameSequence, DESKTOP, MOBILE, viewX, noseAt, WINDOW, BORDERS_GLASS_L, type SequenceSource } from "./hero/sequence";
@@ -69,17 +61,89 @@ function mountSequence(src: SequenceSource) {
   return s;
 }
 
+const wait = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
+
+/** The poster is the film's first frame, already preloaded: resolve once it can paint. */
+function posterReady(): Promise<void> {
+  const bg = getComputedStyle(hero.querySelector(".hero__poster")!).backgroundImage;
+  const url = /url\("?(.*?)"?\)/.exec(bg)?.[1];
+  if (!url) return Promise.resolve();
+  const img = new Image();
+  img.src = url;
+  return Promise.race([img.decode().catch(() => {}), wait(4000)]);
+}
+
+/** Fresh visit at the top of the page: the first act may enter before the film is ready. */
+function freshAtTop() {
+  const nav = performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming | undefined;
+  return window.scrollY === 0 && !location.hash && (!nav || nav.type === "navigate");
+}
+
+/** Keep the page at the top until the film can follow the scroll. Returns the release. */
+function holdScroll(): () => void {
+  const block = (e: Event) => e.cancelable && e.preventDefault();
+  const keys = new Set([" ", "PageDown", "PageUp", "End", "Home", "ArrowDown", "ArrowUp"]);
+  const key = (e: KeyboardEvent) => {
+    const t = e.target;
+    // Only page-level scrolling keys: buttons, links and fields keep theirs.
+    if (keys.has(e.key) && (t === document.body || t === document.documentElement)) e.preventDefault();
+  };
+  const pin = () => window.scrollY !== 0 && window.scrollTo(0, 0);
+  window.addEventListener("wheel", block, { passive: false });
+  window.addEventListener("touchmove", block, { passive: false });
+  window.addEventListener("keydown", key);
+  window.addEventListener("scroll", pin, { passive: true });
+  return () => {
+    window.removeEventListener("wheel", block);
+    window.removeEventListener("touchmove", block);
+    window.removeEventListener("keydown", key);
+    window.removeEventListener("scroll", pin);
+  };
+}
+
+/** If the coarse frames are not in by this time after the page opened, use the static hero. */
+const FILM_DEADLINE_MS = 8000;
+
 async function enterCinematic() {
+  const early = freshAtTop();
+  const release = early ? holdScroll() : () => {};
   const s = mountSequence(pickSource());
   // First 17 frames of the coarse pass = the whole timeline at 1/16 density + both ends.
-  const fonts = Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 1500))]);
-  await Promise.all([s.load(17), fonts]);
+  const fonts = Promise.race([document.fonts.ready, wait(1500)]);
+
+  // The headline enters over the poster as soon as the poster and fonts are in.
+  let introPlayed = false;
+  if (early) {
+    void Promise.all([fonts, posterReady()]).then(() => {
+      if (hero.dataset.mode !== "loading" || introPlayed) return;
+      hero.dataset.intro = "on";
+      introPlayed = true;
+      playIntro(hero);
+    });
+  }
+
+  const film = Promise.all([s.load(17), fonts]).then(() => "film" as const);
+  const deadline = wait(Math.max(0, FILM_DEADLINE_MS - performance.now())).then(() => "late" as const);
+  const outcome = await Promise.race([film, deadline]);
+  release();
+
+  if (outcome === "late") {
+    s.destroy();
+    seq = null;
+    delete hero.dataset.intro;
+    enterStatic("slow-network");
+    return;
+  }
 
   chor = buildChoreography(hero, () => seq);
   chor.redraw(); // also correct if the page was restored mid-scroll
   hero.dataset.mode = "cinematic";
+  delete hero.dataset.intro;
 
-  if (chor.trigger.progress < 0.02) playIntro(hero);
+  if (!introPlayed && chor.trigger.progress < 0.02) {
+    introPlayed = true;
+    playIntro(hero);
+  }
   initSite({ motion: true });
 
   // Keep canvas resolution and source aspect in step with the viewport.

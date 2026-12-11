@@ -120,7 +120,8 @@ export function buildChoreography(hero: HTMLElement, seq: () => FrameSequence | 
     .to(q(".hero__veil--borders"), { opacity: 0, duration: 0.05 }, 0.315);
 
   // ── IMMERSION · chrome steps back so the footage can breathe ───────
-  tl.to(q(".nav__links, .nav__aside"), { opacity: 0, y: -8, duration: 0.03 }, 0.38)
+  // Dimmed, never gone: the navigation and enquiry CTA stay findable and clickable mid-film.
+  tl.to(q(".nav__links, .nav__aside"), { opacity: 0.55, y: -4, duration: 0.03 }, 0.38)
     .to(q(".flightpath"), { opacity: 0.4, duration: 0.03 }, 0.38)
     .to(q(".nav__links, .nav__aside"), { opacity: 1, y: 0, duration: 0.04 }, 0.66)
     .to(q(".flightpath"), { opacity: 1, duration: 0.04 }, 0.66);

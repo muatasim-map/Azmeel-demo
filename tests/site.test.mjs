@@ -227,10 +227,11 @@ async function runProfile(name) {
       await page.evaluate((i) => window.scrollTo(0, document.querySelectorAll(".pillar")[i].getBoundingClientRect().top + scrollY - innerHeight * 0.35), i);
       await wait(page, 1500);
       const st = await page.evaluate(() => {
-        const sc = [...document.querySelectorAll(".tower__stage .scene")].map((s) => Number(getComputedStyle(s).opacity));
-        return { active: document.querySelector(".tower__stage").dataset.active, on: sc.findIndex((o) => o > 0.9), stuck: document.querySelector(".tower__stage").getBoundingClientRect().top };
+        const d = document.querySelector(".tower__stage .devices");
+        const shown = [...d.querySelectorAll("[data-scene], [data-pscene]")].filter((v) => getComputedStyle(v).opacity > 0.9 && getComputedStyle(v).visibility !== "hidden").map((v) => Number(v.dataset.scene ?? v.dataset.pscene));
+        return { active: d.dataset.active, on: shown.length ? shown : ["none"], stuck: document.querySelector(".tower__stage").getBoundingClientRect().top };
       });
-      seen.push(`${st.active}/${st.on}`);
+      seen.push(`${st.active}/${st.on.includes(Number(st.active)) ? st.active : st.on.join(",")}`);
       if (i === 3 || i === 4) await page.screenshot({ path: path.join(SHOTS, `${name}-10-pillar-${i + 1}.png`) });
     }
     log(`${name}: control-tower scene follows each pillar`, seen.every((s, i) => s === `${i}/${i}`), seen.join(" "));
@@ -333,8 +334,9 @@ async function runKeyboard() {
   const f = await page.evaluate(() => ({ tag: document.activeElement?.name, dest: document.querySelector('[name="destination"]').value }));
   log("keyboard: Enter on Plan this trip lands focus inside the enquiry", f.tag === "when" && f.dest.length > 0, JSON.stringify(f));
   // Skip link works.
-  await page.evaluate(() => window.scrollTo(0, 0));
-  await wait(page, 600);
+  // From a fresh page: the previous step left focus (and the browser's focus starting point) in the form.
+  await page.goto(BASE, { waitUntil: "networkidle" });
+  await wait(page, 1500);
   await page.keyboard.press("Tab");
   const skip = await page.evaluate(() => document.activeElement?.className);
   log("keyboard: first Tab stop is the skip link", /skip-link/.test(skip), skip);

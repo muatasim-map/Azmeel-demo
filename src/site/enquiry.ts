@@ -55,6 +55,7 @@ export function initEnquiry(scrollTo: (el: HTMLElement, after?: () => void) => v
     const subject = mode === "personal" ? "Holiday enquiry" : "Corporate travel enquiry";
     const href = `mailto:${LEAD_INBOX}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join("\n"))}`;
     status.dataset.tone = "ok";
+    form.dispatchEvent(new CustomEvent("enquiry:ready"));
     status.innerHTML = "";
     status.append(
       "Prototype: online enquiries aren’t connected yet, so nothing was sent. ",
@@ -69,6 +70,7 @@ export function initEnquiry(scrollTo: (el: HTMLElement, after?: () => void) => v
       if (mode === "personal" && destination !== undefined) {
         form.querySelector<HTMLInputElement>('input[name="destination"]')!.value = destination;
       }
+      form.dispatchEvent(new CustomEvent("enquiry:open"));
       const section = document.getElementById("plan")!;
       scrollTo(section, () => {
         const next =

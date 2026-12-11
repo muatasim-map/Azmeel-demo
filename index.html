@@ -8,16 +8,21 @@
       name="description"
       content="Flyazmeel is an IATA-accredited travel management company headquartered in Jubail, Saudi Arabia, delivering corporate and leisure travel since 2012."
     />
+    <link rel="stylesheet" href="/src/styles/page.css" />
     <meta name="theme-color" content="#efe6d8" />
     <link rel="icon" type="image/svg+xml" href="/brand/flyazmeel-mark.svg" />
     <link rel="apple-touch-icon" href="/brand/favicon-192.png" />
+    <!-- First-screen fonts: found now, not after the CSS is parsed (the intro waits on fonts). -->
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="/node_modules/@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="/node_modules/@fontsource/instrument-serif/files/instrument-serif-latin-400-normal.woff2" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="/node_modules/@fontsource/instrument-serif/files/instrument-serif-latin-400-italic.woff2" />
     <link rel="preload" as="image" href="/media/stills/frame-0.jpg" media="(min-aspect-ratio: 1/1)" fetchpriority="high" />
     <link rel="preload" as="image" href="/media/stills/frame-0-portrait.jpg" media="(max-aspect-ratio: 1/1)" fetchpriority="high" />
     <style>html,body{margin:0;background:#efe6d8}.hero__stage{position:relative;height:100svh;overflow:hidden}.loader{position:absolute;inset:0 0 auto 0;height:3px}</style>
     <noscript><style>.hero .act--origin, .hero .nav > * { visibility: visible !important; } .hero .loader { display: none; }</style></noscript>
   </head>
   <body>
-    <svg class="icon-sprite" width="0" height="0" aria-hidden="true" focusable="false"><defs><symbol id="i-plane" viewBox="0 0 178.5 159.8"><path fill="currentColor" d="M22.7 0.0 L22.3 1.7 L19.8 5.0 L19.9 6.0 L20.9 6.4 L22.0 8.0 L24.6 10.0 L29.8 15.9 L34.4 19.3 L38.6 24.2 L65.0 48.7 L67.2 51.4 L68.1 51.6 L73.5 56.7 L75.5 60.3 L76.7 66.0 L76.6 71.5 L74.0 73.9 L64.5 76.6 L49.3 82.5 L46.7 82.5 L44.7 81.9 L35.9 75.2 L23.8 68.3 L18.0 63.6 L15.7 62.6 L6.1 62.6 L3.0 63.7 L0.3 66.0 L0.0 67.4 L0.7 69.8 L24.0 99.6 L27.6 105.8 L28.6 111.0 L28.6 125.6 L29.2 128.7 L29.6 149.7 L30.9 153.0 L31.4 153.4 L34.6 153.4 L36.2 152.4 L39.3 152.1 L42.8 150.1 L45.1 147.6 L47.5 142.3 L49.0 135.1 L55.9 114.0 L58.2 110.4 L63.1 109.0 L66.1 107.3 L71.6 106.0 L74.9 104.2 L86.5 101.0 L89.3 102.8 L93.5 111.0 L94.1 118.6 L93.6 119.5 L93.6 123.0 L91.1 137.0 L89.6 153.3 L88.5 156.9 L86.0 159.8 L110.6 159.8 L108.0 157.4 L108.5 151.8 L111.0 146.8 L115.1 133.1 L118.7 128.7 L123.3 126.4 L127.1 125.5 L130.0 123.6 L131.3 120.6 L131.3 119.4 L129.7 116.9 L127.3 115.8 L124.5 115.5 L122.6 113.7 L123.1 108.4 L126.4 100.6 L129.6 89.6 L134.0 84.3 L136.4 82.9 L140.9 81.9 L144.6 80.0 L146.6 79.8 L150.1 78.0 L152.4 77.7 L159.8 74.4 L168.4 71.5 L175.1 66.1 L177.4 62.5 L178.5 57.6 L177.2 51.7 L174.2 46.9 L168.0 43.1 L166.0 42.9 L164.7 42.2 L158.0 43.1 L124.9 55.0 L120.3 55.5 L117.8 54.7 L110.4 49.3 L101.9 44.7 L95.6 39.8 L95.2 38.0 L99.4 33.4 L99.9 32.1 L99.2 29.5 L97.0 27.1 L93.4 27.0 L87.3 30.0 L80.1 29.9 L73.8 27.0 L62.4 19.0 L37.5 4.1 L36.9 3.4 L36.7 1.0 L37.3 0.5 L39.2 0.5 L39.6 0.0 Z" /></symbol><symbol id="i-plane-r" viewBox="-32.8 -42.1 244 244"><path fill="currentColor" transform="rotate(27 89.2 79.9)" d="M22.7 0.0 L22.3 1.7 L19.8 5.0 L19.9 6.0 L20.9 6.4 L22.0 8.0 L24.6 10.0 L29.8 15.9 L34.4 19.3 L38.6 24.2 L65.0 48.7 L67.2 51.4 L68.1 51.6 L73.5 56.7 L75.5 60.3 L76.7 66.0 L76.6 71.5 L74.0 73.9 L64.5 76.6 L49.3 82.5 L46.7 82.5 L44.7 81.9 L35.9 75.2 L23.8 68.3 L18.0 63.6 L15.7 62.6 L6.1 62.6 L3.0 63.7 L0.3 66.0 L0.0 67.4 L0.7 69.8 L24.0 99.6 L27.6 105.8 L28.6 111.0 L28.6 125.6 L29.2 128.7 L29.6 149.7 L30.9 153.0 L31.4 153.4 L34.6 153.4 L36.2 152.4 L39.3 152.1 L42.8 150.1 L45.1 147.6 L47.5 142.3 L49.0 135.1 L55.9 114.0 L58.2 110.4 L63.1 109.0 L66.1 107.3 L71.6 106.0 L74.9 104.2 L86.5 101.0 L89.3 102.8 L93.5 111.0 L94.1 118.6 L93.6 119.5 L93.6 123.0 L91.1 137.0 L89.6 153.3 L88.5 156.9 L86.0 159.8 L110.6 159.8 L108.0 157.4 L108.5 151.8 L111.0 146.8 L115.1 133.1 L118.7 128.7 L123.3 126.4 L127.1 125.5 L130.0 123.6 L131.3 120.6 L131.3 119.4 L129.7 116.9 L127.3 115.8 L124.5 115.5 L122.6 113.7 L123.1 108.4 L126.4 100.6 L129.6 89.6 L134.0 84.3 L136.4 82.9 L140.9 81.9 L144.6 80.0 L146.6 79.8 L150.1 78.0 L152.4 77.7 L159.8 74.4 L168.4 71.5 L175.1 66.1 L177.4 62.5 L178.5 57.6 L177.2 51.7 L174.2 46.9 L168.0 43.1 L166.0 42.9 L164.7 42.2 L158.0 43.1 L124.9 55.0 L120.3 55.5 L117.8 54.7 L110.4 49.3 L101.9 44.7 L95.6 39.8 L95.2 38.0 L99.4 33.4 L99.9 32.1 L99.2 29.5 L97.0 27.1 L93.4 27.0 L87.3 30.0 L80.1 29.9 L73.8 27.0 L62.4 19.0 L37.5 4.1 L36.9 3.4 L36.7 1.0 L37.3 0.5 L39.2 0.5 L39.6 0.0 Z" /></symbol><symbol id="i-passport" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="2.75" width="13" height="18.5" rx="2" /><circle cx="11" cy="9.5" r="3.25" /><path d="M7.75 9.5h6.5M11 6.25c-1.3 1.8-1.3 4.7 0 6.5M11 6.25c1.3 1.8 1.3 4.7 0 6.5" /><path d="M8 16h6" /><circle cx="17.75" cy="17.75" r="3.5" style="stroke: var(--icon-accent, #f58a27)" /><path d="M16 17.75h3.5" style="stroke: var(--icon-accent, #f58a27)" /></symbol><symbol id="i-bed" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5.5v14M3 15.5h18v4M21 15.5v-3a3 3 0 0 0-3-3h-7v6" /><rect x="5" y="10.25" width="4.25" height="3.25" rx="1.6" style="stroke: var(--icon-accent, #f58a27)" /></symbol><symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.75 4.75 5.6v5.3c0 4.6 3 8.6 7.25 10.35 4.25-1.75 7.25-5.75 7.25-10.35V5.6z" /><path d="m8.75 12.1 2.3 2.3 4.2-4.6" style="stroke: var(--icon-accent, #f58a27)" /></symbol><symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12h14.5M13.5 6.5 19 12l-5.5 5.5" /></symbol><symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5.5v13M5.5 12h13" /></symbol><symbol id="i-whatsapp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.25a8.75 8.75 0 0 0-7.5 13.25L3.25 20.75l4.4-1.15A8.75 8.75 0 1 0 12 3.25z" /><path style="fill: var(--icon-accent, #f58a27)" stroke="none" d="M9.1 7.9c.35-.45.85-.45 1.15 0l.85 1.35c.2.35.15.75-.1 1.05l-.45.5c.55 1.1 1.4 1.95 2.5 2.5l.5-.45c.3-.25.7-.3 1.05-.1l1.35.85c.45.3.45.8 0 1.15l-.65.65c-.65.65-1.7.8-2.55.35a9.4 9.4 0 0 1-4.5-4.5c-.45-.85-.3-1.9.35-2.55z" /></symbol><symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4.75" y="10.25" width="14.5" height="10.5" rx="2.25" /><path d="M8 10.25V7.5a4 4 0 0 1 8 0v2.75" /><path d="M12 14.5v2.25" style="stroke: var(--icon-accent, #f58a27)" stroke-width="2" /></symbol><symbol id="i-tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.75" /><path d="m8.25 12.3 2.6 2.6 5-5.4" style="stroke: var(--icon-accent, #f58a27)" stroke-width="1.75" /></symbol><symbol id="i-battery" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2.75" y="7.75" width="16.5" height="8.5" rx="2.25" /><path d="M21.25 10.75v2.5" /><rect x="4.75" y="9.75" width="10" height="4.5" rx="1" fill="currentColor" stroke="none" /></symbol></defs></svg>
+    <svg class="icon-sprite" width="0" height="0" aria-hidden="true" focusable="false"><defs><symbol id="i-plane" viewBox="0 0 178.5 159.8"><path fill="currentColor" d="M22.7 0.0 L22.3 1.7 L19.8 5.0 L19.9 6.0 L20.9 6.4 L22.0 8.0 L24.6 10.0 L29.8 15.9 L34.4 19.3 L38.6 24.2 L65.0 48.7 L67.2 51.4 L68.1 51.6 L73.5 56.7 L75.5 60.3 L76.7 66.0 L76.6 71.5 L74.0 73.9 L64.5 76.6 L49.3 82.5 L46.7 82.5 L44.7 81.9 L35.9 75.2 L23.8 68.3 L18.0 63.6 L15.7 62.6 L6.1 62.6 L3.0 63.7 L0.3 66.0 L0.0 67.4 L0.7 69.8 L24.0 99.6 L27.6 105.8 L28.6 111.0 L28.6 125.6 L29.2 128.7 L29.6 149.7 L30.9 153.0 L31.4 153.4 L34.6 153.4 L36.2 152.4 L39.3 152.1 L42.8 150.1 L45.1 147.6 L47.5 142.3 L49.0 135.1 L55.9 114.0 L58.2 110.4 L63.1 109.0 L66.1 107.3 L71.6 106.0 L74.9 104.2 L86.5 101.0 L89.3 102.8 L93.5 111.0 L94.1 118.6 L93.6 119.5 L93.6 123.0 L91.1 137.0 L89.6 153.3 L88.5 156.9 L86.0 159.8 L110.6 159.8 L108.0 157.4 L108.5 151.8 L111.0 146.8 L115.1 133.1 L118.7 128.7 L123.3 126.4 L127.1 125.5 L130.0 123.6 L131.3 120.6 L131.3 119.4 L129.7 116.9 L127.3 115.8 L124.5 115.5 L122.6 113.7 L123.1 108.4 L126.4 100.6 L129.6 89.6 L134.0 84.3 L136.4 82.9 L140.9 81.9 L144.6 80.0 L146.6 79.8 L150.1 78.0 L152.4 77.7 L159.8 74.4 L168.4 71.5 L175.1 66.1 L177.4 62.5 L178.5 57.6 L177.2 51.7 L174.2 46.9 L168.0 43.1 L166.0 42.9 L164.7 42.2 L158.0 43.1 L124.9 55.0 L120.3 55.5 L117.8 54.7 L110.4 49.3 L101.9 44.7 L95.6 39.8 L95.2 38.0 L99.4 33.4 L99.9 32.1 L99.2 29.5 L97.0 27.1 L93.4 27.0 L87.3 30.0 L80.1 29.9 L73.8 27.0 L62.4 19.0 L37.5 4.1 L36.9 3.4 L36.7 1.0 L37.3 0.5 L39.2 0.5 L39.6 0.0 Z" /></symbol><symbol id="i-plane-r" viewBox="-32.8 -42.1 244 244"><path fill="currentColor" transform="rotate(27 89.2 79.9)" d="M22.7 0.0 L22.3 1.7 L19.8 5.0 L19.9 6.0 L20.9 6.4 L22.0 8.0 L24.6 10.0 L29.8 15.9 L34.4 19.3 L38.6 24.2 L65.0 48.7 L67.2 51.4 L68.1 51.6 L73.5 56.7 L75.5 60.3 L76.7 66.0 L76.6 71.5 L74.0 73.9 L64.5 76.6 L49.3 82.5 L46.7 82.5 L44.7 81.9 L35.9 75.2 L23.8 68.3 L18.0 63.6 L15.7 62.6 L6.1 62.6 L3.0 63.7 L0.3 66.0 L0.0 67.4 L0.7 69.8 L24.0 99.6 L27.6 105.8 L28.6 111.0 L28.6 125.6 L29.2 128.7 L29.6 149.7 L30.9 153.0 L31.4 153.4 L34.6 153.4 L36.2 152.4 L39.3 152.1 L42.8 150.1 L45.1 147.6 L47.5 142.3 L49.0 135.1 L55.9 114.0 L58.2 110.4 L63.1 109.0 L66.1 107.3 L71.6 106.0 L74.9 104.2 L86.5 101.0 L89.3 102.8 L93.5 111.0 L94.1 118.6 L93.6 119.5 L93.6 123.0 L91.1 137.0 L89.6 153.3 L88.5 156.9 L86.0 159.8 L110.6 159.8 L108.0 157.4 L108.5 151.8 L111.0 146.8 L115.1 133.1 L118.7 128.7 L123.3 126.4 L127.1 125.5 L130.0 123.6 L131.3 120.6 L131.3 119.4 L129.7 116.9 L127.3 115.8 L124.5 115.5 L122.6 113.7 L123.1 108.4 L126.4 100.6 L129.6 89.6 L134.0 84.3 L136.4 82.9 L140.9 81.9 L144.6 80.0 L146.6 79.8 L150.1 78.0 L152.4 77.7 L159.8 74.4 L168.4 71.5 L175.1 66.1 L177.4 62.5 L178.5 57.6 L177.2 51.7 L174.2 46.9 L168.0 43.1 L166.0 42.9 L164.7 42.2 L158.0 43.1 L124.9 55.0 L120.3 55.5 L117.8 54.7 L110.4 49.3 L101.9 44.7 L95.6 39.8 L95.2 38.0 L99.4 33.4 L99.9 32.1 L99.2 29.5 L97.0 27.1 L93.4 27.0 L87.3 30.0 L80.1 29.9 L73.8 27.0 L62.4 19.0 L37.5 4.1 L36.9 3.4 L36.7 1.0 L37.3 0.5 L39.2 0.5 L39.6 0.0 Z" /></symbol><symbol id="i-passport" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4.75" y="2.75" width="12.5" height="18.5" rx="1.75" /><circle cx="11" cy="9.5" r="3.5" /><path d="M7.5 9.5h7M11 6v7M8.1 7.75h5.8M8.1 11.25h5.8" /><path d="M7.75 16.25h6.5M7.75 18.5h3.5" /><circle cx="18" cy="18" r="3.25" style="stroke: var(--icon-accent, #f58a27)" /><path d="M18 16.5 19.5 18 18 19.5 16.5 18z" style="stroke: var(--icon-accent, #f58a27)" /></symbol><symbol id="i-bed" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5.75v13.5M3 15.25h18M21 19.25v-6.5a3 3 0 0 0-3-3h-6.75v5.5" /><rect x="5" y="10.75" width="4.25" height="3" rx="1.5" style="stroke: var(--icon-accent, #f58a27)" /></symbol><symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.75 4.75 5.6v5.3c0 4.6 3 8.6 7.25 10.35 4.25-1.75 7.25-5.75 7.25-10.35V5.6z" /><path d="M12 2.75v1.75" /><path d="m8.75 12.1 2.3 2.3 4.2-4.6" style="stroke: var(--icon-accent, #f58a27)" /></symbol><symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12h14.25M13.75 7l5 5-5 5M4.5 9.75v4.5" /></symbol><symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5.5v4.25M12 14.25v4.25M5.5 12h4.25M14.25 12h4.25" /><circle cx="12" cy="12" r="1" style="fill: var(--icon-accent, #f58a27)" stroke="none" /></symbol><symbol id="i-whatsapp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.25a8.75 8.75 0 0 0-7.5 13.25L3.25 20.75l4.4-1.15A8.75 8.75 0 1 0 12 3.25z" /><path style="fill: var(--icon-accent, #f58a27)" stroke="none" d="M9.1 7.9c.35-.45.85-.45 1.15 0l.85 1.35c.2.35.15.75-.1 1.05l-.45.5c.55 1.1 1.4 1.95 2.5 2.5l.5-.45c.3-.25.7-.3 1.05-.1l1.35.85c.45.3.45.8 0 1.15l-.65.65c-.65.65-1.7.8-2.55.35a9.4 9.4 0 0 1-4.5-4.5c-.45-.85-.3-1.9.35-2.55z" /></symbol><symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4.75" y="10.25" width="14.5" height="10.5" rx="2.25" /><path d="M8 10.25V7.5a4 4 0 0 1 8 0v2.75" /><circle cx="12" cy="14.6" r="1.1" style="fill: var(--icon-accent, #f58a27)" stroke="none" /><path d="M12 15.6v1.65" style="stroke: var(--icon-accent, #f58a27)" stroke-width="1.75" /></symbol><symbol id="i-tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8" /><path d="M12 2.25v1.75M12 20v1.75M2.25 12h1.75M20 12h1.75" /><path d="m8.5 12.2 2.4 2.4 4.6-5" style="stroke: var(--icon-accent, #f58a27)" stroke-width="1.75" /></symbol><symbol id="i-battery" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2.75" y="7.75" width="16.5" height="8.5" rx="2.25" /><path d="M21.25 10.75v2.5" /><rect x="4.75" y="9.75" width="10" height="4.5" rx="1" fill="currentColor" stroke="none" /></symbol><symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8.6 3.75H6.4a1.9 1.9 0 0 0-1.9 2.05 14.5 14.5 0 0 0 13.7 13.7 1.9 1.9 0 0 0 2.05-1.9v-2.2a1 1 0 0 0-.75-.97l-2.85-.75a1 1 0 0 0-.98.28l-1.27 1.3a11 11 0 0 1-4.6-4.6l1.3-1.27a1 1 0 0 0 .28-.98l-.75-2.85a1 1 0 0 0-.97-.75z" /><path d="M14.5 4.25a5.25 5.25 0 0 1 5.25 5.25M14.5 7.25a2.25 2.25 0 0 1 2.25 2.25" style="stroke: var(--icon-accent, #f58a27)" /></symbol><symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3.25" y="5.75" width="17.5" height="12.5" rx="2" /><path d="m4 7.25 8 5.75 8-5.75" style="stroke: var(--icon-accent, #f58a27)" /></symbol><symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.25-5.6-6.25-11a6.25 6.25 0 0 1 12.5 0c0 5.4-6.25 11-6.25 11z" /><path d="M12 7.5 14.5 10 12 12.5 9.5 10z" style="stroke: var(--icon-accent, #f58a27)" /></symbol><symbol id="i-waypoint" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8" /><path d="M12 7.75 16.25 12 12 16.25 7.75 12z" style="fill: var(--icon-accent, #f58a27)" stroke="none" /></symbol></defs></svg>
         <a class="skip-link" href="#arrival">Skip the cinematic introduction</a>
 
     <!-- ───────────────────────── Cinematic hero ───────────────────────── -->
@@ -137,6 +142,7 @@
 
     <!-- ═══════════════════ Site header (appears once the film releases) ═══════════════════ -->
     <header class="sitebar" data-theme="light" inert>
+      <span class="trip" aria-hidden="true"><span class="trip__done"></span><svg class="trip__plane" viewBox="0 0 24 24"><use href="#i-plane-r" /></svg></span>
       <a class="sitebar__brand" href="#hero" aria-label="Flyazmeel — back to the top">
         <img class="logo-dark" src="/brand/flyazmeel-logo.svg" alt="" width="778" height="185" />
         <img class="logo-light" src="/brand/flyazmeel-logo-light.svg" alt="" width="778" height="185" loading="lazy" />
@@ -158,22 +164,24 @@
     <main id="site" class="site">
       <!-- ═══════════════════ 02 · Arrival ═══════════════════ -->
       <section class="arrival" id="arrival" data-sky="cream" tabindex="-1" aria-labelledby="arrival-title">
-        <p class="kicker"><span class="kicker__dot" aria-hidden="true"></span>Flyazmeel · Jubail &amp; Dammam</p>
+        <p class="kicker"><svg class="kicker__dot" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-waypoint" /></svg>Flyazmeel · Jubail &amp; Dammam</p>
         <!-- Facts: profile p.1 (est. Feb 2012, Jubail head office), p.11 (Dammam office), p.7 (24-hour support). -->
         <h2 class="arrival__statement" id="arrival-title" data-words>
           Since 2012, from Jubail and Dammam, we’ve been taking the companies and families of Saudi&nbsp;Arabia anywhere in the world&nbsp;— with people who answer, <em>day or night.</em>
         </h2>
-        <ul class="trustmarks" data-confirm="credentials" aria-label="Credentials">
-          <li><span>Est.</span> 2012</li>
-          <li>IATA accredited</li>
-          <li>Lufthansa City Center member</li>
+        <!-- Figures: profile p.1 (est. Feb 2012, Jubail), p.11 (Jubail + Dammam offices), p.7 (24-hour support); IATA accreditation per profile. -->
+        <ul class="figures" data-confirm="credentials" aria-label="Flyazmeel in figures">
+          <li class="figures__item"><span class="figures__value"><span data-count="2012" data-from="1990">2012</span></span><span class="figures__label">Established in Jubail</span></li>
+          <li class="figures__item"><span class="figures__value"><span data-count="2">2</span></span><span class="figures__label">Offices · Jubail &amp; Dammam</span></li>
+          <li class="figures__item"><span class="figures__value"><span data-count="24">24</span><small>h</small></span><span class="figures__label">Emergency desk</span></li>
+          <li class="figures__item"><span class="figures__value figures__value--word" data-letters>IATA</span><span class="figures__label">Accredited agency</span></li>
         </ul>
       </section>
 
       <!-- ═══════════════════ 03 · Holidays: departures board + filmstrip ═══════════════════ -->
       <section class="holidays" id="holidays" data-sky="haze" aria-labelledby="holidays-title">
         <div class="holidays__head">
-          <p class="kicker"><span class="kicker__dot" aria-hidden="true"></span>Holidays</p>
+          <p class="kicker"><svg class="kicker__dot" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-waypoint" /></svg>Holidays</p>
           <h2 class="section-title" id="holidays-title">Where to <em>next?</em></h2>
           <p class="section-lede">Tell us the feeling. Our holiday team designs the trip, tailor-made, from flights to the last transfer.</p>
         </div>
@@ -191,7 +199,7 @@
             <span class="board__label">Departures</span>
             <span class="board__title" data-flap="24"></span>
           </div>
-          <div class="board__cols"><span>Destination</span><span>Country</span><span>Gate</span></div>
+          <div class="board__cols"><span>Destination</span><span>Region</span><span>Gate</span></div>
           <div class="board__rows">
             <div class="board__row"><span data-flap="12"></span><span data-flap="12"></span><span data-flap="2"></span></div>
             <div class="board__row"><span data-flap="12"></span><span data-flap="12"></span><span data-flap="2"></span></div>
@@ -199,62 +207,62 @@
           </div>
         </div>
 
-        <!-- DRAFT DESTINATION SET — Flyazmeel's holiday consultants to confirm (see README). -->
+        <!-- DRAFT DESTINATION SET — Flyazmeel's holiday consultants to confirm (see README). Art: illustrated posters from scripts/destinations.mjs. -->
         <div class="filmstrip" id="filmstrip" aria-live="polite">
           <div class="filmstrip__track">
             <div class="reel" data-mood="island" data-title="Island stillness">
               <article class="frame" data-dest="Maldives" data-country="Indian Ocean" data-art="island-a">
-                <div class="frame__media"><div class="frame__art"></div><span class="frame__tag">Visual placeholder</span></div>
+                <div class="frame__media"><div class="frame__art"></div></div>
                 <div class="frame__body"><p class="frame__gate">Gate A1</p><h3>Maldives</h3><p>Overwater mornings, reef afternoons and nothing on the calendar.</p><button type="button" class="link-cta" data-plan="Maldives">Plan this trip <span aria-hidden="true">→</span></button></div>
               </article>
               <article class="frame" data-dest="Seychelles" data-country="Indian Ocean" data-art="island-b">
-                <div class="frame__media"><div class="frame__art"></div><span class="frame__tag">Visual placeholder</span></div>
+                <div class="frame__media"><div class="frame__art"></div></div>
                 <div class="frame__body"><p class="frame__gate">Gate A2</p><h3>Seychelles</h3><p>Granite beaches and slow island days, far from everything.</p><button type="button" class="link-cta" data-plan="Seychelles">Plan this trip <span aria-hidden="true">→</span></button></div>
               </article>
               <article class="frame" data-dest="Bali" data-country="Indonesia" data-art="island-c">
-                <div class="frame__media"><div class="frame__art"></div><span class="frame__tag">Visual placeholder</span></div>
+                <div class="frame__media"><div class="frame__art"></div></div>
                 <div class="frame__body"><p class="frame__gate">Gate A3</p><h3>Bali</h3><p>Rice terraces, temple dusk and villas that open onto the jungle.</p><button type="button" class="link-cta" data-plan="Bali">Plan this trip <span aria-hidden="true">→</span></button></div>
               </article>
             </div>
             <div class="reel" data-mood="cities" data-title="Old cities">
               <article class="frame" data-dest="Istanbul" data-country="Türkiye" data-art="cities-a">
-                <div class="frame__media"><div class="frame__art"></div><span class="frame__tag">Visual placeholder</span></div>
+                <div class="frame__media"><div class="frame__art"></div></div>
                 <div class="frame__body"><p class="frame__gate">Gate B1</p><h3>Istanbul</h3><p>Two continents, one Bosphorus, and a table for every hour.</p><button type="button" class="link-cta" data-plan="Istanbul">Plan this trip <span aria-hidden="true">→</span></button></div>
               </article>
               <article class="frame" data-dest="Baku" data-country="Azerbaijan" data-art="cities-b">
-                <div class="frame__media"><div class="frame__art"></div><span class="frame__tag">Visual placeholder</span></div>
+                <div class="frame__media"><div class="frame__art"></div></div>
                 <div class="frame__body"><p class="frame__gate">Gate B2</p><h3>Baku</h3><p>Old walls, new skylines and the Caspian at the end of the boulevard.</p><button type="button" class="link-cta" data-plan="Baku">Plan this trip <span aria-hidden="true">→</span></button></div>
               </article>
               <article class="frame" data-dest="Marrakech" data-country="Morocco" data-art="cities-c">
-                <div class="frame__media"><div class="frame__art"></div><span class="frame__tag">Visual placeholder</span></div>
+                <div class="frame__media"><div class="frame__art"></div></div>
                 <div class="frame__body"><p class="frame__gate">Gate B3</p><h3>Marrakech</h3><p>Riads, souks and the Atlas on the horizon.</p><button type="button" class="link-cta" data-plan="Marrakech">Plan this trip <span aria-hidden="true">→</span></button></div>
               </article>
             </div>
             <div class="reel" data-mood="mountain" data-title="Mountain air">
               <article class="frame" data-dest="Swiss Alps" data-country="Switzerland" data-art="mountain-a">
-                <div class="frame__media"><div class="frame__art"></div><span class="frame__tag">Visual placeholder</span></div>
+                <div class="frame__media"><div class="frame__art"></div></div>
                 <div class="frame__body"><p class="frame__gate">Gate C1</p><h3>Swiss Alps</h3><p>Lakes, peaks and trains that run like clockwork.</p><button type="button" class="link-cta" data-plan="Swiss Alps">Plan this trip <span aria-hidden="true">→</span></button></div>
               </article>
               <article class="frame" data-dest="Tbilisi" data-country="Georgia" data-art="mountain-b">
-                <div class="frame__media"><div class="frame__art"></div><span class="frame__tag">Visual placeholder</span></div>
+                <div class="frame__media"><div class="frame__art"></div></div>
                 <div class="frame__body"><p class="frame__gate">Gate C2</p><h3>Tbilisi</h3><p>Sulphur baths, carved balconies and the Caucasus a drive away.</p><button type="button" class="link-cta" data-plan="Tbilisi">Plan this trip <span aria-hidden="true">→</span></button></div>
               </article>
               <article class="frame" data-dest="Sarajevo" data-country="Bosnia" data-art="mountain-c">
-                <div class="frame__media"><div class="frame__art"></div><span class="frame__tag">Visual placeholder</span></div>
+                <div class="frame__media"><div class="frame__art"></div></div>
                 <div class="frame__body"><p class="frame__gate">Gate C3</p><h3>Sarajevo</h3><p>Green valleys, old bridges and cool summer air.</p><button type="button" class="link-cta" data-plan="Sarajevo">Plan this trip <span aria-hidden="true">→</span></button></div>
               </article>
             </div>
             <div class="reel" data-mood="home" data-title="Close to home">
               <article class="frame" data-dest="AlUla" data-country="Saudi Arabia" data-art="home-a">
-                <div class="frame__media"><div class="frame__art"></div><span class="frame__tag">Visual placeholder</span></div>
+                <div class="frame__media"><div class="frame__art"></div></div>
                 <div class="frame__body"><p class="frame__gate">Gate D1</p><h3>AlUla</h3><p>Sandstone, ancient tombs and silence under the stars.</p><button type="button" class="link-cta" data-plan="AlUla">Plan this trip <span aria-hidden="true">→</span></button></div>
               </article>
               <article class="frame" data-dest="Red Sea" data-country="Saudi Arabia" data-art="home-b">
-                <div class="frame__media"><div class="frame__art"></div><span class="frame__tag">Visual placeholder</span></div>
+                <div class="frame__media"><div class="frame__art"></div></div>
                 <div class="frame__body"><p class="frame__gate">Gate D2</p><h3>Red Sea</h3><p>Coral reefs and new island resorts on our own coast.</p><button type="button" class="link-cta" data-plan="Red Sea">Plan this trip <span aria-hidden="true">→</span></button></div>
               </article>
               <article class="frame" data-dest="Abha" data-country="Saudi Arabia" data-art="home-c">
-                <div class="frame__media"><div class="frame__art"></div><span class="frame__tag">Visual placeholder</span></div>
+                <div class="frame__media"><div class="frame__art"></div></div>
                 <div class="frame__body"><p class="frame__gate">Gate D3</p><h3>Abha</h3><p>Mountain fog, terraced villages and summer at altitude.</p><button type="button" class="link-cta" data-plan="Abha">Plan this trip <span aria-hidden="true">→</span></button></div>
               </article>
             </div>
@@ -269,7 +277,7 @@
       <!-- ═══════════════════ 04 · We take care of everything ═══════════════════ -->
       <section class="care" id="care" data-sky="haze" aria-labelledby="care-title">
         <div class="care__head">
-          <p class="kicker"><span class="kicker__dot" aria-hidden="true"></span>How we get you there</p>
+          <p class="kicker"><svg class="kicker__dot" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-waypoint" /></svg>How we get you there</p>
           <h2 class="section-title" id="care-title">We take care of <em>everything.</em></h2>
         </div>
 
@@ -281,7 +289,7 @@
           </div>
           <ol class="steps__list">
           <li class="step">
-            <div class="step__vignette vg-chat" aria-hidden="true"><span class="vg-chat__bubble">Istanbul, five days,<br />family of four.</span><span class="vg-chat__meta">Sent 09:41</span></div>
+            <div class="step__vignette vg-chat" aria-hidden="true"><span class="vg-chat__typing"><i></i><i></i><i></i></span><span class="vg-chat__bubble">Istanbul, five days,<br />family of four.</span><span class="vg-chat__meta">Sent 09:41</span></div>
             <p class="step__num">01</p><h3>You tell us</h3><p>Where, when and who’s travelling. A message or a call is enough.</p>
           </li>
           <li class="step">
@@ -289,7 +297,7 @@
             <p class="step__num">02</p><h3>We design it</h3><p>A consultant builds the trip, with at least three flight options where available.</p>
           </li>
           <li class="step">
-            <div class="step__vignette vg-stamp" aria-hidden="true"><span class="vg-stamp__mark">Visa<br />assistance</span><span class="vg-stamp__chip">Insurance</span><span class="vg-stamp__chip">Transfers</span></div>
+            <div class="step__vignette vg-stamp" aria-hidden="true"><span class="vg-stamp__mark">Visa<br />assistance</span><span class="vg-stamp__chips"><span class="vg-stamp__chip">Insurance</span><span class="vg-stamp__chip">Transfers</span></span></div>
             <p class="step__num">03</p><h3>We handle the rest</h3><p>Visas, insurance, hotels, transfers, tickets and vouchers, all sent to you.</p>
           </li>
           <li class="step">
@@ -340,38 +348,39 @@
       </section>
 
       <!-- ═══════════════════ 05 · People & recognition: the archive wall ═══════════════════ -->
-      <!-- CLIENT CONFIRMATION REQUIRED: permission for staff photographs, captions and certificate use. -->
+      <!-- CLIENT CONFIRMATION REQUIRED: permission for staff photographs, captions and certificate use; years for the undated items (Team, Press, Expo, Gold Award, IndiGo, National Day). The wall runs in date order; undated items sit between dated ones. -->
       <section class="archive" id="archive" data-sky="apricot" aria-labelledby="archive-title">
         <div class="archive__pin">
+          <p class="archive__year" aria-hidden="true">2012</p>
           <div class="archive__wall">
             <div class="archive__intro">
-              <p class="kicker"><span class="kicker__dot" aria-hidden="true"></span>The people who get you there</p>
+              <p class="kicker"><svg class="kicker__dot" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-waypoint" /></svg>The people who get you there</p>
               <h2 class="section-title" id="archive-title">Four decades <em>in the air.</em></h2>
               <p class="section-lede">Our management team brings over forty years of travel experience. Our consultants are multilingual, well travelled and trained by the airlines, the GDSs and Lufthansa City Center.</p>
             </div>
             <ul class="exhibit" aria-label="From the Flyazmeel archive">
-              <li class="print print--l" style="--tilt:-1.2deg;--drop:4%"><button type="button" class="print__open" data-full="/media/archive/inauguration.jpg"><img src="/media/archive/inauguration.jpg" alt="Ribbon-cutting at the opening of Flyazmeel's Jubail office" width="741" height="447" loading="lazy" decoding="async" /></button><p class="print__cap"><b>Feb 2012</b> Opening, Jubail</p></li>
-              <li class="print print--m" style="--tilt:1deg;--drop:-6%"><button type="button" class="print__open" data-full="/media/archive/reception.jpg"><img src="/media/archive/reception.jpg" alt="Guests seated at the Flyazmeel office" width="748" height="452" loading="lazy" decoding="async" /></button><p class="print__cap"><b>2012</b> First guests</p></li>
-              <li class="cert" style="--drop:8%"><button type="button" class="print__open" data-full="/media/archive/cert-lcc-2022.jpg"><img src="/media/archive/cert-lcc-2022.jpg" alt="Lufthansa City Center Top Performer 2022 certificate" width="502" height="716" loading="lazy" decoding="async" /></button><p class="print__cap"><b>2022</b> Top Performer · Lufthansa City Center</p></li>
-              <li class="print print--m" style="--tilt:-0.6deg;--drop:-2%"><button type="button" class="print__open" data-full="/media/archive/team.jpg"><img src="/media/archive/team.jpg" alt="The Flyazmeel team" width="474" height="295" loading="lazy" decoding="async" /></button><p class="print__cap"><b>Team</b> The people behind the desk</p></li>
-              <li class="print print--p" style="--tilt:1.4deg;--drop:6%"><button type="button" class="print__open" data-full="/media/archive/interview.jpg"><img src="/media/archive/interview.jpg" alt="Magazine page with an interview with Flyazmeel's General Manager" width="570" height="923" loading="lazy" decoding="async" /></button><p class="print__cap"><b>Press</b> GM interview, Saudi Industrial Magazine</p></li>
-              <li class="cert" style="--drop:-8%"><button type="button" class="print__open" data-full="/media/archive/cert-pia-2022.jpg"><img src="/media/archive/cert-pia-2022.jpg" alt="Pakistan International Airlines certificate of appreciation 2022" width="659" height="470" loading="lazy" decoding="async" /></button><p class="print__cap"><b>2022</b> Pakistan International Airlines</p></li>
-              <li class="print print--l" style="--tilt:-1deg;--drop:2%"><button type="button" class="print__open" data-full="/media/archive/exhibition.jpg"><img src="/media/archive/exhibition.jpg" alt="Flyazmeel stand at the KSA Industrial Exhibition" width="905" height="448" loading="lazy" decoding="async" /></button><p class="print__cap"><b>Expo</b> KSA Industrial Exhibition</p></li>
-              <li class="cert" style="--drop:7%"><button type="button" class="print__open" data-full="/media/archive/cert-gold.jpg"><img src="/media/archive/cert-gold.jpg" alt="Framed Gold Award with a traditional dagger" width="610" height="750" loading="lazy" decoding="async" /></button><p class="print__cap"><b>Award</b> Gold Award</p></li>
-              <li class="print print--m" style="--tilt:0.8deg;--drop:-5%"><button type="button" class="print__open" data-full="/media/archive/national-day.jpg"><img src="/media/archive/national-day.jpg" alt="The team celebrating Saudi National Day" width="567" height="287" loading="lazy" decoding="async" /></button><p class="print__cap"><b>Celebration</b> Saudi National Day</p></li>
+              <li data-year="2012" data-year-mark class="print print--l is-major" style="--tilt:-1.2deg;--drop:2%"><button type="button" class="print__open" data-full="/media/archive/inauguration.jpg"><img src="/media/archive/inauguration.jpg" alt="Ribbon-cutting at the opening of Flyazmeel's Jubail office" width="689" height="396" loading="lazy" decoding="async" /></button><p class="print__cap"><b>Feb 2012</b> Opening, Jubail</p></li>
+              <li data-year="2012" class="print print--m" style="--tilt:1deg;--drop:-6%"><button type="button" class="print__open" data-full="/media/archive/reception.jpg"><img src="/media/archive/reception.jpg" alt="Guests seated at the Flyazmeel office" width="710" height="412" loading="lazy" decoding="async" /></button><p class="print__cap"><b>2012</b> First guests</p></li>
+              <li class="print print--m" style="--tilt:-0.6deg;--drop:-2%"><button type="button" class="print__open" data-full="/media/archive/team.jpg"><img src="/media/archive/team.jpg" alt="The Flyazmeel team" width="451" height="266" loading="lazy" decoding="async" /></button><p class="print__cap"><b>Team</b> The people behind the desk</p></li>
+              <li class="print print--p" style="--tilt:1.2deg;--drop:3%"><button type="button" class="print__open" data-full="/media/archive/interview.jpg"><img src="/media/archive/interview.jpg" alt="Magazine page with an interview with Flyazmeel's General Manager" width="532" height="883" loading="lazy" decoding="async" /></button><p class="print__cap"><b>Press</b> GM interview, Saudi Industrial Magazine</p></li>
+              <li data-year="2014" data-year-mark class="cert is-major" style="--drop:-2%"><button type="button" class="print__open" data-full="/media/archive/cert-amadeus-2014.jpg"><img src="/media/archive/cert-amadeus-2014.jpg" alt="Amadeus Best Performer 2014 glass award" width="300" height="368" loading="lazy" decoding="async" /></button><p class="print__cap"><b>2014</b> Best Performer · Amadeus</p></li>
+              <li class="print print--l" style="--tilt:-1deg;--drop:2%"><button type="button" class="print__open" data-full="/media/archive/exhibition.jpg"><img src="/media/archive/exhibition.jpg" alt="Flyazmeel stand at the KSA Industrial Exhibition" width="842" height="412" loading="lazy" decoding="async" /></button><p class="print__cap"><b>Expo</b> KSA Industrial Exhibition</p></li>
+              <li class="print print--m" style="--tilt:0.8deg;--drop:-5%"><button type="button" class="print__open" data-full="/media/archive/national-day.jpg"><img src="/media/archive/national-day.jpg" alt="The team celebrating Saudi National Day" width="540" height="262" loading="lazy" decoding="async" /></button><p class="print__cap"><b>Celebration</b> Saudi National Day</p></li>
+              <li data-year="2017" data-year-mark class="cert" style="--drop:-6%"><button type="button" class="print__open" data-full="/media/archive/cert-omanair-2017.jpg"><img src="/media/archive/cert-omanair-2017.jpg" alt="Oman Air certificate of appreciation 2017" width="582" height="440" loading="lazy" decoding="async" /></button><p class="print__cap"><b>2017</b> Oman Air</p></li>
+              <li class="cert" style="--drop:5%"><button type="button" class="print__open" data-full="/media/archive/cert-gold.jpg"><img src="/media/archive/cert-gold.jpg" alt="Framed Gold Award with a traditional dagger" width="610" height="750" loading="lazy" decoding="async" /></button><p class="print__cap"><b>Award</b> Gold Award</p></li>
               <li class="cert" style="--drop:3%"><button type="button" class="print__open" data-full="/media/archive/cert-indigo.jpg"><img src="/media/archive/cert-indigo.jpg" alt="IndiGo certificate of appreciation" width="680" height="483" loading="lazy" decoding="async" /></button><p class="print__cap"><b>Airline</b> IndiGo appreciation</p></li>
-              <li class="cert" style="--drop:-6%"><button type="button" class="print__open" data-full="/media/archive/cert-omanair-2017.jpg"><img src="/media/archive/cert-omanair-2017.jpg" alt="Oman Air certificate of appreciation 2017" width="582" height="440" loading="lazy" decoding="async" /></button><p class="print__cap"><b>2017</b> Oman Air</p></li>
-              <li class="print print--l" style="--tilt:-0.8deg;--drop:5%"><button type="button" class="print__open" data-full="/media/archive/team-celebration.jpg"><img src="/media/archive/team-celebration.jpg" alt="The Flyazmeel team gathered together" width="908" height="470" loading="lazy" decoding="async" /></button><p class="print__cap"><b>Team</b> Together</p></li>
-              <li class="cert" style="--drop:-3%"><button type="button" class="print__open" data-full="/media/archive/cert-amadeus-2014.jpg"><img src="/media/archive/cert-amadeus-2014.jpg" alt="Amadeus Best Performer 2014 glass award" width="300" height="368" loading="lazy" decoding="async" /></button><p class="print__cap"><b>2014</b> Best Performer · Amadeus</p></li>
+              <li class="print print--l" style="--tilt:-0.8deg;--drop:5%"><button type="button" class="print__open" data-full="/media/archive/team-celebration.jpg"><img src="/media/archive/team-celebration.jpg" alt="The Flyazmeel team gathered together" width="841" height="434" loading="lazy" decoding="async" /></button><p class="print__cap"><b>Team</b> Together</p></li>
+              <li data-year="2022" data-year-mark class="cert is-major" style="--drop:0%"><button type="button" class="print__open" data-full="/media/archive/cert-lcc-2022.jpg"><img src="/media/archive/cert-lcc-2022.jpg" alt="Lufthansa City Center Top Performer 2022 certificate" width="502" height="716" loading="lazy" decoding="async" /></button><p class="print__cap"><b>2022</b> Top Performer · Lufthansa City Center</p></li>
+              <li data-year="2022" class="cert" style="--drop:-5%"><button type="button" class="print__open" data-full="/media/archive/cert-pia-2022.jpg"><img src="/media/archive/cert-pia-2022.jpg" alt="Pakistan International Airlines certificate of appreciation 2022" width="659" height="470" loading="lazy" decoding="async" /></button><p class="print__cap"><b>2022</b> Pakistan International Airlines</p></li>
             </ul>
             <div class="honours">
               <h3>Recognition</h3>
               <!-- CLIENT CONFIRMATION REQUIRED: issuer names and years read from certificate photos. -->
               <ol data-confirm="awards">
-                <li><span>2022</span>Top Performer — Lufthansa City Center</li>
+                <li class="is-major"><span>2022</span>Top Performer — Lufthansa City Center</li>
                 <li><span>2022</span>Certificate of Appreciation — Pakistan International Airlines</li>
                 <li><span>2017</span>Certificate of Appreciation — Oman Air</li>
-                <li><span>2014</span>Best Performer — Amadeus</li>
+                <li class="is-major"><span>2014</span>Best Performer — Amadeus</li>
                 <li><span>2014</span>Certificate of Excellence — Hotelbeds</li>
                 <li><span>—</span>Appreciation — IndiGo</li>
                 <li><span>—</span>Appreciation — Turkish Airlines</li>
@@ -391,7 +400,7 @@
       <!-- ═══════════════════ 06 · For companies: the control tower ═══════════════════ -->
       <section class="companies" id="companies" data-sky="night" data-theme="dark" aria-labelledby="companies-title">
         <div class="companies__head">
-          <p class="kicker kicker--light"><span class="kicker__dot" aria-hidden="true"></span>For companies</p>
+          <p class="kicker kicker--light"><svg class="kicker__dot" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-waypoint" /></svg>For companies</p>
           <h2 class="section-title" id="companies-title">Your company’s travel, <em>under control.</em></h2>
           <p class="section-lede">Dedicated consultants, negotiated fares, our own self-booking tool and reports your finance team can use. Business travel management from the Eastern Province since 2012.</p>
           <!-- Facts: profile p.1, p.3, p.6, p.7. -->
@@ -558,15 +567,16 @@
       <!-- ═══════════════════ 07 · Plan my journey ═══════════════════ -->
       <section class="plan" id="plan" data-sky="dawn" aria-labelledby="plan-title">
         <div class="plan__intro">
-          <p class="kicker"><span class="kicker__dot" aria-hidden="true"></span>Plan my journey</p>
+          <p class="kicker"><svg class="kicker__dot" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-waypoint" /></svg>Plan my journey</p>
           <h2 class="section-title" id="plan-title">Relax. <em>Tell us where.</em></h2>
           <p class="section-lede">A consultant replies with options. No account, no obligation.</p>
           <div class="contact">
             <!-- CLIENT: WhatsApp number to be supplied. Numbers and email: profile p.11. -->
-            <button type="button" class="contact__wa soon" aria-disabled="true" data-soon="WhatsApp"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-whatsapp" /></svg>WhatsApp <small>number coming soon</small></button>
-            <div class="contact__office"><h3>Jubail · Head office</h3><a href="tel:+966133631111">+966 13 363 1111</a><a href="tel:+966133624196">+966 13 362 4196</a></div>
-            <div class="contact__office"><h3>Dammam</h3><a href="tel:+966138463337">+966 13 846 3337</a></div>
-            <div class="contact__office"><h3>Email</h3><a href="mailto:ask@flyazmeel.com">ask@flyazmeel.com</a></div>
+            <!-- CLIENT CONFIRMATION REQUIRED: WhatsApp number. The button stays hidden until there is one. -->
+            <button type="button" class="contact__wa soon" aria-disabled="true" data-soon="WhatsApp" hidden><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-whatsapp" /></svg>WhatsApp <small>number coming soon</small></button>
+            <div class="contact__office"><h3><svg class="ci" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pin" /></svg>Jubail · Head office</h3><a href="tel:+966133631111"><svg class="ci" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-phone" /></svg>+966 13 363 1111</a><a href="tel:+966133624196"><svg class="ci" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-phone" /></svg>+966 13 362 4196</a></div>
+            <div class="contact__office"><h3><svg class="ci" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pin" /></svg>Dammam</h3><a href="tel:+966138463337"><svg class="ci" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-phone" /></svg>+966 13 846 3337</a></div>
+            <div class="contact__office"><h3><svg class="ci" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-mail" /></svg>Email</h3><a href="mailto:ask@flyazmeel.com">ask@flyazmeel.com</a></div>
           </div>
         </div>
 
@@ -575,6 +585,24 @@
             <label><input type="radio" name="kind" value="personal" checked /><span>Personal trip</span></label>
             <label><input type="radio" name="kind" value="company" /><span>For my company</span></label>
             <i class="switch__thumb" aria-hidden="true"></i>
+          </div>
+
+          <!-- Boarding pass: writes itself from the form as you fill it in (decorative; the fields carry the content). -->
+          <div class="pass" aria-hidden="true">
+            <div class="pass__main">
+              <div class="pass__head"><span>Flyazmeel · Boarding pass</span><span>FA 2012</span></div>
+              <div class="pass__route">
+                <div class="pass__end"><span class="pass__k">From</span><b class="pass__from">Jubail</b></div>
+                <svg class="pass__plane" viewBox="0 0 24 24"><use href="#i-plane-r" /></svg>
+                <div class="pass__end pass__end--to"><span class="pass__k">To</span><span class="pass__to" data-flap="12"></span></div>
+              </div>
+              <dl class="pass__meta">
+                <div><dt class="pass__k">When</dt><dd data-pass="when">Open</dd></div>
+                <div><dt class="pass__k" data-pass-label="pax">Travellers</dt><dd data-pass="pax">—</dd></div>
+                <div><dt class="pass__k">Passenger</dt><dd data-pass="name">—</dd></div>
+              </dl>
+            </div>
+            <div class="pass__stub"><span class="pass__k">Seat</span><b data-pass="seat">1A</b><span class="pass__code"></span></div>
           </div>
 
           <fieldset class="enquiry__set" data-for="personal">
@@ -612,15 +640,14 @@
     <footer class="footer" data-sky="dawn">
       <div class="footer__brand">
         <img src="/brand/flyazmeel-logo.svg" alt="Flyazmeel — فلاي أزميل" width="778" height="185" loading="lazy" />
-        <p class="footer__slogan">Relax. We’ll get you there.</p>
       </div>
       <div class="footer__col">
-        <h3>Jubail · Head office</h3>
+        <h3><svg class="ci" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pin" /></svg>Jubail · Head office</h3>
         <p>King Faisal St. North<br />In front of Jubail Commercial Port<br />P.O. Box 960, Al Jubail 31951</p>
       </div>
       <div class="footer__col">
-        <h3>Dammam</h3>
-        <p>18th St., Al Rayyan<br /><a href="tel:+966138463337">+966 13 846 3337</a></p>
+        <h3><svg class="ci" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pin" /></svg>Dammam</h3>
+        <p>18th St., Al Rayyan<br /><a href="tel:+966138463337"><svg class="ci" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-phone" /></svg>+966 13 846 3337</a></p>
       </div>
       <div class="footer__col">
         <h3>Explore</h3>
@@ -635,8 +662,18 @@
         <p data-confirm="credentials">IATA accredited agency · Lufthansa City Center member</p>
         <p>© 2026 Azmeel International Agency for Travel &amp; Tours (Flyazmeel)</p>
         <p lang="ar" dir="rtl" class="footer__ar">من السعودية إلى العالم</p>
+        <a class="footer__top" href="#hero">Back to top <span aria-hidden="true">↑</span></a>
+      </div>
+      <div class="wordmark" aria-hidden="true">
+        <p class="wordmark__text wordmark__text--outline"><span class="wordmark__fly">Fly</span> <em class="wordmark__az">Azmeel</em></p>
+        <p class="wordmark__text wordmark__text--cloud"><span class="wordmark__fly">Fly</span> <em class="wordmark__az">Azmeel</em></p>
+        <p class="wordmark__text wordmark__text--solid"><span class="wordmark__fly">Fly</span> <em class="wordmark__az">Azmeel</em></p>
+        <span class="wordmark__cloud"></span>
+        <span class="wordmark__brush"></span>
+        <svg class="wordmark__plane"><use href="#i-plane-r" /></svg>
       </div>
     </footer>
+    <div class="grain" aria-hidden="true"></div>
 
     <div class="toast" role="status" aria-live="polite"></div>
     <div class="sky" aria-hidden="true"></div>

@@ -1,0 +1,704 @@
+/* ════════════════════════════════════════════════════════════════════
+   Finishing layer: cursor, headline reveals, arrival figures, gallery prints,
+   card hover, night horizons, film grain, footer wordmark.
+   ════════════════════════════════════════════════════════════════════ */
+
+/* ── Custom cursor (desktop mouse only; JS adds html.has-cursor) ───── */
+html.has-cursor,
+html.has-cursor * { cursor: none !important; }
+html.has-cursor.cursor-paused,
+html.has-cursor.cursor-paused * { cursor: auto !important; }
+html.cursor-paused .cursor { opacity: 0; }
+
+.cursor {
+  position: fixed;
+  inset: 0 auto auto 0;
+  z-index: 2147483000;
+  color: var(--fa-ink);
+  pointer-events: none;
+  transition: opacity 0.3s, color 0.3s;
+}
+.cursor.is-hidden { opacity: 0; }
+.cursor.is-dark { color: var(--on-night); }
+
+.cursor__dot,
+.cursor__ring {
+  position: absolute;
+  top: 0;
+  left: 0;
+  will-change: transform;
+}
+.cursor__dot {
+  width: 8px;
+  height: 8px;
+  margin: -4px 0 0 -4px;
+  border-radius: 50%;
+  background: currentColor;
+  transition: opacity 0.25s, scale 0.25s var(--ease-out);
+}
+.cursor__ring { --cs: 36px; width: 0; height: 0; }
+.cursor__ring::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--cs);
+  height: var(--cs);
+  translate: -50% -50%;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  opacity: 0.55;
+  transition: width 0.45s var(--ease-out), height 0.45s var(--ease-out), background-color 0.35s, border-color 0.35s, opacity 0.35s, scale 0.25s var(--ease-out);
+}
+.cursor__label {
+  position: absolute;
+  top: 0;
+  left: 0;
+  max-width: 7.5em;
+  translate: -50% -50%;
+  color: var(--fa-white);
+  font: 700 var(--fs-label)/1.15 var(--font-sans);
+  letter-spacing: 0.06em;
+  text-align: center;
+  text-transform: uppercase;
+  width: max-content;
+  opacity: 0;
+  scale: 0.6;
+  transition: opacity 0.3s, scale 0.45s var(--ease-out);
+}
+/* Progress ring: fills as the pinned archive wall pans (index.ts sets its stroke offset directly). */
+.cursor__progress {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: calc(var(--cs) + 14px);
+  height: calc(var(--cs) + 14px);
+  translate: -50% -50%;
+  rotate: -90deg;
+  overflow: visible;
+  opacity: 0;
+  transition: opacity 0.35s, width 0.45s var(--ease-out), height 0.45s var(--ease-out);
+}
+.cursor__progress circle {
+  fill: none;
+  stroke: var(--fa-orange);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-dasharray: 1 1;
+  stroke-dashoffset: calc(1 - var(--archive-progress, 0));
+  vector-effect: non-scaling-stroke;
+}
+.cursor.is-progress .cursor__progress { opacity: 1; }
+
+.cursor.is-hover .cursor__ring { --cs: 64px; }
+.cursor.is-hover .cursor__ring::before { opacity: 1; border-color: var(--fa-orange); background: rgb(245 138 39 / 0.12); }
+.cursor.is-label .cursor__ring { --cs: var(--cs-label, 88px); }
+.cursor.is-label .cursor__ring::before { opacity: 1; border-color: transparent; background: var(--fa-ink); }
+.cursor.is-label .cursor__label { opacity: 1; scale: 1; }
+.cursor.is-label .cursor__dot { opacity: 0; scale: 0; }
+.cursor.is-dark.is-label .cursor__ring::before { background: var(--on-night); }
+.cursor.is-dark.is-label .cursor__label { color: var(--fa-ink); }
+.cursor.is-text .cursor__ring::before { width: 2px; height: 26px; border: 0; border-radius: 1px; background: currentColor; opacity: 1; }
+.cursor.is-text .cursor__dot { opacity: 0; }
+.cursor.is-disabled .cursor__ring { --cs: 28px; }
+.cursor.is-disabled .cursor__ring::before { opacity: 0.35; }
+.cursor.is-down .cursor__ring::before { scale: 0.86; }
+
+/* ── Headline reveals (SplitText line masks) ──────────────────────── */
+.rv-line { will-change: transform; }
+.rv-word { will-change: transform; }
+
+/* ── 02 · Arrival: tighter, with a figures strip ──────────────────── */
+.arrival { padding: calc(var(--section-pad) * 0.72) var(--gutter) calc(var(--section-pad) * 0.5); }
+
+.figures {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 2rem clamp(1.5rem, 3vw, 3rem);
+  margin: clamp(2.5rem, 6vh, 4.5rem) 0 0;
+  padding: clamp(1.6rem, 3vh, 2.2rem) 0 0;
+  list-style: none;
+  border-block-start: 1px solid var(--line-strong);
+}
+.figures__item { display: grid; gap: 0.7rem; align-content: start; }
+.figures__value {
+  display: inline-flex;
+  align-items: baseline;
+  overflow: hidden;
+  color: var(--fa-ink);
+  font: 400 var(--fs-statement)/1 var(--font-display);
+  letter-spacing: -0.01em;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.figures__value small { margin-inline-start: 0.04em; font: inherit; font-style: italic; color: var(--fa-navy); }
+.figures__value--word { letter-spacing: 0.02em; }
+.figures__letter { display: inline-block; }
+.figures__label {
+  color: var(--fa-ink-soft);
+  font: 500 var(--fs-ticket)/1.4 var(--font-mono);
+  letter-spacing: var(--ls-ticket);
+  text-transform: uppercase;
+}
+.figures__item:first-child .figures__label::before {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-inline-end: 0.6em;
+  border-radius: 50%;
+  background: var(--fa-orange);
+  vertical-align: 0.1em;
+}
+
+/* ── 03 · Destination cards: a gentle push-in on hover ────────────── */
+.frame__art { transition: scale 1.1s var(--ease-out); }
+.frame:hover .frame__art,
+.frame:focus-within .frame__art { scale: 1.045; }
+
+/* ── 05 · Archive: gallery prints ─────────────────────────────────── */
+.archive__wall { padding-block: calc(68px + 2vh) 4vh; }
+.print--l { --ph: 40vh; }
+.print--m { --ph: 33vh; }
+.print--p { --ph: 54vh; }
+.cert { --ph: 35vh; }
+.print__open img { max-height: 520px; }
+
+/* Hierarchy: milestones (opening, Amadeus 2014, Lufthansa City Center 2022) lead; supporting
+   prints and certificates step back a size. Tighter rhythm shortens the pan. */
+.archive__wall { gap: clamp(2.5rem, 4.5vw, 5rem); }
+.exhibit { gap: clamp(2rem, 3.6vw, 4.2rem); }
+.print--m { --ph: 30vh; }
+.cert { --ph: 31vh; }
+.print--l.is-major { --ph: 46vh; }
+.cert.is-major { --ph: 44vh; }
+.is-major .print__open img { max-height: 600px; }
+.cert.is-major .print__open { padding: 14px; }
+.print__cap { max-width: 30ch; }
+.is-major .print__cap {
+  padding-block-start: 0.7rem;
+  border-block-start: 2px solid var(--fa-orange);
+  color: var(--fa-ink);
+  font-size: calc(var(--fs-ticket) * 1.08);
+}
+.is-major .print__cap b { color: var(--fa-rust-bright); }
+/* Recognition list: the two headline awards read first. */
+.honours li.is-major { font: 400 calc(var(--fs-body) * 1.2)/1.4 var(--font-display); color: var(--fa-ink); }
+.honours li.is-major span { color: var(--fa-rust-bright); align-self: center; }
+@media (max-width: 899px), (max-aspect-ratio: 1/1) {
+  .exhibit .print.is-major { grid-column: 1 / -1; }
+}
+
+.print .print__open,
+.cert .print__open {
+  --rx: 0;
+  --ry: 0;
+  transform: perspective(900px) rotateX(calc(var(--rx) * 1deg)) rotateY(calc(var(--ry) * 1deg));
+  transform-style: preserve-3d;
+  transition: rotate 0.6s var(--ease-out), scale 0.6s var(--ease-out), translate 0.6s var(--ease-out), box-shadow 0.6s var(--ease-out);
+}
+/* A clean museum mat: even cream border, full colour, a soft realistic shadow. */
+.print .print__open {
+  padding: 10px;
+  background: #fbf8f1;
+  box-shadow:
+    0 1px 1px rgb(84 40 10 / 0.08),
+    0 4px 10px -4px rgb(84 40 10 / 0.18),
+    0 28px 44px -26px rgb(84 40 10 / 0.55);
+}
+.print .print__open img { filter: none; }
+/* Certificates are really framed: a slim dark frame inside the mat. */
+.cert .print__open {
+  padding: 10px;
+  background: #fbf8f1;
+  box-shadow:
+    inset 0 0 0 1px rgb(84 40 10 / 0.12),
+    0 4px 10px -4px rgb(84 40 10 / 0.2),
+    0 30px 50px -30px rgb(84 40 10 / 0.6);
+}
+.cert .print__open img { outline: 3px solid #2b1d14; outline-offset: -3px; }
+
+.print .print__open:hover,
+.print .print__open:focus-visible,
+.cert .print__open:hover,
+.cert .print__open:focus-visible {
+  rotate: 0deg;
+  scale: 1.025;
+  translate: 0 -8px;
+  box-shadow:
+    0 1px 1px rgb(84 40 10 / 0.08),
+    0 10px 18px -8px rgb(84 40 10 / 0.22),
+    0 44px 60px -30px rgb(84 40 10 / 0.6);
+}
+
+/* The giant year behind the wall (pinned layout). It sits in the pin, not the wall, so it stays put
+   while the prints pan past; a faint outline so it reads as depth, not content. */
+.archive__pin { position: relative; }
+.archive__wall { z-index: 1; }
+.archive__year {
+  position: absolute;
+  inset-inline-end: var(--gutter);
+  inset-block-end: 2vh;
+  z-index: 0;
+  display: none;
+  margin: 0;
+  color: transparent;
+  -webkit-text-stroke: 1.25px rgb(162 74 20 / 0.28);
+  font: 400 min(38vh, 26vw)/0.8 var(--font-display);
+  letter-spacing: -0.02em;
+  font-variant-numeric: lining-nums;
+  perspective: 800px;
+  pointer-events: none;
+  user-select: none;
+}
+.archive__year { transition: opacity 0.7s var(--ease-out), translate 0.9s var(--ease-out); }
+.archive__year.is-away { opacity: 0; translate: 0 8vh; }
+.archive__digit { display: inline-block; transform-origin: 50% 55%; backface-visibility: hidden; }
+@media (min-width: 900px) and (min-aspect-ratio: 101/100) {
+  html.motion-on .archive__year { display: block; }
+}
+
+/* Stacked or static layouts: the year becomes a quiet heading over each group instead. */
+.exhibit > li[data-year-mark]::before { content: none; }
+@media (max-width: 899px), (max-aspect-ratio: 1/1) {
+  .exhibit > li[data-year-mark]::before {
+    content: attr(data-year);
+    display: block;
+    margin: 0 0 0.9rem;
+    color: transparent;
+    -webkit-text-stroke: 1px rgb(162 74 20 / 0.55);
+    font: 400 var(--fs-statement)/1 var(--font-display);
+  }
+}
+html:not(.motion-on) .exhibit > li[data-year-mark]::before {
+  content: attr(data-year);
+  display: block;
+  margin: 0 0 0.9rem;
+  color: transparent;
+  -webkit-text-stroke: 1px rgb(162 74 20 / 0.55);
+  font: 400 var(--fs-statement)/1 var(--font-display);
+}
+
+/* ── Night: dusk and dawn skies instead of a smeared blend ────────── */
+/* The corporate section carries its own sky edges, painted like a real sunset: apricot warms to an orange
+   glow, cools through rose and indigo into night. On the way out the same sky runs in reverse into the
+   morning tone of the next section. No hard lines anywhere, and navy is never mixed straight into cream
+   (that is grey). The fixed sky layer switches only while this section covers the whole screen. */
+html.sky-on .companies {
+  --band: 26rem;
+  background:
+    radial-gradient(70% 7rem at 50% 8.5rem, rgb(255 168 92 / 0.55), rgb(255 168 92 / 0) 100%),
+    radial-gradient(70% 7rem at 50% calc(100% - 8.5rem), rgb(255 178 108 / 0.5), rgb(255 178 108 / 0) 100%),
+    linear-gradient(
+      to bottom,
+      var(--sky-apricot) 0,
+      #f5c496 3.5rem,
+      #f4a468 7.5rem,
+      #c9725f 10.5rem,
+      #7c4a6a 13.5rem,
+      #3b3566 17rem,
+      #1a2a5c 21rem,
+      var(--sky-night) var(--band),
+      var(--sky-night) calc(100% - var(--band)),
+      #1a2a5c calc(100% - 21rem),
+      #3b3566 calc(100% - 17rem),
+      #7c4a6a calc(100% - 13.5rem),
+      #c9725f calc(100% - 10.5rem),
+      #f4a468 calc(100% - 7.5rem),
+      #f5cda6 calc(100% - 3.5rem),
+      var(--sky-dawn) 100%
+    );
+}
+html.sky-on .companies { padding-block: calc(var(--section-pad) + 12rem); }
+
+/* The navy light source lives inside the night, and fades in and out instead of starting at an edge. */
+html.sky-on .companies::before {
+  inset: 16rem 0;
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 14rem, #000 calc(100% - 14rem), transparent);
+  mask-image: linear-gradient(to bottom, transparent, #000 14rem, #000 calc(100% - 14rem), transparent);
+}
+
+/* ── Film grain: barely there, a little stronger at night ─────────── */
+.grain {
+  position: fixed;
+  /* Bleed = the largest shake below plus a margin (was -50%: four times the viewport to blend each frame). */
+  inset: -13vh -13vw;
+  z-index: 2147482000;
+  pointer-events: none;
+  opacity: 0;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  background-size: 220px 220px;
+  transition: opacity 0.8s;
+}
+html.motion-on .grain { opacity: 0.1; animation: grain 0.9s steps(6) infinite; }
+html.motion-on.is-night .grain { opacity: 0.16; }
+@keyframes grain {
+  0% { translate: 0 0; }
+  20% { translate: -8vw 6vh; }
+  40% { translate: 6vw -10vh; }
+  60% { translate: -12vw -4vh; }
+  80% { translate: 10vw 8vh; }
+  100% { translate: 0 0; }
+}
+
+/* ── Footer ───────────────────────────────────────────────────────── */
+.footer { position: relative; isolation: isolate; overflow-x: clip; }
+/* The page ends at first light. */
+.footer::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(90% 55% at 50% 100%, rgb(246 197 150 / 0.75) 0%, rgb(246 197 150 / 0) 70%);
+  pointer-events: none;
+}
+
+/* Footer wordmark: FLY AZMEEL, one line edge to edge (finish.ts fits --wm-size to the width).
+   Two identical layers: a faint outline, and the solid brand colours revealed behind the plane's cloud.
+   --wm-x is the plane's position across the word, from just before the start to past the end. */
+.wordmark {
+  --wm-x: 1.2;
+  --wm-size: 15vw;
+  position: relative;
+  grid-column: 1 / -1;
+  /* Sits under the bottom row and ends flush with the page (cancels the footer's 2rem bottom padding):
+     only the y's tail is cropped, by design. max-width keeps it inside the gutters at any width. */
+  margin-block: clamp(1.2rem, 3vh, 2.2rem) -2rem;
+  max-width: 100%;
+  height: calc(var(--wm-size) * 0.66);
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+}
+/* After landing the word is a toy: the cloud brush (desktop mouse only, set by finish.ts). */
+.wordmark.is-landed.can-brush { pointer-events: auto; }
+.wordmark__text {
+  position: absolute;
+  /* The box is trimmed to the capitals, then padded so ascenders (l, A) and the y's tail stay inside it:
+     masks and background-clip only paint inside the box. */
+  inset-block-start: calc(var(--wm-size) * (0.07 - 0.2));
+  padding-block: calc(var(--wm-size) * 0.2) calc(var(--wm-size) * 0.3);
+  inset-inline-start: 0;
+  width: max-content;
+  margin: 0;
+  padding-inline-end: 0.08em; /* the italic leans past its box */
+  font: 400 var(--wm-size)/1 var(--font-display);
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  text-box: trim-both cap alphabetic;
+  transition: opacity 0.6s;
+}
+.wordmark__text em { font-style: italic; }
+@supports not (text-box: trim-both cap alphabetic) {
+  .wordmark__text { line-height: 0.7; inset-block-start: calc(var(--wm-size) * (0.05 - 0.2)); }
+}
+.wordmark__text--outline {
+  color: transparent;
+  -webkit-text-stroke: max(1.25px, calc(var(--wm-size) * 0.0045)) rgb(12 31 68 / 0.34);
+}
+.wordmark__text--solid .wordmark__fly { color: var(--fa-orange); }
+.wordmark__text--solid .wordmark__az { color: var(--fa-navy); }
+/* Stage 1, cloud: right behind the plane the letters fill with soft white cloud (texture clipped to
+   the glyphs, drifting slowly). Stage 2, colour: well behind it the brand colours soak in through a long,
+   soft edge, so the word goes outline → cloud → colour. --wm-x runs past 1 so the colour can finish
+   after the plane has left. */
+.wordmark__text--cloud {
+  color: transparent;
+  background:
+    radial-gradient(22% 60% at 12% 40%, #fff 0%, rgb(255 255 255 / 0) 70%),
+    radial-gradient(18% 55% at 34% 62%, #fff 0%, rgb(255 255 255 / 0) 70%),
+    radial-gradient(24% 65% at 58% 35%, #fff 0%, rgb(255 255 255 / 0) 70%),
+    radial-gradient(20% 60% at 82% 58%, #fff 0%, rgb(255 255 255 / 0) 70%),
+    linear-gradient(180deg, #ffffff 0%, #e8eef4 42%, #c3d1dd 78%, #a9bccc 100%);
+  background-size: 160% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  /* Blue-grey underside and a soft cast shadow, so white cloud still reads on cream. */
+  filter: drop-shadow(0 3px 0 rgb(169 188 204 / 0.55)) drop-shadow(0 10px 18px rgb(26 67 139 / 0.18));
+  animation: wm-drift 9s linear infinite alternate;
+  -webkit-mask-image: linear-gradient(to right, #000 calc((var(--wm-x) - 0.06) * 100%), transparent calc((var(--wm-x) + 0.01) * 100%));
+  mask-image: linear-gradient(to right, #000 calc((var(--wm-x) - 0.06) * 100%), transparent calc((var(--wm-x) + 0.01) * 100%));
+}
+@keyframes wm-drift { from { background-position: 0% 50%; } to { background-position: 100% 50%; } }
+
+.wordmark__text--solid {
+  -webkit-mask-image: linear-gradient(to right, #000 calc((var(--wm-x) - 0.62) * 100%), transparent calc((var(--wm-x) - 0.22) * 100%));
+  mask-image: linear-gradient(to right, #000 calc((var(--wm-x) - 0.62) * 100%), transparent calc((var(--wm-x) - 0.22) * 100%));
+}
+/* Cloud brush: after landing, three soft holes trail the pointer through the colour layer, showing the
+   cloud underneath; as they catch up and shrink, the colour soaks back in. Radius 0 = no hole. */
+.wordmark.is-landed .wordmark__text--solid {
+  --hole: transparent 0, rgb(0 0 0 / 0.15) 45%, #000 100%;
+  -webkit-mask-image:
+    radial-gradient(circle calc(var(--r1, 0) * 1px) at calc(var(--b1x, 0) * 1px) calc(var(--b1y, 0) * 1px), var(--hole)),
+    radial-gradient(circle calc(var(--r2, 0) * 1px) at calc(var(--b2x, 0) * 1px) calc(var(--b2y, 0) * 1px), var(--hole)),
+    radial-gradient(circle calc(var(--r3, 0) * 1px) at calc(var(--b3x, 0) * 1px) calc(var(--b3y, 0) * 1px), var(--hole));
+  -webkit-mask-composite: source-in;
+  mask-image:
+    radial-gradient(circle calc(var(--r1, 0) * 1px) at calc(var(--b1x, 0) * 1px) calc(var(--b1y, 0) * 1px), var(--hole)),
+    radial-gradient(circle calc(var(--r2, 0) * 1px) at calc(var(--b2x, 0) * 1px) calc(var(--b2y, 0) * 1px), var(--hole)),
+    radial-gradient(circle calc(var(--r3, 0) * 1px) at calc(var(--b3x, 0) * 1px) calc(var(--b3y, 0) * 1px), var(--hole));
+  mask-composite: intersect;
+}
+/* A wisp of cloud drifting with the pointer over the word. */
+.wordmark__brush {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: calc(var(--r1, 0) * 2.4px);
+  height: calc(var(--r1, 0) * 1.6px);
+  translate: calc(var(--b1x, 0) * 1px - 50%) calc(var(--b1y, 0) * 1px + var(--wm-size) * (0.07 - 0.2) - 50%);
+  background: radial-gradient(50% 50% at 50% 50%, rgb(255 255 255 / 0.7), rgb(255 255 255 / 0) 70%);
+  filter: blur(8px);
+  pointer-events: none;
+}
+.wordmark.is-landed .wordmark__text--cloud { filter: none; }
+.wordmark.is-done .wordmark__text--cloud { display: none; }
+.wordmark.is-done .wordmark__text--solid { -webkit-mask-image: none; mask-image: none; }
+.wordmark.is-done .wordmark__cloud,
+.wordmark.is-done .wordmark__plane { display: none; }
+/* Once the plane has gone, nothing is left behind: no cloud at the edge, no outline ghosting the fill. */
+.wordmark__cloud,
+.wordmark__plane { transition: opacity 0.5s; }
+.wordmark.is-landed .wordmark__cloud,
+.wordmark.is-landed .wordmark__plane,
+.wordmark.is-landed .wordmark__text--outline,
+.wordmark.is-done .wordmark__text--outline { opacity: 0; }
+
+/* A soft cloud riding just behind the plane, covering the reveal edge. */
+.wordmark__cloud {
+  position: absolute;
+  inset-block: -10%;
+  left: calc(min(var(--wm-x), 1.3) * 100%);
+  width: 26%;
+  translate: -92% 0;
+  background:
+    radial-gradient(38% 46% at 82% 50%, rgb(255 255 255 / 0.95), rgb(255 255 255 / 0) 70%),
+    radial-gradient(34% 40% at 60% 38%, rgb(255 255 255 / 0.85), rgb(255 255 255 / 0) 70%),
+    radial-gradient(40% 42% at 40% 62%, rgb(255 255 255 / 0.7), rgb(255 255 255 / 0) 72%),
+    radial-gradient(45% 35% at 15% 50%, rgb(255 255 255 / 0.45), rgb(255 255 255 / 0) 75%);
+  filter: blur(6px);
+}
+.wordmark__plane {
+  position: absolute;
+  top: 42%;
+  left: calc(min(var(--wm-x), 1.3) * 100%);
+  width: calc(var(--wm-size) * 0.3);
+  height: calc(var(--wm-size) * 0.3);
+  translate: -40% -50%;
+  rotate: -4deg;
+  color: var(--fa-ink);
+  filter: drop-shadow(0 10px 14px rgb(12 31 68 / 0.28));
+}
+/* RTL pages still read "Fly Azmeel" left to right; the flight follows the word. */
+[dir="rtl"] .wordmark { direction: ltr; }
+
+.footer__top {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  color: var(--fa-ink);
+  font: 700 var(--fs-ui)/1 var(--font-sans);
+  letter-spacing: var(--ls-ui);
+  text-transform: uppercase;
+  text-decoration: none;
+}
+.footer__top span { transition: translate 0.4s var(--ease-out); }
+.footer__top:hover span,
+.footer__top:focus-visible span { translate: 0 -3px; }
+
+/* ── Narrow screens ───────────────────────────────────────────────── */
+@media (max-width: 899px), (max-aspect-ratio: 1/1) {
+  .figures { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .archive__wall { padding-block: var(--section-pad); }
+  .grain { display: none; }
+}
+
+@media (pointer: coarse) {
+  .grain { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .grain { display: none; }
+  .frame__art,
+  .print .print__open,
+  .cert .print__open { transition: none; }
+  .frame:hover .frame__art { scale: 1; }
+}
+
+/* ── 04 · Care: before the plane arrives, the chat is "typing" ───── */
+.vg-chat { position: relative; }
+.vg-chat__typing {
+  position: absolute;
+  inset-block-end: 1.1rem;
+  inset-inline-end: 1.2rem;
+  display: inline-flex;
+  gap: 4px;
+  padding: 0.6rem 0.75rem;
+  border-radius: 14px 14px 4px 14px;
+  background: rgb(26 67 139 / 0.12);
+}
+.vg-chat__typing i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--fa-navy);
+  opacity: 0.35;
+  animation: typing 1.2s infinite;
+}
+.vg-chat__typing i:nth-child(2) { animation-delay: 0.15s; }
+.vg-chat__typing i:nth-child(3) { animation-delay: 0.3s; }
+@keyframes typing { 0%, 60%, 100% { translate: 0 0; opacity: 0.35; } 30% { translate: 0 -4px; opacity: 0.9; } }
+html:not(.motion-on) .vg-chat__typing { display: none; }
+@media (prefers-reduced-motion: reduce) { .vg-chat__typing { display: none; } }
+
+/* ── Site bar: the whole page as one flight ──────────────────────── */
+/* Along the bar's bottom edge, a dashed route from Jubail to the world; the logo plane flies it as the
+   page scrolls (--trip, set in index.ts). */
+.trip {
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 1px;
+  pointer-events: none;
+}
+.trip__done {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgb(245 138 39 / 0), var(--fa-orange) 30%);
+  transform-origin: 0 50%;
+  scale: var(--trip, 0) 1;
+}
+.trip__plane {
+  position: absolute;
+  top: 0;
+  left: calc(var(--trip, 0) * 100%);
+  width: 15px;
+  height: 15px;
+  margin: -7.5px 0 0 -10px;
+  color: var(--fa-orange);
+}
+[dir="rtl"] .trip { scale: -1 1; }
+html:not(.motion-on) .trip { display: none; }
+
+/* Destination posters sit in a print-like frame. */
+.frame__media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px rgb(12 31 68 / 0.07);
+  pointer-events: none;
+}
+.contact__wa[hidden] { display: none; }
+
+/* ════════════════════════════════════════════════════════════════════
+   Creative pass — one flight, end to end
+   ════════════════════════════════════════════════════════════════════ */
+
+/* ── Flight plan: a waypoint on the site bar's route for every act ── */
+.trip__wp {
+  position: absolute;
+  top: 0;
+  width: 5px;
+  height: 5px;
+  margin: -2px 0 0 -2.5px;
+  border-radius: 50%;
+  background: var(--sky-dawn, #f3ede2);
+  box-shadow: 0 0 0 1px var(--fa-ink-faint);
+  transition: background-color 0.4s, box-shadow 0.4s, scale 0.4s var(--ease-out);
+}
+.trip__wp.is-passed { background: var(--fa-orange); box-shadow: 0 0 0 1px var(--fa-orange); scale: 1.25; }
+.sitebar[data-theme="dark"] .trip__wp:not(.is-passed) { background: var(--sky-night); box-shadow: 0 0 0 1px rgb(238 241 247 / 0.4); }
+.trip__plane { z-index: 1; transform-origin: 60% 50%; }
+
+/* ── Now boarding: the board row of the destination under the pointer ── */
+.board__row { position: relative; transition: background-color 0.3s; border-radius: 4px; }
+.board__row.is-boarding { background: rgb(245 138 39 / 0.08); box-shadow: -10px 0 0 rgb(245 138 39 / 0.08), 10px 0 0 rgb(245 138 39 / 0.08); }
+.board__row.is-boarding > :last-child .flap { color: var(--fa-ink); background: var(--fa-orange); animation: boarding 1.1s steps(1) infinite; }
+@keyframes boarding { 50% { background: #c96a17; } }
+@media (prefers-reduced-motion: reduce) { .board__row.is-boarding > :last-child .flap { animation: none; } }
+
+/* ── Wayfinding: hanging signs swing in (index.ts) ── */
+.sign { perspective: 700px; }
+.sign__plate { backface-visibility: hidden; }
+
+/* ── Boarding pass on the enquiry card (pass.ts) ── */
+.pass {
+  --cell: clamp(13px, 1.2vw, 18px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  border-radius: var(--radius-card);
+  background: #fff;
+  box-shadow: inset 0 0 0 1px var(--line), 0 14px 28px -22px rgb(12 31 68 / 0.5);
+  color: var(--fa-ink);
+  overflow: hidden;
+}
+.pass__main { display: grid; gap: 0.9rem; padding: 1rem 1.2rem 1.1rem; min-width: 0; }
+.pass__head {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  color: var(--fa-rust);
+  font: 500 var(--fs-ticket)/1.2 var(--font-mono);
+  letter-spacing: var(--ls-ticket);
+  text-transform: uppercase;
+}
+.pass__k {
+  display: block;
+  margin: 0 0 0.3rem;
+  color: var(--fa-ink-soft);
+  font: 500 calc(var(--fs-ticket) * 0.92)/1.2 var(--font-mono);
+  letter-spacing: var(--ls-ticket);
+  text-transform: uppercase;
+}
+.pass__route { display: flex; align-items: flex-end; gap: 0.9rem; min-width: 0; }
+.pass__end--to { min-width: 0; }
+.pass__from { display: block; font: 400 calc(var(--cell) * 1.55)/1 var(--font-display); white-space: nowrap; }
+.pass__plane { flex: none; width: 18px; height: 18px; margin-block-end: 0.35rem; color: var(--fa-orange); }
+.pass__to { display: inline-flex; gap: 2px; max-width: 100%; overflow: hidden; }
+.pass__to .flap { width: var(--cell); }
+.pass__meta { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.8rem; margin: 0; padding-block-start: 0.8rem; border-block-start: 1px dashed var(--line-strong); }
+.pass__meta dd { margin: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 700 var(--fs-small)/1.3 var(--font-sans); }
+/* Stub: perforation, seat, and a barcode that prints when the enquiry is ready. */
+.pass__stub {
+  position: relative;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 0.15rem;
+  min-width: 5.5rem;
+  padding: 1rem 1rem 1rem 1.2rem;
+  border-inline-start: 1px dashed var(--line-strong);
+  background: rgb(245 138 39 / 0.06);
+}
+.pass__stub::before,
+.pass__stub::after {
+  content: "";
+  position: absolute;
+  inset-inline-start: -8px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #fbf8f2; /* the card behind: punched notches */
+}
+.pass__stub::before { top: -8px; }
+.pass__stub::after { bottom: -8px; }
+.pass__stub b { font: 400 calc(var(--cell) * 1.55)/1 var(--font-display); }
+.pass__code {
+  width: 3.4rem;
+  height: 1.6rem;
+  margin-block-start: 0.5rem;
+  background: repeating-linear-gradient(90deg, var(--fa-ink) 0 1px, transparent 1px 3px, var(--fa-ink) 3px 5px, transparent 5px 6px, var(--fa-ink) 6px 7px, transparent 7px 10px);
+  opacity: 0.18;
+  transform-origin: 0 50%;
+}
+.pass.is-printed .pass__code { opacity: 1; animation: print 0.9s var(--ease-out) both; }
+@keyframes print { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+.enquiry[data-mode="company"] .pass__plane { color: var(--fa-navy); }
+@media (max-width: 560px) {
+  .pass { grid-template-columns: 1fr; }
+  .pass__stub { grid-auto-flow: column; justify-content: start; align-items: center; gap: 0.6rem; border-inline-start: 0; border-block-start: 1px dashed var(--line-strong); padding: 0.7rem 1.2rem; }
+  .pass__stub::before, .pass__stub::after { display: none; }
+  .pass__code { margin: 0 0 0 auto; }
+}
+@media (prefers-reduced-motion: reduce) { .pass.is-printed .pass__code { animation: none; } }

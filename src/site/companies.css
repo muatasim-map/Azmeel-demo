@@ -25,14 +25,25 @@
   padding-block-end: 4%;
 }
 
+/* Grounding: a soft floor shadow under the stage, so the devices sit on a surface instead of floating. */
+.tower__stage .devices::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: auto 6% -1% 4%;
+  height: 9%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(2 8 24 / 0.55), rgb(2 8 24 / 0));
+  pointer-events: none;
+}
+
 .devices__cap {
   margin: 2.2rem 0 0;
-  font-size: 0.66rem;
-  font-weight: 700;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
   color: var(--on-night-soft);
   text-align: center;
+  font: 500 var(--fs-ticket)/1.4 var(--font-mono);
+  letter-spacing: var(--ls-ticket);
+  text-transform: uppercase;
 }
 
 /* ── Laptop ───────────────────────────────────────────────────────── */
@@ -46,11 +57,14 @@
   position: relative;
   padding: 1.5% 1.5% 2.1%;
   border-radius: 18px 18px 6px 6px;
-  background: linear-gradient(180deg, #2b3039, #101318);
+  background: #171a20;
+  /* One key light from above: a hairline rim on the top edge, a contact shadow and a long soft drop.
+     (The blue halo is gone: the night sky already supplies the colour.) */
   box-shadow:
-    inset 0 0 0 1px rgb(255 255 255 / 0.08),
-    0 70px 120px -50px rgb(0 0 0 / 0.9),
-    0 0 140px -30px rgb(120 165 235 / 0.35);
+    inset 0 1px 0 rgb(255 255 255 / 0.14),
+    inset 0 0 0 1px rgb(255 255 255 / 0.06),
+    0 2px 4px rgb(0 0 0 / 0.35),
+    0 60px 100px -48px rgb(2 8 24 / 0.85);
 }
 
 .laptop__screen {
@@ -68,7 +82,7 @@
   position: absolute;
   inset: 0;
   z-index: 5;
-  background: linear-gradient(115deg, rgb(255 255 255 / 0) 40%, rgb(255 255 255 / 0.16) 52%, rgb(255 255 255 / 0) 64%);
+  background: linear-gradient(115deg, rgb(255 255 255 / 0) 42%, rgb(255 255 255 / 0.07) 52%, rgb(255 255 255 / 0) 62%);
   pointer-events: none;
 }
 
@@ -78,8 +92,8 @@
   margin-inline-start: -7%;
   height: clamp(10px, 1.4vw, 20px);
   border-radius: 2px 2px 26px 26px / 2px 2px 14px 14px;
-  background: linear-gradient(180deg, #e2e5ea 0%, #b2b7c0 45%, #6b707a 100%);
-  box-shadow: 0 34px 40px -22px rgb(0 0 0 / 0.8);
+  background: linear-gradient(180deg, #d9dce1, #8d929b);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.55), 0 26px 34px -20px rgb(2 8 24 / 0.8);
 }
 
 .laptop__base::before {
@@ -122,10 +136,12 @@
   aspect-ratio: 9 / 19;
   padding: 2.4%;
   border-radius: 15% / 7%;
-  background: linear-gradient(160deg, #343a44, #0d1015);
+  background: #15181d;
   box-shadow:
-    inset 0 0 0 1px rgb(255 255 255 / 0.14),
-    0 60px 90px -36px rgb(0 0 0 / 0.9);
+    inset 0 1px 0 rgb(255 255 255 / 0.16),
+    inset 0 0 0 1px rgb(255 255 255 / 0.08),
+    0 2px 4px rgb(0 0 0 / 0.35),
+    0 50px 80px -34px rgb(2 8 24 / 0.9);
   opacity: 0;
   translate: 14% 16%;
   rotate: 5deg;
@@ -493,8 +509,15 @@
   .v-actions { flex-wrap: wrap; }
 }
 
-/* ── Pillars: tighter pacing ──────────────────────────────────────── */
-.pillar { min-height: 56vh; }
+/* ── Pillars: tighter pacing, clearer hierarchy ──────────────────── */
+.pillar { min-height: 56vh; opacity: 0.32; }
+.pillar.is-active, html:not(.motion-on) .pillar { opacity: 1; }
+/* Number sits on a short rule, like a gate sign; heading tighter to its copy. */
+.pillar__num { display: flex; align-items: center; gap: 0.8rem; }
+.pillar__num::after { content: ""; width: 2.4rem; height: 1px; background: currentColor; opacity: 0.6; }
+.pillar h3 { margin: 0.7rem 0 0.8rem; text-wrap: balance; }
+.pillar__facts { margin-block-start: 1.2rem; }
+.pillar__facts li { border-color: rgb(238 241 247 / 0.18); color: var(--on-night-soft); font-weight: 600; }
 .pillar__devices { display: none; }
 
 .proof {
@@ -507,13 +530,12 @@
 }
 
 .proof li {
-  padding: 0.5rem 0.9rem;
-  border: 1px solid rgb(238 241 247 / 0.28);
+  padding: 0.45rem 0.85rem;
+  border: 1px solid rgb(238 241 247 / 0.2);
   border-radius: 999px;
-  font-size: 0.76rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
   color: var(--on-night);
+  font: 700 var(--fs-small)/1.4 var(--font-sans);
+  letter-spacing: 0;
 }
 
 /* ── Closing call to action ───────────────────────────────────────── */
@@ -527,13 +549,13 @@
   border-block-start: 1px solid rgb(238 241 247 / 0.18);
 }
 
-.companies__ask { margin: 0; font: 400 clamp(2.8rem, 1.6rem + 4vw, 6.4rem)/0.95 var(--font-display); text-wrap: balance; }
+.companies__ask { margin: 0; text-wrap: balance; font: 400 var(--fs-statement)/1.04 var(--font-display); letter-spacing: -0.01em; }
 .companies__ask em { font-style: italic; color: var(--night-accent); }
 .companies__cta .btn { justify-self: end; }
 .companies__lines { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 1.2rem 3.5rem; margin: 0; }
-.companies__lines dt { font-size: 0.68rem; font-weight: 800; letter-spacing: 0.18em; text-transform: uppercase; color: var(--on-night-soft); }
+.companies__lines dt { color: var(--on-night-soft); font: 700 var(--fs-label)/1.2 var(--font-sans); letter-spacing: var(--ls-eyebrow); text-transform: uppercase; }
 .companies__lines dd { margin: 0.35rem 0 0; }
-.companies__lines a { color: var(--on-night); font-size: 1.15rem; font-weight: 700; text-decoration: none; }
+.companies__lines a { color: var(--on-night); text-decoration: none; font: 700 var(--fs-lede)/1.3 var(--font-sans); letter-spacing: 0; }
 .companies__lines a:hover,
 .companies__lines a:focus-visible { text-decoration: underline; text-underline-offset: 4px; }
 

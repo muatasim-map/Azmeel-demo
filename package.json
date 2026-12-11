@@ -11,8 +11,8 @@
     "test:hero": "node tests/hero.test.mjs"
   },
   "dependencies": {
-    "@fontsource-variable/bricolage-grotesque": "^5.3.1",
     "@fontsource-variable/manrope": "^5.3.2",
+    "@fontsource/ibm-plex-mono": "^5.3.2",
     "@fontsource/ibm-plex-sans-arabic": "^5.3.1",
     "@fontsource/instrument-serif": "^5.3.1",
     "gsap": "^3.15.1",

@@ -5,7 +5,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 SRC="clean_azmeel opening_2K_upscaled.mp4"
 OUT=public/media
-mkdir -p "$OUT/seq/desktop" "$OUT/seq/mobile" "$OUT/stills" "$OUT/video"
+mkdir -p "$OUT/seq/desktop" "$OUT/seq/mobile" "$OUT/stills" assets-src/video
 
 # 1. Cleanup pass (lossless intermediate is avoided: filters are chained per output).
 #    - delogo #1: generator sparkle mark, bottom-right, visible until the cloud→aircraft dissolve.
@@ -32,10 +32,10 @@ for n in 0 239; do
 done
 
 if [ "${WITH_VIDEO:-0}" = "1" ]; then
-# 5. Comparison candidates for the video-element approach (used in tests/seek-bench only).
+# 5. Comparison candidates for the video-element approach (benchmarks only). Written outside public/ so they never ship.
 ffmpeg -v error -y -i "$SRC" -an -vf "$CLEAN,scale=1920:1080" -c:v libx264 -preset slow -crf 22 -pix_fmt yuv420p \
-  -g 6 -keyint_min 6 -sc_threshold 0 -bf 0 -movflags +faststart "$OUT/video/hero-1080-g6.mp4"
+  -g 6 -keyint_min 6 -sc_threshold 0 -bf 0 -movflags +faststart assets-src/video/hero-1080-g6.mp4
 ffmpeg -v error -y -i "$SRC" -an -vf "$CLEAN,scale=1920:1080" -c:v libx264 -preset slow -crf 22 -pix_fmt yuv420p \
-  -g 1 -movflags +faststart "$OUT/video/hero-1080-intra.mp4"
+  -g 1 -movflags +faststart assets-src/video/hero-1080-intra.mp4
 fi
 echo "assets ready"

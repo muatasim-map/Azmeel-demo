@@ -48,7 +48,8 @@
 .flightpath__craft { width: 24px; height: 24px; }
 
 /* ── Care: dashed flight route ────────────────────────────────────── */
-.route {
+/* Scoped to the care steps: the hero's "Beyond Borders" route (hero.css) shares the class name. */
+.steps > .route {
   position: absolute;
   inset: 0;
   z-index: 0;
@@ -73,6 +74,11 @@
 .steps__list { position: relative; z-index: 1; }
 .step__num { transition: background-color 0.4s, border-color 0.4s, color 0.4s; }
 .step.is-passed .step__num { background: var(--fa-orange); border-color: var(--fa-orange); color: var(--fa-ink); }
+/* Heading and description arrive with their picture: quiet until the plane reaches the step. */
+.step h3, .step > p:last-child { transition: opacity 0.5s var(--ease-out), color 0.5s; }
+html.motion-on .step:not(.is-passed) h3,
+html.motion-on .step:not(.is-passed) > p:last-child { opacity: 0.45; }
+@media (prefers-reduced-motion: reduce) { html.motion-on .step:not(.is-passed) h3, html.motion-on .step:not(.is-passed) > p:last-child { opacity: 1; } }
 html.sky-on .step.is-passed .step__num { background: var(--fa-orange); }
 /* Stacked steps: the route runs behind the cards, so keep the cards solid. */
 .route--stacked ~ .steps__list .step__vignette { background: #fbfaf7; }
@@ -80,19 +86,20 @@ html.sky-on .step.is-passed .step__num { background: var(--fa-orange); }
 
 /* ── Care: polished step pictures ─────────────────────────────────── */
 .step__vignette {
-  border-radius: 14px;
+  border-radius: var(--radius-card);
   background: rgb(251 250 247 / 0.86);
   box-shadow: 0 1px 0 rgb(255 255 255 / 0.6) inset, 0 18px 30px -24px rgb(12 31 68 / 0.45);
 }
 .vg-chat { justify-items: stretch; padding: 1.1rem 1.2rem; }
-.vg-chat__bubble { justify-self: end; max-width: 85%; background: var(--fa-navy); color: #fff; font-weight: 600; border-radius: 16px 16px 4px 16px; }
+.vg-chat__bubble { justify-self: end; max-width: 85%; background: var(--fa-navy); color: #fff; border-radius: 16px 16px 4px 16px; font-weight: 700; }
 .vg-chat__meta { justify-self: end; }
 .vg-plan { gap: 0.4rem; }
-.vg-plan span { gap: 0.55rem; border: 1px solid rgb(12 31 68 / 0.08); font-weight: 700; }
+.vg-plan span { gap: 0.55rem; border: 1px solid rgb(12 31 68 / 0.1); font-weight: 700; color: var(--fa-ink); line-height: 1.2; }
+.vg-plan svg { flex: none; }
 .vg-plan svg { width: 1.1rem; height: 1.1rem; --icon-accent: var(--fa-orange); color: rgb(12 31 68 / 0.4); }
 .vg-stamp { background: rgb(251 250 247 / 0.86) radial-gradient(circle at 50% 50%, rgb(12 31 68 / 0.04) 1px, transparent 1.5px) 0 0 / 10px 10px; }
-.vg-stamp__mark { border-width: 1.5px; border-style: double; border-width: 4px; border-color: #b4432c; border-radius: 50%; padding: 0.9rem 0.7rem; font-size: 0.7rem; }
-.vg-stamp__chip { background: #fff; color: var(--fa-ink); border: 1px solid rgb(12 31 68 / 0.14); }
+.vg-stamp__mark { border: 4px double #b4432c; border-radius: 50%; padding: 0.9rem 0.7rem; line-height: 1.25; }
+.vg-stamp__chip { padding: 0.3rem 0.75rem; letter-spacing: 0.01em; background: #fff; color: var(--fa-ink); border: 1px solid rgb(12 31 68 / 0.14); }
 .step__vignette.vg-relax { border-color: transparent; background: linear-gradient(180deg, #17346d, #0c1d42); }
 
 /* ── Laptop UI glyphs ─────────────────────────────────────────────── */
@@ -151,3 +158,256 @@ html.sky-on .step.is-passed .step__num { background: var(--fa-orange); }
 
 /* On the desktop stage the phone overlaps the screen's right edge: fit the map to the free part. */
 .tower__stage .routes { width: 76%; }
+
+/* ── Chart icons in use ───────────────────────────────────────────── */
+/* Eyebrow labels lead with a chart waypoint (diamond in a ring) instead of a plain dot. */
+.kicker__dot {
+  flex: none;
+  width: 0.95rem;
+  height: 0.95rem;
+  border-radius: 0;
+  background: none;
+  color: currentColor;
+  --icon-accent: var(--fa-orange);
+}
+.kicker--light .kicker__dot { --icon-accent: var(--night-accent); }
+
+/* Inline contact glyphs: pin on offices, envelope on email, handset on each number. */
+.ci { flex: none; width: 1.05em; height: 1.05em; overflow: visible; --icon-accent: var(--fa-orange); }
+.contact h3,
+.footer h3 { display: flex; align-items: center; gap: 0.5rem; }
+.contact a { display: flex; align-items: center; gap: 0.6rem; }
+.contact a .ci { width: 0.85em; height: 0.85em; color: var(--fa-ink-soft); transition: color 0.25s; }
+.contact a:hover .ci,
+.contact a:focus-visible .ci { color: var(--fa-navy); }
+.footer__col a[href^="tel:"] { display: inline-flex; align-items: center; gap: 0.45rem; }
+.footer__col a .ci { width: 0.95em; height: 0.95em; color: var(--fa-ink-soft); }
+
+/* ════════════════════════════════════════════════════════════════════
+   Chart backgrounds (public/art/chart, drawn by scripts/chart-art.mjs)
+   Each SVG is a mask; the colour comes from the section, so one file reads as
+   ink on daylight and pale blue at night. Decorative only: no pointer, no a11y tree.
+   ════════════════════════════════════════════════════════════════════ */
+.arrival,
+.plan { position: relative; isolation: isolate; overflow-x: clip; }
+.companies { overflow-x: clip; }
+
+/* Arrival: a compass rose bleeding off the right edge; index.ts turns it ~25° across the section. */
+.arrival::before {
+  --rose: min(62rem, 78vw);
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset-block-start: 50%;
+  inset-inline-end: calc(var(--rose) * -0.3);
+  width: var(--rose);
+  aspect-ratio: 1;
+  translate: 0 -50%;
+  rotate: calc(var(--compass, 0) * 1deg);
+  background: var(--fa-ink);
+  opacity: 0.07;
+  -webkit-mask: url("/art/chart/compass.svg") center / contain no-repeat;
+  mask: url("/art/chart/compass.svg") center / contain no-repeat;
+  pointer-events: none;
+}
+
+/* Services: the flight route now runs over an airway chart that fades out at its edges. */
+.steps { isolation: isolate; }
+.steps::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -22% calc(var(--gutter) * -1);
+  background: var(--fa-navy);
+  opacity: 0.08;
+  -webkit-mask: url("/art/chart/airways.svg") center / cover no-repeat, linear-gradient(to bottom, transparent, #000 22%, #000 74%, transparent);
+  -webkit-mask-composite: source-in;
+  mask: url("/art/chart/airways.svg") center / cover no-repeat, linear-gradient(to bottom, transparent, #000 22%, #000 74%, transparent);
+  mask-composite: intersect;
+  pointer-events: none;
+}
+
+/* For companies: a radar scope and globe behind the laptop, with one slow sweep while the section
+   is on screen (html.is-night, set by index.ts). */
+.tower__stage { isolation: isolate; }
+.tower__stage::before,
+.tower__stage::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset-inline-start: 50%;
+  inset-block-start: 44%;
+  width: 118%;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  pointer-events: none;
+}
+.tower__stage::before {
+  background: #a8c4f5;
+  opacity: 0.14;
+  -webkit-mask: url("/art/chart/radar.svg") center / contain no-repeat;
+  mask: url("/art/chart/radar.svg") center / contain no-repeat;
+}
+.tower__stage::after {
+  background: conic-gradient(from 0deg, rgb(168 196 245 / 0) 0deg, rgb(168 196 245 / 0.16) 58deg, rgb(168 196 245 / 0.32) 60deg, rgb(168 196 245 / 0) 60.4deg);
+  -webkit-mask: radial-gradient(circle closest-side, #000 95.8%, transparent 96.2%);
+  mask: radial-gradient(circle closest-side, #000 95.8%, transparent 96.2%);
+  animation: radar-sweep 8s linear infinite paused;
+}
+html.is-night .tower__stage::after { animation-play-state: running; }
+html:not(.motion-on) .tower__stage::after { display: none; }
+@keyframes radar-sweep { to { rotate: 360deg; } }
+
+/* Plan: terrain contours rising out of the bottom corner behind the form, fading toward the copy. */
+.plan::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset-block-end: 0;
+  inset-inline-end: 0;
+  width: min(72rem, 76vw);
+  aspect-ratio: 4 / 3;
+  background: var(--fa-ink);
+  opacity: 0.08;
+  -webkit-mask: url("/art/chart/contours.svg") 100% 100% / cover no-repeat, radial-gradient(120% 120% at 100% 100%, #000 45%, transparent 80%);
+  -webkit-mask-composite: source-in;
+  mask: url("/art/chart/contours.svg") 100% 100% / cover no-repeat, radial-gradient(120% 120% at 100% 100%, #000 45%, transparent 80%);
+  mask-composite: intersect;
+  pointer-events: none;
+}
+[dir="rtl"] .plan::before { scale: -1 1; }
+
+/* Phones and portrait: the art steps back to the edges and gets quieter, never sitting under copy. */
+@media (max-width: 899px), (max-aspect-ratio: 1/1) {
+  .arrival::before { --rose: 34rem; inset-block-start: auto; inset-block-end: -6rem; inset-inline-end: -17rem; translate: none; opacity: 0.05; }
+  .steps::before { opacity: 0.05; }
+  .plan::before { width: 34rem; inset-inline-end: -10rem; opacity: 0.06; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arrival::before { rotate: none; }
+  .tower__stage::after { display: none; }
+}
+
+/* ════════════════════════════════════════════════════════════════════
+   More chart pieces: destination stamps, section rules, holiday routes,
+   archive timeline, footer globe
+   ════════════════════════════════════════════════════════════════════ */
+
+/* ── Destination stamp (stamp.ts): bottom-right of every photograph ── */
+.frame__stamp {
+  position: absolute;
+  z-index: 2;
+  inset-block-end: 0.8rem;
+  inset-inline-end: 0.8rem;
+  width: clamp(8.5rem, 26%, 14rem);
+  padding: 0.5rem 0.55rem 0.45rem;
+  border-radius: 4px;
+  background: rgb(12 31 68 / 0.5);
+  color: var(--fa-white);
+  pointer-events: none;
+}
+.frame__stamp svg { display: block; width: 100%; height: auto; overflow: visible; }
+.frame__stamp p { display: flex; justify-content: space-between; gap: 0.6rem; margin: 0.4rem 0 0; font: 500 calc(var(--fs-ticket) * 0.9)/1.2 var(--font-mono); letter-spacing: var(--ls-ticket); text-transform: uppercase; white-space: nowrap; }
+.stamp__grid { opacity: 0.55; }
+.stamp__arc { stroke-dasharray: 100; stroke-dashoffset: 100; transition: stroke-dashoffset 1.5s var(--ease-in-out); }
+.stamp__fix { opacity: 0; scale: 0.4; transform-box: fill-box; transform-origin: center; transition: opacity 0.4s 1.2s, scale 0.5s 1.2s var(--ease-out); }
+.frame.is-drawn .stamp__arc { stroke-dashoffset: 0; }
+.frame.is-drawn .stamp__fix { opacity: 1; scale: 1; }
+html:not(.motion-on) .stamp__arc { stroke-dashoffset: 0; transition: none; }
+html:not(.motion-on) .stamp__fix { opacity: 1; scale: 1; transition: none; }
+@media (prefers-reduced-motion: reduce) {
+  .stamp__arc { stroke-dashoffset: 0; transition: none; }
+  .stamp__fix { opacity: 1; scale: 1; transition: none; }
+}
+@media (max-width: 560px) { .frame__stamp { width: 7.5rem; padding: 0.4rem; } .frame__stamp p span:first-child { display: none; } .frame__stamp p { justify-content: flex-end; } }
+
+/* ── Section rules: a scale bar along the top edge of Services and Archive ── */
+.care,
+.archive,
+.holidays { position: relative; }
+.care::before,
+.archive::before {
+  content: "";
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: var(--gutter);
+  height: 1.7rem;
+  background: var(--fa-ink);
+  opacity: 0.2;
+  -webkit-mask: url("/art/chart/rule.svg") 0 0 / 1600px 100% repeat-x;
+  mask: url("/art/chart/rule.svg") 0 0 / 1600px 100% repeat-x;
+  pointer-events: none;
+}
+
+/* ── Holidays: great-circle fan from Jubail behind the heading ── */
+.holidays { isolation: isolate; }
+.holidays::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset-block-start: 0;
+  inset-inline-end: 0;
+  width: min(62rem, 80vw);
+  aspect-ratio: 1200 / 520;
+  background: var(--fa-navy);
+  opacity: 0.09;
+  -webkit-mask: url("/art/chart/routes.svg") 100% 0 / contain no-repeat, linear-gradient(to left, #000 35%, transparent);
+  -webkit-mask-composite: source-in;
+  mask: url("/art/chart/routes.svg") 100% 0 / contain no-repeat, linear-gradient(to left, #000 35%, transparent);
+  mask-composite: intersect;
+  pointer-events: none;
+}
+[dir="rtl"] .holidays::before { scale: -1 1; }
+
+/* ── Archive: a 2012 → 2026 axis under the bar; a plane on it follows the wall's progress ── */
+@media (min-width: 900px) and (min-aspect-ratio: 101/100) {
+  html.motion-on .archive__pin::before { content: ""; position: absolute; z-index: 0; pointer-events: none; }
+  html.motion-on .archive__pin::before {
+    inset-block-start: 80px;
+    inset-inline: var(--gutter);
+    height: 2.4rem;
+    background: var(--fa-rust);
+    opacity: 0.32;
+    -webkit-mask: url("/art/chart/timeline.svg") center / 100% 100% no-repeat;
+    mask: url("/art/chart/timeline.svg") center / 100% 100% no-repeat;
+  }
+  html.motion-on .archive__craft {
+    display: block;
+    position: absolute;
+    z-index: 0;
+    inset-block-start: calc(80px + 0.9rem);
+    inset-inline-start: var(--gutter);
+    width: 18px;
+    height: 18px;
+    margin-inline-start: -9px;
+    background: var(--fa-orange);
+    -webkit-mask: url("/brand/plane.svg") center / contain no-repeat;
+    mask: url("/brand/plane.svg") center / contain no-repeat;
+    pointer-events: none;
+    will-change: transform;
+  }
+}
+
+.archive__craft { display: none; }
+
+/* ── Footer: Jubail's side of the globe, faint, behind the columns ── */
+.footer::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset-block-start: -8rem;
+  inset-inline-end: -10rem;
+  width: 34rem;
+  aspect-ratio: 1;
+  background: var(--fa-ink);
+  opacity: 0.06;
+  -webkit-mask: url("/art/chart/globe.svg") center / contain no-repeat;
+  mask: url("/art/chart/globe.svg") center / contain no-repeat;
+  pointer-events: none;
+}
+@media (max-width: 899px), (max-aspect-ratio: 1/1) {
+  .care::before, .archive::before { opacity: 0.14; }
+  .holidays::before { opacity: 0.06; width: 30rem; }
+  .footer::after { width: 22rem; inset-inline-end: -8rem; opacity: 0.05; }
+}
